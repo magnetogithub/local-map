@@ -1,0 +1,499 @@
+{
+  "schemaVersion": "prompt22-registry-v1",
+  "task": {
+    "id": "22-03",
+    "status": "completed",
+    "countryId": null,
+    "completionBasis": "An actual independent in-memory geometry registry registers and selects explicit CountryId/profile adapters, refuses duplicates/unsupported inputs and dependencies, lazily guards callback execution and connects already-adopted metadata source/hierarchy interpretation. A new test-only country adapter uses the same path without changing common country branches."
+  },
+  "observedAt": "2026-11-04T04:13:39.250Z",
+  "clientDate": "2026-11-04",
+  "timezone": "Asia/Seoul",
+  "prerequisites": {
+    "initialMainCommit": "434a1b6c721e6dec8efa04be5319d0a9227d1f1e",
+    "baselineReport": {
+      "path": "reports/maintenance/prompt22-baseline.json",
+      "sha256": "ffaecc4b016339a9a718ad45dda4718377c47fc825dc9b0cddbf8a3516670c24",
+      "byteLength": 104555
+    },
+    "contractReport": {
+      "path": "reports/maintenance/prompt22-contract.json",
+      "sha256": "eebe49d6dd4b4d4767ddd8f47af7ed81ea8132940c1e182838075251a33db2ce",
+      "byteLength": 20702
+    },
+    "contractCodeCommit": "6f2897eade5358c40435c9d3a21316aab16c9c1d"
+  },
+  "commits": {
+    "implementation": "c1ec300809571901ff90566a557ff676d8232682",
+    "headWhenEvidenceWritten": "5a3eceefeb1592249bdd38c24e1a8d8b0c9009fb",
+    "finalEvidenceCommit": "Reported in final response/local final-state record; not embedded to avoid self-reference.",
+    "scope": "Only the nine listed registry/common-interface/document files were included by commit --only. Other concurrent task files were neither staged nor committed by this task."
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "8e3e8ff3561be0c33e7f042b7386f5c58c67c36653126263a1e7920e919284da",
+      "byteLength": 11905
+    },
+    {
+      "path": "docs/development/country-candidate-contract-v1.md",
+      "sha256": "21f1ee709acd66114b3dd21073da5eaa6c3306b9bb6ca6f3396af3306564f0cf",
+      "byteLength": 22555
+    },
+    {
+      "path": "docs/development/country-geometry-adapters-v1.md",
+      "sha256": "19a8b26c4a3a54647cf7e537583ade170e038b468e665a150f665b10d264f740",
+      "byteLength": 10643
+    },
+    {
+      "path": "scripts/country-candidates/interfaces.ts",
+      "sha256": "006dea54c9bb9e8764f0275c1670f47d8b4bcf7727766872ff923e13ac42d8fa",
+      "byteLength": 5041
+    },
+    {
+      "path": "scripts/country-candidates/registry.ts",
+      "sha256": "69068c0a64ce11d3d77f437e4be37234f3a4b99e9a2ff68a79844d19da4043ba",
+      "byteLength": 10106
+    },
+    {
+      "path": "scripts/country-candidates/adapters/metadata.ts",
+      "sha256": "f54c9555d983b0417432c9aaaf1562889953374e9979e0d80a88c27349912bc3",
+      "byteLength": 11482
+    },
+    {
+      "path": "scripts/country-candidates/registry.test.ts",
+      "sha256": "4854f56994c500337dc86c7906ada18187f422dfd757e5928ec73563b74622cd",
+      "byteLength": 10159
+    },
+    {
+      "path": "scripts/country-candidates/registry.integration.test.ts",
+      "sha256": "2cf7b34f6cb835d347e99525cf86c0234f97e80874b4968008ec5b616cd9c0e5",
+      "byteLength": 7626
+    },
+    {
+      "path": "scripts/country-candidates/registry-import.node-test.cjs",
+      "sha256": "d9af3dff3aa7dc0048dda2776c6a568a9117d2137fcc15a599fa6f4d0396a26c",
+      "byteLength": 3071
+    }
+  ],
+  "implementation": {
+    "registry": "scripts/country-candidates/registry.ts",
+    "metadataBridge": "scripts/country-candidates/adapters/metadata.ts",
+    "documentation": "docs/development/country-geometry-adapters-v1.md",
+    "entryPoints": [
+      "createCountryGeometryRegistry({runtime})",
+      "CountryGeometryRegistry.register(adapter)",
+      "CountryGeometryRegistry.select(request, context)",
+      "createMetadataGeometryAdapters(binding)",
+      "createMetadataGeometryRegistry(binding, runtime)"
+    ],
+    "registration": "Schema-cloned and recursively frozen descriptors, captured callbacks, independent per-instance maps, unique CountryId and adapterId, unique profile IDs, consistent declared evidence/data/code pins. Failed registration leaves existing entries unchanged.",
+    "selection": "Validate actual catalog country membership and target, adapter/profile IDs and versions, date/mode, exact source-lock/hierarchy/request input set, required code pins and explicit runtime capabilities. No country-specific runner branch or global synthetic registry.",
+    "lazyExecution": "Import/registration/selection never executes adapter callbacks. Explicit callbacks revalidate the original request/run/base and the supplied byte length/SHA-256. Outputs must have the selected country/source/profile/mode/base and common shape; this is not independent geometry admission.",
+    "errors": {
+      "UNREGISTERED_COUNTRY": 2,
+      "DUPLICATE_ADAPTER": 2,
+      "INVALID_REQUEST": 2,
+      "UNSUPPORTED_PROFILE": 2,
+      "INPUT_MISSING": 3,
+      "PIN_MISMATCH": 3,
+      "VERIFICATION_FAILED": 4,
+      "STALE_BASELINE": 5
+    },
+    "runtime": {
+      "semantics": "Supplied inventory is matched by kind/name/exact requested version, or presence when version=null. The caller must verify the real installation; registry does not probe/spawn/install.",
+      "adoptedInterpretRequirements": [
+        {
+          "kind": "executable",
+          "name": "node",
+          "version": null
+        },
+        {
+          "kind": "node-package",
+          "name": "zod",
+          "version": "4.4.3"
+        }
+      ],
+      "observedNode": "v24.19.0",
+      "observedInstalledZod": "4.4.3",
+      "pythonRequiredOrExecutedForInterpret": false
+    },
+    "metadataBinding": "Explicitly supplied already-verified GeographyProducerInput and lock/hierarchy/package-lock bytes. Profiles follow fineProfiles dynamically; metadata sourceNames and parentSource are reused. Crosswalk shapeGroup/shapeType, IDs/count, CRS/preprocessing/source vintage/license evidence and unresolved official parents remain profile-specific. Raw components/holes are returned unchanged with a versioned raw component hash; there is no cell replacement or new State/ID allocation.",
+    "interfaceAdjustment": "CandidateRegistryContext narrows selection and input interpretation to sealed base, registered country list and target identity. Existing full snapshots remain valid arguments; ProducerInput still requires the full CandidateBaselineSnapshot. Wire schemas and existing catalog/State/Territory IDs were not changed.",
+    "pinnedExistingCodeRule": "Existing scripts/geography metadata adapters/current reader, historical KOR/PRK/CHN generators, source locks, handoffs and proofs were preserved byte-for-byte."
+  },
+  "registeredAdoptedProfiles": [
+    {
+      "countryId": "CHN",
+      "adapterId": "adopted-metadata-CHN",
+      "adapterVersion": "1",
+      "profileId": "geoboundaries-CHN-ADM3-62558664-9469f095",
+      "profileVersion": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13",
+      "supportedModes": [
+        "interpret"
+      ],
+      "sourceLock": {
+        "byteLength": 2159,
+        "countryId": "CHN",
+        "path": "data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json",
+        "sha256": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13"
+      },
+      "hierarchy": {
+        "byteLength": 1142103,
+        "countryId": "CHN",
+        "path": "data/source-locks/chn-2020/CHN-hierarchy.json",
+        "sha256": "072ddaf551d5aec7061d9f5301c213820d554f77daa5d489f654b123d15fcfc2"
+      },
+      "raw": {
+        "byteLength": 88780624,
+        "path": "data/raw/chn-2020/references/geoBoundaries-CHN-ADM3.geojson",
+        "sha256": "3cc71d6cd23e7dbb5646422b40dd92a7a74d8779f340eb9377158c961dec310e"
+      },
+      "normalized": {
+        "byteLength": 77987491,
+        "path": "data/raw/chn-2020/normalized-boundaries.geojson",
+        "sha256": "69fba4066901bd212b9c9696c91c6cc90a4c120ed89adf75cc07df11856e1697"
+      },
+      "sourceVersion": "9469f09592ced973a3448cf66b6100b741b64c0d/CHN-ADM3-62558664",
+      "sourceAdminLevel": 3,
+      "expectedFeatureCount": 2864,
+      "sourceVintage": "metadata represented 2017; source XML proves processing in August 2021; mixed/uncertified vintage",
+      "licenseEvidence": {
+        "artifact": {
+          "byteLength": 2159,
+          "countryId": "CHN",
+          "path": "data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json",
+          "sha256": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13"
+        },
+        "locator": "sources[0].license",
+        "method": "already-adopted-source-license"
+      },
+      "verificationScope": "Registered/selected and generate/replay refusal tested. Full CHN raw component interpretation was not executed in 22-03.",
+      "generationOrReplaySupported": false
+    },
+    {
+      "countryId": "KOR",
+      "adapterId": "adopted-metadata-KOR",
+      "adapterVersion": "1",
+      "profileId": "geoboundaries-gbOpen-KOR-ADM2-2020",
+      "profileVersion": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12",
+      "supportedModes": [
+        "interpret"
+      ],
+      "sourceLock": {
+        "byteLength": 3371,
+        "countryId": "KOR",
+        "path": "data/source-locks/prompt19/KOR-ADM2-2020.json",
+        "sha256": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12"
+      },
+      "hierarchy": {
+        "byteLength": 130991,
+        "countryId": "KOR",
+        "path": "data/source-locks/prompt19/KOR-macro-hierarchy.json",
+        "sha256": "afc73949fece273c09850a7b5612375f5e40ba8b3b4e04d129a5263b22f523f4"
+      },
+      "raw": {
+        "path": "data/raw/prompt19/KOR/geoboundaries-adm2-2020-9469f095/source.geojson",
+        "sha256": "c367911b02f2cd7dcae6512087d84965131971de0c9def2fc5d0ed9a7392f2d8",
+        "byteLength": 1203660
+      },
+      "normalized": {
+        "path": "data/raw/prompt19/KOR/geoboundaries-adm2-2020-9469f095/normalized-boundaries.geojson",
+        "sha256": "2bd78b22bd1363ed20425ae1068626b46f7cf852431ccb9ce99f80daddc835e2",
+        "byteLength": 1064265
+      },
+      "sourceVersion": "9469f09592ced973a3448cf66b6100b741b64c0d/KOR-ADM2-91817680/228-actual-features",
+      "sourceAdminLevel": 2,
+      "expectedFeatureCount": 228,
+      "sourceVintage": "2020 as represented by geoBoundaries KOR ADM2; Si/Kun districts and city districts. Fixed GeoJSON has 228 features although its metadata states 229.",
+      "licenseEvidence": {
+        "artifact": {
+          "byteLength": 3371,
+          "countryId": "KOR",
+          "path": "data/source-locks/prompt19/KOR-ADM2-2020.json",
+          "sha256": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12"
+        },
+        "locator": "sources[0].license",
+        "method": "already-adopted-source-license"
+      },
+      "verificationScope": "Registered/selected; all raw features/components/names and existing verified State-parent interpretation checked.",
+      "generationOrReplaySupported": false
+    },
+    {
+      "countryId": "PRK",
+      "adapterId": "adopted-metadata-PRK",
+      "adapterVersion": "1",
+      "profileId": "geoboundaries-gbOpen-PRK-ADM2-82179303",
+      "profileVersion": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c",
+      "supportedModes": [
+        "interpret"
+      ],
+      "sourceLock": {
+        "byteLength": 2504,
+        "countryId": "PRK",
+        "path": "data/source-locks/prompt19/PRK.json",
+        "sha256": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c"
+      },
+      "hierarchy": {
+        "byteLength": 82983,
+        "countryId": "PRK",
+        "path": "data/source-locks/prompt19/PRK-macro-hierarchy.json",
+        "sha256": "e8f3afeba4da1c58e13710c598fa09ca115be1d53c61e3ffdd6173ee339c6134"
+      },
+      "raw": {
+        "byteLength": 1694102,
+        "path": "data/raw/prompt19/PRK/geoBoundaries-PRK-ADM2.geojson",
+        "sha256": "4265ce501c4402a8bafdc27298c8462e41ed6f3170d50624503c3770b8ce91e9"
+      },
+      "normalized": {
+        "byteLength": 1488933,
+        "path": "data/raw/prompt19/PRK/normalized-adm2.geojson",
+        "sha256": "0cf590800aebb1967975ad55175f2f64da5c683eabbc1354b1645736ee52da99"
+      },
+      "sourceVersion": "geoBoundaries gbOpen PRK-ADM2-82179303 / revision 9469f09 / build 2023-12-12",
+      "sourceAdminLevel": 2,
+      "expectedFeatureCount": 179,
+      "sourceVintage": "gbOpen metadata: 2019 represented; related gbHumanitarian WFP/HDX metadata: 2013 represented. Underlying survey/geometry vintage unresolved.",
+      "licenseEvidence": {
+        "artifact": {
+          "byteLength": 2504,
+          "countryId": "PRK",
+          "path": "data/source-locks/prompt19/PRK.json",
+          "sha256": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c"
+        },
+        "locator": "sources[0].license",
+        "method": "already-adopted-source-license"
+      },
+      "verificationScope": "Registered/selected; all raw features/components/names and existing verified State-parent interpretation checked.",
+      "generationOrReplaySupported": false
+    }
+  ],
+  "verification": {
+    "vitest": {
+      "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22 --run-id registry-final-20261104 -- scripts/country-candidates/registry.test.ts scripts/country-candidates/registry.integration.test.ts scripts/country-candidates/contracts.test.ts src/lib/geography/country-metadata-input.test.ts src/lib/geography/state-province-contract.test.ts",
+      "startedAt": "2026-11-04T04:09:18.096Z",
+      "finishedAt": "2026-11-04T04:09:28.921Z",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "total": 77,
+        "passed": 77,
+        "failed": 0,
+        "pending": 0,
+        "todo": 0,
+        "files": 5
+      },
+      "modules": [
+        {
+          "path": "C:/Users/SSAFY/Desktop/gen/local-map/scripts/country-candidates/contracts.test.ts",
+          "state": "passed"
+        },
+        {
+          "path": "C:/Users/SSAFY/Desktop/gen/local-map/scripts/country-candidates/registry.integration.test.ts",
+          "state": "passed"
+        },
+        {
+          "path": "C:/Users/SSAFY/Desktop/gen/local-map/scripts/country-candidates/registry.test.ts",
+          "state": "passed"
+        },
+        {
+          "path": "C:/Users/SSAFY/Desktop/gen/local-map/src/lib/geography/country-metadata-input.test.ts",
+          "state": "passed"
+        },
+        {
+          "path": "C:/Users/SSAFY/Desktop/gen/local-map/src/lib/geography/state-province-contract.test.ts",
+          "state": "passed"
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".tmp/prompt21/prompt22/registry-final-20261104/execution.json",
+          "sha256": "b9a3b328cc1df48923634bc703398c443b45eae7f4c66b19bdde48b8992c2cae",
+          "byteLength": 1386
+        },
+        {
+          "path": ".tmp/prompt21/prompt22/registry-final-20261104/results/observed-paths.json",
+          "sha256": "dbb6a267ecbbfb4dc7c09b6a32f9ce4185489f4df0cbc75a7432f0872f195fd9",
+          "byteLength": 2365
+        },
+        {
+          "path": ".tmp/prompt21/prompt22/registry-final-20261104/results/vitest.json",
+          "sha256": "57d7ebb365315858691a7245971835d9988f328c1e0592d68f4d42959b232383",
+          "byteLength": 28973
+        }
+      ],
+      "scope": {
+        "registryUnit": 14,
+        "adoptedProfileIntegration": 4,
+        "sharedCandidateContract": 11,
+        "existingGeographyContractRegression": 48
+      },
+      "protectedPointersUnchanged": true,
+      "paths": {
+        "osTmpdir": "C:\\Users\\SSAFY\\Desktop\\gen\\local-map\\.tmp\\prompt21\\prompt22\\registry-final-20261104\\os-temp",
+        "rootVite": {
+          "root": "C:/Users/SSAFY/Desktop/gen/local-map",
+          "cacheDir": "C:/Users/SSAFY/Desktop/gen/local-map/.tmp/prompt21/prompt22/registry-final-20261104/vite-cache/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709"
+        },
+        "projects": [
+          {
+            "name": "node-tools",
+            "root": "C:/Users/SSAFY/Desktop/gen/local-map",
+            "cacheDir": "C:/Users/SSAFY/Desktop/gen/local-map/.tmp/prompt21/prompt22/registry-final-20261104/vite-cache/vitest/8af8f2d1121558fd8e45a1a86a70e26b7a3858c4",
+            "environment": "node"
+          },
+          {
+            "name": "application",
+            "root": "C:/Users/SSAFY/Desktop/gen/local-map",
+            "cacheDir": "C:/Users/SSAFY/Desktop/gen/local-map/.tmp/prompt21/prompt22/registry-final-20261104/vite-cache/vitest/d2005cc206ccbfdedf2be43a200cb050c538bdb5",
+            "environment": "jsdom"
+          }
+        ]
+      }
+    },
+    "nodeAndStatic": [
+      {
+        "name": "node-import",
+        "command": "node --test --test-reporter=tap scripts/country-candidates/registry-import.node-test.cjs",
+        "startedAt": "2026-11-04T04:09:18.311Z",
+        "finishedAt": "2026-11-04T04:09:19.252Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22/registry/node-import.stdout.log",
+          "sha256": "3a3b6e696fffe6e014395374557bf14d604c2b568cc3c8cc2b13771c51a53258",
+          "byteLength": 371
+        },
+        "stderr": {
+          "path": ".tmp/prompt22/registry/node-import.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      },
+      {
+        "name": "typecheck",
+        "command": "node node_modules/typescript/bin/tsc --noEmit -p scripts/country-candidates/tsconfig.json --incremental false",
+        "startedAt": "2026-11-04T04:09:19.252Z",
+        "finishedAt": "2026-11-04T04:09:23.228Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22/registry/typecheck.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22/registry/typecheck.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      },
+      {
+        "name": "eslint",
+        "command": "node node_modules/eslint/bin/eslint.js scripts/country-candidates/registry.ts scripts/country-candidates/adapters/metadata.ts scripts/country-candidates/interfaces.ts scripts/country-candidates/registry.test.ts scripts/country-candidates/registry.integration.test.ts scripts/country-candidates/registry-import.node-test.cjs",
+        "startedAt": "2026-11-04T04:09:23.228Z",
+        "finishedAt": "2026-11-04T04:09:25.984Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22/registry/eslint.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22/registry/eslint.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      }
+    ],
+    "nodeCounts": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "cancelled": 0
+    },
+    "importIsolation": "Fresh Node test compiles TS and resolves the existing @/ alias like the offline frontier checks. It blocks project artifact reads, writes/mkdir, spawn/exec and fetch, then imports registry/metadata bridge and registers/selects a synthetic adapter with zero callbacks. All traps stayed unused.",
+    "initialCorrections": [
+      {
+        "status": "fixed",
+        "detail": "The fresh Node test initially lacked the existing @/ alias resolver. Only the isolated test loader was updated; no package/dependency repair or production alias change was made."
+      },
+      {
+        "status": "fixed",
+        "detail": "Explicit callback parameter types and an unused-variable lint warning were corrected before final verification."
+      }
+    ],
+    "initialBroadRun": {
+      "status": "passed but not the final scoped evidence",
+      "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22 --run-id registry-20261104-01 -- scripts/country-candidates",
+      "counts": {
+        "total": 49,
+        "passed": 49,
+        "failed": 0,
+        "pending": 0,
+        "todo": 0,
+        "files": 5
+      },
+      "modules": [
+        "C:/Users/SSAFY/Desktop/gen/local-map/scripts/country-candidates/baseline.active.test.ts",
+        "C:/Users/SSAFY/Desktop/gen/local-map/scripts/country-candidates/baseline.test.ts",
+        "C:/Users/SSAFY/Desktop/gen/local-map/scripts/country-candidates/contracts.test.ts",
+        "C:/Users/SSAFY/Desktop/gen/local-map/scripts/country-candidates/registry.integration.test.ts",
+        "C:/Users/SSAFY/Desktop/gen/local-map/scripts/country-candidates/registry.test.ts"
+      ],
+      "explanation": "A concurrent task added baseline files during execution. The directory filter collected its 20 baseline tests as well, including a 141-second active-baseline check. The final run names only this task and shared contract regression files. No baseline implementation/completion is claimed by 22-03."
+    },
+    "protection": [
+      {
+        "root": ".",
+        "checked": 55,
+        "passed": 55,
+        "failures": []
+      },
+      {
+        "root": "../local-map-worktrees/country-prep-20261104t011700z",
+        "checked": 55,
+        "passed": 55,
+        "failures": []
+      }
+    ],
+    "evidenceReused": "Unchanged actual frontier/game/session evidence and previously adopted geometry proofs remain as recorded by 22-01; no new game turn, build, API, browser or geometry publication was needed for registry selection."
+  },
+  "synchronization": {
+    "strategy": "fast-forward-only",
+    "preparationRoot": "../local-map-worktrees/country-prep-20261104t011700z",
+    "before": "c306ca8e16d8abcf0ef699fe25efacacbfca9a98",
+    "afterImplementation": "c1ec300809571901ff90566a557ff676d8232682",
+    "matchingCodeAndDocFiles": 9,
+    "preparationClean": true,
+    "otherWorktreesChangedByThisTask": false
+  },
+  "concurrentWork": {
+    "observedCommitFromAnotherTask": "c306ca8e16d8abcf0ef699fe25efacacbfca9a98",
+    "observedPaths": [
+      "docs/development/country-candidate-baseline-v1.md",
+      "scripts/country-candidates/baseline.ts",
+      "scripts/country-candidates/baseline.test.ts",
+      "scripts/country-candidates/baseline.active.test.ts"
+    ],
+    "handling": "Preserved and excluded from this task's commit pathspecs. The other task committed its own files before the registry commit. No reset/clean, staged-file removal or edits to its implementation were performed. Its isolated verifier worktree was not changed."
+  },
+  "preservation": {
+    "activeCatalogChanged": false,
+    "activeGeographyChanged": false,
+    "adoptedSourcesOrHierarchyChanged": false,
+    "historicalExpectedHashesRewritten": false,
+    "countryCandidatesGenerated": false,
+    "globalTopologyOrOrdinalsAssigned": false,
+    "userGamesOrCheckpointsReadOrChanged": false,
+    "serverOrBuildStarted": false,
+    "dependenciesInstalled": false,
+    "remotePush": false
+  },
+  "limits": [
+    "Adopted metadata adapters advertise interpret only. New-source candidate generation and existing candidate replay are not supported or proven by this task; generate/replay selections and interpret-only production are rejected.",
+    "CHN profile registration, source facts and selection were checked, while full CHN raw component interpretation remains a later real-input regression.",
+    "A schema-valid producer result is not accepted for integration without independent file/source/geometry verification and current-base checks.",
+    "Generic CLI, output atomicity/concurrency/retry, independent candidate handoff and final world publication remain their respective Prompt22/23 tasks. Other task work that appeared concurrently is not automatically executed or completed by this task."
+  ]
+}
