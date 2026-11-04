@@ -4,6 +4,8 @@
 
 20-09까지 연결·검증한 현재 결과는 [완료 기록](../../reports/maintenance/prompt20-completion.md), 실제 서버/API 조회는 [생산 연결 문서](production-geography-integration-v1.md)를 참조한다. 아래 schema의 identity·근거·미확정 상태 의미는 그대로 유지한다.
 
+2026-11-04 [CHN 통합](chn-state-integration-v1.md)은 기존 identity와 `stateId`를 유지하면서 근거가 있는 게임 배정을 `game-assigned`로 구별한다. 아래 20-01의 개수와 미확정 현황은 당시 기준선이며 새 실행의 목표 개수가 아니다.
+
 기준은 [20-01 baseline](../../reports/maintenance/prompt20-baseline.json)의 **소규모 셀 병합 이후** `catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee`다. 전체 247개국·8,004 cells, CHN 3,319 cells다. 이 수치는 조사 결과이며 schema의 허용 국가나 합격 개수로 하드코딩하지 않는다. 새 실행은 항상 `data/runtime/operational-catalog/current.json`과 전체 catalogRef를 재확인한다.
 
 ## 공통 파일과 의존성
@@ -48,6 +50,7 @@
 | State | `kind: 'state'`, `stateId`, `catalogParentKey`, `sourceCountryId`, `source`, `names`, `coverage`, `evidence` |
 | Province 공통 | `kind: 'province'`, `provinceId`, `sourceCountryId`, `names`, `precision`, `geometryStatus`, `sources`, `evidence`, `parentEvidence` |
 | Province 확정 부모 | `parentStatus: 'verified'`, `stateId: StateId`, `unassignedReason: null` |
+| Province 게임 배정 부모 | `parentStatus: 'game-assigned'`, `stateId: StateId`, `unassignedReason: null`; `parentEvidence`로 배정 근거 추적. 공식 행정 사실 인증과 구분 |
 | Province 미확정 부모 | `parentStatus: 'unassigned'`, `stateId: null`, `unassignedReason: string` |
 | SourceRegion | `kind: 'source-region'`, `sourceRegionId`, `sourceCountryId`, `source`, `names`, `provinceIds`, `coverage`, `evidence` |
 
@@ -56,7 +59,7 @@
 - raw ADM1 sourceFeatureId와 runtime 부모의 sourceFeatureId를 구별한다. 특히 KOR/PRK의 synthetic runtime identity를 원본 feature ID로 오인하지 않는다. `parentSources` crosswalk가 원본 identity를 명시한다.
 - State의 province 목록은 저장하지 않는다. **Province.stateId가 metadata 내부의 유일한 소속 필드**이고, State membership은 여기서 파생한다. 그 필드도 기존 catalog 행정 membership과 대조한다. metadata가 운영 membership을 변경할 권한을 갖지 않는다.
 - 기존 administrative 부모의 source crosswalk가 검증됐다면 이를 버리고 null로 바꾸지 않는다. source 근거가 부족한 administrative 부모는 명시적 unassigned로 보존할 수 있다. parentKey/seed 관계만으로 공식 소속을 확정하지 않는다.
-- `precision`은 `fine | coarse | residual`이다. fine은 source가 필요하다. residual은 source-free이며 부모가 null이다. coarse metadata를 추가해도 fine이 되지 않는다.
+- `precision`은 `fine | coarse | residual`이다. fine은 source가 필요하다. residual은 source-free이며 부모가 null이거나 명시적인 `game-assigned`다. source-free를 `verified`로 올리지 않는다. coarse metadata를 추가해도 fine이 되지 않는다.
 - `geometryStatus`는 `source-exact | game-adjusted | source-free`다. sources가 없으면 source-free다. 게임 보정은 evidence에 남긴다. 원본 이름을 유지하는 것과 원본 polygon 전체와 일치하는 것은 별개다.
 - `sourceRegionId = createSourceRegionId(sourceCountryId, sourceId, sourceFeatureId)`다. namespace `geography-source-region-v1`의 canonical object를 hash한 `source-region:<sha256>` 형식이다. 이름·ordinal·owner/controller·metadata release version은 ID 입력이 아니다. sourceVersion은 Source와 metadataRef에서 검증한다.
 - 원본 지역의 여러 셀을 한 SourceRegion에 모두 연결한다. 동명 원본끼리 합치지 않는다. province의 source마다 그룹이 있어야 하고, admission의 알려진 source membership을 누락하거나 임의의 coarse/residual로 바꾸지 못한다. State와 SourceRegion의 중첩은 정상이다.
@@ -86,9 +89,9 @@
 
 `GeographyCoverageWitness = {target: {kind: 'state' | 'source-region', id}, provinceIds, evidence}`다. 생성기가 자신의 `coverage.status`를 다시 읽어 witness를 만들면 안 된다. 고정 raw·계층·현재 셀 연결을 조사한 offline verifier의 결과를 사용한다. validator는 **admission된 근거의 내부 일치**를 검증한다. 원본 사실, 라이선스, polygon 정합을 다시 증명하거나 문서의 증거 문자열만으로 행정 사실을 인증하지 않는다. 독립 검증 근거가 없으면 partial/unsupported와 null을 사용한다.
 
-국가 레코드는 `sourceCountryId`, `counts`, `sourceFeatureCount`, `sourceFeatureCountEvidence`, `officialSubdivisionCount`, `officialSubdivisionCountEvidence`, `nameSupport`, `parentSupport`다.
+국가 레코드는 `sourceCountryId`, `counts`, `sourceFeatureCount`, `sourceFeatureCountEvidence`, `officialSubdivisionCount`, `officialSubdivisionCountEvidence`, `nameSupport`, `parentSupport`다. `parentSupport: complete`는 유효한 게임 부모가 모두 있다는 집계다. 공식 근거와 게임 배정은 각 province의 `parentStatus`와 `parentEvidence`에서 구분한다.
 
-`counts`는 `provinces, states, sourceRegions, fine, coarse, residual, unassignedParents, derivedDisplays, sourceNamed`이며 `countGeographyCountry`로 파생해 재검증한다. sourceFeatureCount와 officialSubdivisionCount는 다른 단위다. 모르면 null, 알면 각각의 별도 evidence가 필요하다. `nameSupport: source-and-derived | derived-only`는 sourceName 유무의 지원 요약이다. `parentSupport: complete | partial | unsupported`는 모든/일부/어떤 셀도 부모가 검증되지 않았는지에 관한 집계이며 **지리 범위의 완전성을 뜻하지 않는다**.
+`counts`는 `provinces, states, sourceRegions, fine, coarse, residual, unassignedParents, derivedDisplays, sourceNamed`이며 `countGeographyCountry`로 파생해 재검증한다. sourceFeatureCount와 officialSubdivisionCount는 다른 단위다. 모르면 null, 알면 각각의 별도 evidence가 필요하다. `nameSupport: source-and-derived | derived-only`는 sourceName 유무의 지원 요약이다. `parentSupport: complete | partial | unsupported`는 유효한 게임 부모를 모든/일부/어떤 셀에도 제공하지 못하는지에 관한 집계이며 **공식 행정 사실이나 지리 범위의 완전성을 뜻하지 않는다**.
 
 현재 데이터의 주요 한계는 baseline에 보존한다. CHN hierarchy의 1,201개 미확정 원본 feature와 실제 미확정 셀 수는 다르다. 원본 2,864개 중 14개는 기존 sourceTrace에서 고정 게임 envelope 밖으로 기록돼 있다. 소규모 병합의 recipient source identity와 보정 근거를 보존하며 옛 ID를 복구하지 않는다. KOR 228/229 차이와 PRK·CHN의 시점 한계도 complete 행정 사실로 덮지 않는다.
 
