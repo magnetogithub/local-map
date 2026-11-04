@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto';
 import {chromium} from '@playwright/test';
 const phase=process.argv[2],base=process.argv[3]??'http://127.0.0.1:3004';
 assert.ok(['before','after'].includes(phase));assert.ok(/^http:\/\/127\.0\.0\.1:\d+$/.test(base));
-const root=`reports/chn-state-integration-20261104/browser-${phase}`;fs.mkdirSync(root,{recursive:true});
+const run=process.argv[4]??'';assert.ok(/^[a-z0-9-]*$/.test(run));
+const root=`reports/chn-state-integration-20261104/browser-${phase}${run?'-'+run:''}`;fs.mkdirSync(root,{recursive:true});
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const pin=p=>{const b=fs.readFileSync(p);return {path:p,sha256:sha(b),byteLength:b.length};};
 const pointer=JSON.parse(fs.readFileSync('data/runtime/operational-catalog/current.json'));
@@ -50,8 +51,21 @@ try {
     const name=(await page.locator('#country-title').innerText()).trim();
     await page.getByRole('button',{name:`${name}을(를) 플레이 국가로 선택`,exact:true}).click();
     await page.getByTestId('game-screen').waitFor({timeout:180000});await settled();
+    // Country glyphs are world-sized polygons at close zoom. Hide their existing
+    // layer through the ordinary session setting for unobstructed boundary QA.
+    await page.locator('[data-menu-kind="settings"]').click();
+    await page.locator('input[data-setting-key="showCountryLabels"]').uncheck();
+    await page.locator('[data-menu-kind="settings"]').click();
+    report.geometryScreenshotsCountryLabelsHidden=true;
     for (const [name,center,zoom] of [['game-central-debug',[112,31],6.2],['game-tianjin-debug',[117.7,38.6],7.2],['game-zayu-debug',[97,28.5],6.7]]) {
       await page.evaluate(({center,zoom})=>{const d=window.__PAX_OPERATIONAL_DEBUG__;d.selectCountryDetail('CHN');d.setDebugBoundaries(true);d.jumpTo(center,zoom);},{center,zoom});
+      await settled();
+      // Debug scope follows the actual pointer-hovered country, independently
+      // of the selected-country panel. Exercise that existing UI behavior.
+      for (const [x,y] of [[600,400],[700,450],[400,350],[800,350]]) {
+        await page.mouse.move(x,y);
+        try {await page.waitForFunction(()=>window.__PAX_OPERATIONAL_DEBUG__.getState().hoveredCountryId==='CHN',null,{timeout:1000});break;} catch {}
+      }
       await page.waitForFunction(()=>window.__PAX_OPERATIONAL_DEBUG__.getUpdateStats().debugBoundaryCountryIds.includes('CHN'),null,{timeout:30000});await settled();
       const data=await page.evaluate(()=>{const d=window.__PAX_OPERATIONAL_DEBUG__;return {stats:d.getUpdateStats(),micro:d.queryRenderedFeatures({layers:['operational-cell-grid','operational-detail-cell-grid','operational-micro-display-lod']})};});
       assert.ok(data.micro.length>0,'GAME_DEBUG_MICRO_MISSING:'+name);
@@ -70,6 +84,7 @@ try {
     const after=await state();assert.equal(after.revision,1);assert.ok(after.controlCounts.CHN.controlled>before.controlCounts.CHN.controlled);
     assert.equal(after.controlCounts.PRK.owned,before.controlCounts.PRK.owned);
     const turnMs=performance.now()-began;await page.screenshot({path:`${root}/game-occupied.png`});
+    while(await page.locator('.game-major-event__acknowledge').isVisible())await page.locator('.game-major-event__acknowledge').click();
     await page.getByRole('button',{name:'마지막 턴 되돌리기',exact:true}).click();
     await page.waitForFunction(expected=>window.__PAX_OPERATIONAL_DEBUG__.getState().controlCounts.CHN.controlled===expected,before.controlCounts.CHN.controlled);
     const undone=await state();await page.getByRole('button',{name:'다시 실행',exact:true}).click();
