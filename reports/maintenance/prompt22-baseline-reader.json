@@ -205,14 +205,18 @@
         "byteLength": 5041
       },
       "includedInThisCommit": false,
-      "explanation": "Another task is editing this type-only interface and registry documents. These bytes were present and pinned during validation; this report does not claim HEAD alone reproduces the full on-disk baseline seal. The baseline reader API signatures are unchanged."
+      "explanation": "The interface was an uncommitted concurrent edit during validation and was not included in the owned code commit. It subsequently joined main in c1ec300. All 31 validated reader dependency pins, including interfaces.ts, match both checked-out worktrees after their common-code synchronization.",
+      "joinedCommit": "c1ec300809571901ff90566a557ff676d8232682"
     },
     "preparationWorktree": {
       "path": "../local-map-worktrees/country-prep-20261104t011700z",
       "initiallyClean": true,
       "codeFastForward": "c306ca8e16d8abcf0ef699fe25efacacbfca9a98",
-      "finalReportCommit": "See final response; not self-hashed here."
-    }
+      "finalReportCommit": "See final response; not self-hashed here.",
+      "finalSynchronization": "The clean preparation branch was fast-forwarded through the independently joined registry commit and report. Final report commit is connected by the final response."
+    },
+    "runtimeCodeCommit": "c1ec300809571901ff90566a557ff676d8232682",
+    "concurrentChangesState": "Preserved and subsequently committed independently by the adapter task in c1ec300; no foreign files were included in the owned commits."
   },
   "implementation": {
     "entryPoints": [
@@ -446,7 +450,14 @@
       "Historical KOR/PRK/CHN producer generation and separate Node suites: no historical producer bytes changed.",
       "Prompt21 full frontier/game-session checks: existing source/input pins remain unchanged; this task imports no game session state.",
       "Next build/API/browser/runtime publication: outside 22-05."
-    ]
+    ],
+    "joinedCodeByteCheck": {
+      "commit": "c1ec300809571901ff90566a557ff676d8232682",
+      "checkedPerWorktree": 31,
+      "worktrees": 2,
+      "allMatch": true,
+      "method": "Exact SHA-256 and byte length of physical checkout files in both worktrees versus validated dependencyCodePins. Compare checkout bytes, not normalized Git blob bytes; no historical pin is rewritten. Consumed code is unchanged, so tests are reused."
+    }
   },
   "preservation": {
     "checks": [
@@ -578,7 +589,7 @@
     "This is a versioned reader for the currently supported delivery/provenance schemas; unknown provenance shapes require an explicit reader profile and fail without fallback.",
     "Source geometry/official scope certification is not newly granted. Existing partial/unsupported, source-vintage-only, null parent and source-free states remain explicit.",
     "Independent candidate verification, replacement/incremental assembly, output staging/completion and CLI integration are not executed by this task.",
-    "The preparation checkout was fast-forwarded with the owned code. Its interface source remains its committed version while another task has uncommitted shared-type edits in main."
+    "Final preparation synchronization includes the independently committed adapter/type changes after checking all validated reader dependency bytes in both worktrees. This task does not claim to validate the adapter implementation."
   ],
   "handoff": {
     "available": "CandidateBaselineSnapshot and two offline reader functions for B/22-06 and C/22-07, using the fixed 22-02 wire contract.",
