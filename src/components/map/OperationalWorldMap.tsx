@@ -86,7 +86,7 @@ export function OperationalWorldMap({client, presentation, uiSettings = DEFAULT_
         '한국 시군구: geoBoundaries·City Population, 2020 · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> (geoBoundaries 배포 CC BY 4.0)',
         '북한 시군구: WFP/OCHA · 자료 기준연도 2013/2019 · <a href="https://creativecommons.org/licenses/by/3.0/igo/" target="_blank" rel="noopener noreferrer">CC BY 3.0 IGO</a>',
         '중국 군·구: OpenStreetMap·Wambacher·geoBoundaries · 메타데이터 2017 / 처리 2021 (혼합 시점) · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>',
-        '중국 성급선: OSM·geoBoundaries 원본과 미세 구역을 정합한 게임용 참고 표시 · 미확정 구간 보존']}});
+        '중국 성급선: 현재 게임 세부 영토의 소속과 공유 경계에서 생성 · 공식 근거와 게임 배정은 지리 조회에서 구분']}});
     mapRef.current = map; map.addControl(new maplibre.NavigationControl(), 'top-left');
     let loadedDelivery: OperationalVectorDelivery | null = null;
     // Local browser QA can inspect rendering and use the ordinary selection UI.

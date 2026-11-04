@@ -141,6 +141,12 @@ function readFineProfile(reader: PinnedInputReader, lockPin: Pin & {countryId: s
 export function readCurrentGeographyInput(root = process.cwd(), pointerPath = 'data/runtime/operational-catalog/current.json'): GeographyProducerInput {
   const reader = new PinnedInputReader(root);
   const pointer = reader.json<{catalogVersion: string; root: string; index: Omit<Pin, 'path'>}>(pointerPath);
+  // Runtime selection is mutable. Reproduction records the packager's immutable
+  // pointer with identical bytes, independent of --pointer versus active selection.
+  const immutablePointerPath = `${pointer.root}.pointer.json`;
+  if (fs.existsSync(path.join(root, immutablePointerPath))) {
+    reader.pin(immutablePointerPath, reader.pins.get(pointerPath)!);
+  }
   const index = reader.json<{schemaVersion: string; artifacts: Pin[]}>(`${pointer.root}/artifact-index.json`, pointer.index);
   const artifacts = new Map(index.artifacts.map(a => [a.path, a]));
   requireInput(index.schemaVersion === 'operational-world-delivery-v2' && artifacts.size === index.artifacts.length, 'ARTIFACT_INDEX');
@@ -238,7 +244,8 @@ export function readCurrentGeographyInput(root = process.cwd(), pointerPath = 'd
   }
   const codePins = GENERATOR_CODE.map(file => reader.pin(file)).sort((a, b) => ordered(a.path, b.path));
   const codePaths = new Set(codePins.map(p => p.path));
-  const inputPins = [...reader.pins.values()].filter(p => !codePaths.has(p.path)).sort((a, b) => ordered(a.path, b.path));
+  const inputPins = [...reader.pins.values()].filter(p => !codePaths.has(p.path) &&
+    (p.path !== pointerPath || !reader.pins.has(immutablePointerPath) || pointerPath === immutablePointerPath)).sort((a, b) => ordered(a.path, b.path));
   return {catalog, descriptor, cells, parents: administrative, previous, records, features, bundle: bundlePin,
     provenance: reader.pins.get(`${pointer.root}/provenance.json`)!, fineProfiles, ...(stateMembership ? {stateMembership} : {}),
     coarse: {artifact: coarseArtifact, version: coarseLock.sourceVersion, sourceId: 'natural-earth-admin1-states-provinces-10m', features: coarseFeatures},

@@ -24,9 +24,9 @@ export function loadCHNBoundaryDisplayLod(catalog: OperationalCatalog, provinceO
     for (const [entry, ordinals] of [[integrated.province, provinceOrdinals], [integrated.micro, microOrdinals]] as const) {
       if (entry.edgeOrdinals.length !== ordinals.length || entry.edgeOrdinals.some((n, i) => n !== ordinals[i])) throw Error('INTEGRATED_STATE_BOUNDARY_INCIDENCE');
     }
-    const descriptor = (entry: typeof integrated.province) => ({...entry, artifact: {...entry.artifact,
-      path: `/data/territory-catalog/${catalog.ref.catalogVersion}/${entry.artifact.path}`}});
-    return {provinceBoundaryLod: descriptor(integrated.province), microBoundaryLod: descriptor(integrated.micro),
+    const descriptor = (entry: typeof integrated.province) => ({bounds: entry.bounds, minZoom: entry.minZoom, maxZoom: entry.maxZoom,
+      artifact: {...entry.artifact, path: `/data/territory-catalog/${catalog.ref.catalogVersion}/${entry.artifact.path}`}});
+    return {provinceBoundaryLod: descriptor(integrated.province), microBoundaryLod: {...descriptor(integrated.micro), edgeOrdinals: integrated.micro.edgeOrdinals},
       asset: (file: string) => {
         const entry = [integrated.province, integrated.micro].find(e => e.artifact.path === file);
         return entry ? {identity: entry.artifact, bytes: catalog.readDeliveryAsset(file)} : null;
