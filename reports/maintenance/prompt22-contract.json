@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "prompt22-contract-v1",
+  "task": {
+    "id": "22-02",
+    "status": "completed",
+    "countryId": null,
+    "completionBasis": "Shared runtime schemas, typed function boundaries, in-memory representative fixtures, output/CLI acceptance semantics and file ownership are implemented and frozen at a normal local common commit. A/B/C can begin independently from this contract; no downstream implementation is claimed."
+  },
+  "observedAt": "2026-11-04T03:47:52.053Z",
+  "clientDate": "2026-11-04",
+  "timezone": "Asia/Seoul",
+  "prerequisite": {
+    "task": "22-01",
+    "report": {
+      "path": "reports/maintenance/prompt22-baseline.json",
+      "sha256": "ffaecc4b016339a9a718ad45dda4718377c47fc825dc9b0cddbf8a3516670c24",
+      "byteLength": 104555
+    },
+    "baselineEvidenceCommit": "678ea160dfb891e1a76f9b744d9241e3cde7dd9e",
+    "existingCriticalPinsRevalidated": true,
+    "sourceBaselineHead": "a265fda26986bf1fb8495aa97be71ae072bdaf26"
+  },
+  "commonBaseline": {
+    "codeCommit": "6f2897eade5358c40435c9d3a21316aab16c9c1d",
+    "branch": "main",
+    "synchronization": {
+      "observedAt": "2026-11-04T03:46:33.349Z",
+      "strategy": "fast-forward-only",
+      "preparationRoot": "../local-map-worktrees/country-prep-20261104t011700z",
+      "before": "1a311db2e17d0b64f7b05624e312bde0ecc02bcd",
+      "after": "6f2897eade5358c40435c9d3a21316aab16c9c1d",
+      "files": [
+        {
+          "path": "docs/development/country-candidate-contract-v1.md",
+          "sha256": "3c21a5b098e7fd8480b82dc75723badec167be55611d77589280f5f59d644cab",
+          "byteLength": 22047
+        },
+        {
+          "path": "scripts/country-candidates/contracts.test.ts",
+          "sha256": "b60791754366dcd66c8a5c66bc7d25a9fc165dc29329ee8e8cc6c7baf7b24220",
+          "byteLength": 14362
+        },
+        {
+          "path": "scripts/country-candidates/contracts.ts",
+          "sha256": "e11f474ade64f8b502e40b385df68897bde4e75dd926789a394fa7326e51f899",
+          "byteLength": 21906
+        },
+        {
+          "path": "scripts/country-candidates/interfaces.ts",
+          "sha256": "fd7a4abdb8fefc54335ac1a6fef9af8575c3f6e880b1d75d31643595be188090",
+          "byteLength": 4712
+        },
+        {
+          "path": "scripts/country-candidates/test-only/fixtures.ts",
+          "sha256": "997ebe66c5eea90e15111388b3ddd354f7cf03914795079b5232ef7e84cb0542",
+          "byteLength": 13843
+        },
+        {
+          "path": "scripts/country-candidates/tsconfig.json",
+          "sha256": "c86549644a3c6fd26a367ebef8b63ef2832d22c3704bc66e17ba48b47dc02e65",
+          "byteLength": 149
+        }
+      ],
+      "status": "passed"
+    },
+    "contractFiles": [
+      {
+        "path": "docs/development/country-candidate-contract-v1.md",
+        "sha256": "3c21a5b098e7fd8480b82dc75723badec167be55611d77589280f5f59d644cab",
+        "byteLength": 22047
+      },
+      {
+        "path": "scripts/country-candidates/contracts.test.ts",
+        "sha256": "b60791754366dcd66c8a5c66bc7d25a9fc165dc29329ee8e8cc6c7baf7b24220",
+        "byteLength": 14362
+      },
+      {
+        "path": "scripts/country-candidates/contracts.ts",
+        "sha256": "e11f474ade64f8b502e40b385df68897bde4e75dd926789a394fa7326e51f899",
+        "byteLength": 21906
+      },
+      {
+        "path": "scripts/country-candidates/interfaces.ts",
+        "sha256": "fd7a4abdb8fefc54335ac1a6fef9af8575c3f6e880b1d75d31643595be188090",
+        "byteLength": 4712
+      },
+      {
+        "path": "scripts/country-candidates/test-only/fixtures.ts",
+        "sha256": "997ebe66c5eea90e15111388b3ddd354f7cf03914795079b5232ef7e84cb0542",
+        "byteLength": 13843
+      },
+      {
+        "path": "scripts/country-candidates/tsconfig.json",
+        "sha256": "c86549644a3c6fd26a367ebef8b63ef2832d22c3704bc66e17ba48b47dc02e65",
+        "byteLength": 149
+      }
+    ],
+    "settings": {
+      "attributesCommit": "678ea160dfb891e1a76f9b744d9241e3cde7dd9e",
+      "attributes": {
+        "path": ".gitattributes",
+        "sha256": "e7b567f70772af2218c2d472b137377681adaf025f424a7ddd85a29245871aba",
+        "byteLength": 11844
+      },
+      "rules": [
+        "reports/maintenance/prompt22*.json -text",
+        "scripts/country-candidates/** text eol=lf",
+        "docs/development/country-candidate-contract-v1.md text eol=lf"
+      ],
+      "packageOrVitestConfigChanged": false
+    },
+    "commitIdentityPolicy": "Git has no configured author identity in this session. Local commits use command-only user.name=Codex and user.email=codex@localhost; no repository/global user config was changed.",
+    "finalEvidenceCommit": "Not embedded to avoid self-referential commit hashes; linked in the final response/local sync record."
+  },
+  "contracts": {
+    "document": "docs/development/country-candidate-contract-v1.md",
+    "schemas": "scripts/country-candidates/contracts.ts",
+    "interfaces": "scripts/country-candidates/interfaces.ts",
+    "reused": [
+      "Existing CountryId, TerritoryId/ProvinceId, StateId, GeographyArtifact/Source/Names/Evidence, full catalogRef and metadataRef schemas",
+      "Existing polygonGeometryV2Schema and CanonicalGeometry representation; no geometry mutation or rounding",
+      "Existing canonicalSerialize and sha256Hex for base reference sealing and versioned candidate identity",
+      "Existing run-verification runner and its actual collection/pending/todo accounting"
+    ],
+    "wireSchemas": [
+      "baselineRefSchema",
+      "baselineSnapshotSchema",
+      "interpretedCountrySourceSchema",
+      "candidateCellSchema",
+      "candidateEnvelopeSchema",
+      "candidateAgainstSnapshotSchema",
+      "adapterDescriptorSchema",
+      "candidateRequestSchema",
+      "candidateRunContextSchema",
+      "incrementalCandidateSchema",
+      "incrementalAgainstSnapshotSchema",
+      "candidateVerificationSchema",
+      "completionManifestSchema"
+    ],
+    "functions": [
+      "sealBaselineRef",
+      "createCandidateLocalId"
+    ],
+    "boundaries": [
+      "CountryGeometryRegistry.register/select (22-03)",
+      "CountryGeometryAdapter.interpret/produce and CandidateProducer (22-04)",
+      "ReadCandidateBaseline/AssertCandidateBaselineCurrent (22-05)",
+      "AssembleIncrementalCandidate (22-06)",
+      "VerifyCandidateArtifacts/AcceptGeometryCandidateHandoff (22-07)",
+      "CandidateRunStorage and planned run.cjs (22-08)"
+    ],
+    "identity": "New versioned country:cell:sha256 hashes actual country, sorted source/version/artifact/feature/component identity and canonical geometry. Display names, ordinal, representative seed and metadata release are excluded. Historical Prompt19 ID rules/files are preserved.",
+    "lineage": "Existing baselineCellId, previousParentIds and full transitive seedParentIds remain separate from official State parents. Link schema checks actual target membership and complete declared seed/previous-parent closure. Positive-area predecessor completeness is independently recomputed by the future verifier.",
+    "spatialAdmissionBoundary": "Schema checks are structural and referential only. Spatially unrelated and line-contact attacks intentionally pass structural checks when their IDs/seeds and claimed positive areas are plausible; they are fixed negative inputs for 22-07, not verified candidate passes.",
+    "nonTargetPreservation": "Pinned exact canonical input plus all non-target IDs and canonical ID-keyed feature/record/parent/source/hierarchy/name roots; snapshot comparison rejects a changed commitment or missing baseline fine-country inputs. Independent file/geometry verification remains required.",
+    "completion": "Distinct pinned snapshot/candidate/incremental/verification artifacts, complete inventory, exact country/run paths and every required check. Marker is last in staging and atomically published with files only after independent pass and start/end base-pin checks. Reuse requires exact base/code/input/artifact identities; partial output/collision/stale is a failure.",
+    "publicationBoundary": {
+      "integrationStatus": "integration-pending",
+      "globalOrdinalsAssigned": false,
+      "runtimePublication": false,
+      "globalChecks": [
+        "shared-borders",
+        "global-topology",
+        "final-ids-and-ordinals",
+        "tiles",
+        "chn-display",
+        "whole-metadata",
+        "game-compatibility",
+        "active-switch"
+      ]
+    },
+    "cli": {
+      "status": "designed, not implemented or executed",
+      "reservedPath": "scripts/country-candidates/run.cjs",
+      "exclusiveOptions": [
+        "--request <request.json>",
+        "--verify <completion.json>",
+        "--handoff <completion.json>"
+      ],
+      "modes": [
+        "generate",
+        "replay",
+        "interpret"
+      ],
+      "readOnlyModes": [
+        "--verify",
+        "--handoff (stdout only)"
+      ],
+      "completionPath": "data/derived/country-prep/<CountryId>/<runId>/candidate/completion.json",
+      "processRoot": ".tmp/country-prep/<CountryId>/<runId>/<processKey>/",
+      "failureExitCodes": {
+        "invalidRequestOrCountryOrProfile": 2,
+        "missingPinOrUnsafePath": 3,
+        "verificationOrRequiredExecutionFailure": 4,
+        "stale": 5,
+        "outputConflictOrIncomplete": 6,
+        "internal": 1
+      },
+      "interpretMeaning": "Input interpretation only; no candidate completion marker",
+      "physicalChecks": "Lexical schema is implemented. Realpath/nearest existing parent/junction checks and write atomicity are implementation obligations for the storage/coordinator, not yet proven."
+    }
+  },
+  "fixtures": {
+    "path": "scripts/country-candidates/test-only/fixtures.ts",
+    "storage": "In-memory bytes/pins/source locks/hierarchy/test registry only. No actual adopted country or production registry is added.",
+    "countries": [
+      "AAA",
+      "BBB"
+    ],
+    "unregisteredCountry": "CCC",
+    "cases": [
+      {
+        "id": "coarse-to-fine",
+        "status": "structural fixture passed"
+      },
+      {
+        "id": "fine-to-fine",
+        "status": "structural fixture passed"
+      },
+      {
+        "id": "split source with duplicate display name",
+        "status": "distinct local IDs and common source identity checked"
+      },
+      {
+        "id": "multiple positive-area predecessors",
+        "status": "declared previous-parent/seed closure passed; missing-seed variant rejected"
+      },
+      {
+        "id": "unassigned official parent",
+        "status": "null and evidence retained"
+      },
+      {
+        "id": "detached source-free island",
+        "status": "exact shape, empty sources, null parent, reason and ledger checked"
+      },
+      {
+        "id": "spatially unrelated same-country predecessor",
+        "status": "negative geometry pinned in fixture; independently confirmed empty intersection; 22-07 must reject"
+      },
+      {
+        "id": "line-contact-only predecessor",
+        "status": "negative geometry pinned in fixture; independently confirmed zero-area intersection; 22-07 must reject"
+      },
+      {
+        "id": "unregistered CCC",
+        "status": "test request defined and absent from synthetic catalog/registry; real registry refusal awaits 22-03"
+      },
+      {
+        "id": "stale pointer bytes with identical catalog version",
+        "status": "full baseline contentRoot changes and structural mismatch rejected"
+      },
+      {
+        "id": "non-target roots changed/fine country omitted",
+        "status": "incremental/snapshot commitment comparison rejected"
+      }
+    ],
+    "producerMeaning": "The test-only adapter returns a predefined small candidate to satisfy the typed interface. No actual synthetic source-to-candidate E2E or candidate concurrency experiment is claimed in 22-02."
+  },
+  "ownership": {
+    "common": {
+      "files": [
+        "scripts/country-candidates/contracts.ts",
+        "scripts/country-candidates/interfaces.ts",
+        "scripts/country-candidates/contracts.test.ts",
+        "scripts/country-candidates/test-only/fixtures.ts",
+        "scripts/country-candidates/tsconfig.json",
+        "docs/development/country-candidate-contract-v1.md",
+        ".gitattributes",
+        "reports/maintenance/prompt22-contract.json"
+      ],
+      "reserved": [
+        "scripts/country-candidates/run.cjs",
+        "scripts/country-candidates/run.test.ts"
+      ],
+      "rule": "Single writer for schemas, public settings, final registry merge and CLI integration."
+    },
+    "A": {
+      "tasks": [
+        "22-03",
+        "22-04"
+      ],
+      "reserved": [
+        "scripts/country-candidates/registry.ts",
+        "scripts/country-candidates/adapters/*.ts",
+        "scripts/country-candidates/producer.ts",
+        "their dedicated tests"
+      ]
+    },
+    "B": {
+      "tasks": [
+        "22-05",
+        "22-06"
+      ],
+      "reserved": [
+        "scripts/country-candidates/baseline.ts",
+        "scripts/country-candidates/incremental.ts",
+        "their dedicated tests"
+      ]
+    },
+    "C": {
+      "tasks": [
+        "22-07"
+      ],
+      "reserved": [
+        "scripts/country-candidates/verify.ts",
+        "scripts/country-candidates/handoff.ts",
+        "their dedicated tests",
+        "docs/development/country-candidate-integration-handoff-v1.md"
+      ]
+    },
+    "reservedFilesImplemented": false,
+    "parallelAgentsStarted": false,
+    "workspaceHandoffRule": "Existing Prompt21 helper behavior and stages remain unchanged; C proposes a geometry-candidate acceptance sub-contract and common owner merges shared helper edits."
+  },
+  "verification": {
+    "vitest": {
+      "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22 --run-id contract-20261104-03 -- scripts/country-candidates/contracts.test.ts src/lib/geography/country-metadata-input.test.ts src/lib/geography/state-province-contract.test.ts",
+      "startedAt": "2026-11-04T03:45:19.726Z",
+      "finishedAt": "2026-11-04T03:45:22.840Z",
+      "exitCode": 0,
+      "status": "passed",
+      "counts": {
+        "total": 59,
+        "passed": 59,
+        "failed": 0,
+        "pending": 0,
+        "todo": 0,
+        "files": 3
+      },
+      "collectedModules": [
+        {
+          "path": "C:/Users/SSAFY/Desktop/gen/local-map/scripts/country-candidates/contracts.test.ts",
+          "state": "passed"
+        },
+        {
+          "path": "C:/Users/SSAFY/Desktop/gen/local-map/src/lib/geography/country-metadata-input.test.ts",
+          "state": "passed"
+        },
+        {
+          "path": "C:/Users/SSAFY/Desktop/gen/local-map/src/lib/geography/state-province-contract.test.ts",
+          "state": "passed"
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".tmp/prompt21/prompt22/contract-20261104-03/execution.json",
+          "sha256": "49b4b1c45efd59301ad080c30d8f23ca70d21d6590f3959ac86b07fb23186193",
+          "byteLength": 1261
+        },
+        {
+          "path": ".tmp/prompt21/prompt22/contract-20261104-03/results/observed-paths.json",
+          "sha256": "2f7192a88adf4f807fb8029d7d6079a1db5ef9536bab0dc3d3b93a6e018e0b7d",
+          "byteLength": 2064
+        },
+        {
+          "path": ".tmp/prompt21/prompt22/contract-20261104-03/results/vitest.json",
+          "sha256": "23f94ea31141aa717f1f19d83c8cbac77aa982248861840631cce567d785daa7",
+          "byteLength": 22058
+        }
+      ],
+      "scope": {
+        "newContractTests": 11,
+        "reusedContractRegressionTests": 48,
+        "files": 3
+      },
+      "isolation": {
+        "osTmpdir": "C:\\Users\\SSAFY\\Desktop\\gen\\local-map\\.tmp\\prompt21\\prompt22\\contract-20261104-03\\os-temp",
+        "rootVite": {
+          "root": "C:/Users/SSAFY/Desktop/gen/local-map",
+          "cacheDir": "C:/Users/SSAFY/Desktop/gen/local-map/.tmp/prompt21/prompt22/contract-20261104-03/vite-cache/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709"
+        },
+        "projects": [
+          {
+            "name": "node-tools",
+            "root": "C:/Users/SSAFY/Desktop/gen/local-map",
+            "cacheDir": "C:/Users/SSAFY/Desktop/gen/local-map/.tmp/prompt21/prompt22/contract-20261104-03/vite-cache/vitest/8af8f2d1121558fd8e45a1a86a70e26b7a3858c4",
+            "environment": "node"
+          },
+          {
+            "name": "application",
+            "root": "C:/Users/SSAFY/Desktop/gen/local-map",
+            "cacheDir": "C:/Users/SSAFY/Desktop/gen/local-map/.tmp/prompt21/prompt22/contract-20261104-03/vite-cache/vitest/d2005cc206ccbfdedf2be43a200cb050c538bdb5",
+            "environment": "jsdom"
+          }
+        ],
+        "protectedPointersUnchanged": true
+      }
+    },
+    "staticChecks": [
+      {
+        "name": "typecheck",
+        "command": "node node_modules/typescript/bin/tsc --noEmit -p scripts/country-candidates/tsconfig.json --incremental false",
+        "startedAt": "2026-11-04T03:45:19.899Z",
+        "finishedAt": "2026-11-04T03:45:21.764Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22/contract/typecheck.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22/contract/typecheck.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      },
+      {
+        "name": "eslint",
+        "command": "node node_modules/eslint/bin/eslint.js scripts/country-candidates",
+        "startedAt": "2026-11-04T03:45:21.764Z",
+        "finishedAt": "2026-11-04T03:45:23.790Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22/contract/eslint.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22/contract/eslint.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      }
+    ],
+    "preservation": [
+      {
+        "root": ".",
+        "head": "6f2897eade5358c40435c9d3a21316aab16c9c1d",
+        "checked": 55,
+        "passed": 55,
+        "failures": [],
+        "activePointersUnchanged": true,
+        "pinnedExistingCodeUnchanged": true,
+        "canonicalAndMetadataUnchanged": true
+      },
+      {
+        "root": "../local-map-worktrees/country-prep-20261104t011700z",
+        "head": "6f2897eade5358c40435c9d3a21316aab16c9c1d",
+        "checked": 55,
+        "passed": 55,
+        "failures": [],
+        "activePointersUnchanged": true,
+        "pinnedExistingCodeUnchanged": true,
+        "canonicalAndMetadataUnchanged": true
+      }
+    ],
+    "initialTypeIssue": {
+      "status": "fixed before final validation",
+      "detail": "Fixture rectangle coordinates initially inferred number[][][]; explicit [number,number] tuple typing now matches the existing geometry representation."
+    },
+    "notRerun": [
+      "Historical KOR/PRK/CHN source generators and separate Node suites: no producer/shared pinned file changed",
+      "Full previous 239 Vitest/23 Node and actual frontier/game-session exercises: unchanged consumed-code/input evidence remains in 22-01; the 59 tests above are the fresh affected scope",
+      "Build, API, browser, external AI, data regeneration or publication"
+    ],
+    "evidenceReuse": "No production, test, generator, lockfile, fixture or installed direct-package version has changed since the reviewed Prompt21 source. Git changes since 02809e3 are only attributes, review reports and the Prompt22 prompt; current active producer pins and frontier-consumed files also match."
+  },
+  "preservation": {
+    "activeCatalogPublished": false,
+    "activeGeographyPublished": false,
+    "countryDataRegenerated": false,
+    "userGamesOrCheckpointsReadOrChanged": false,
+    "pinnedHistoricalGeneratorOrSourceLockOrProofModified": false,
+    "existingPrompt20And21ReportsModified": false,
+    "preparationWorkspaceFastForwardOnly": true,
+    "remotePush": false
+  },
+  "followup": {
+    "completedTasks": [
+      "22-01",
+      "22-02"
+    ],
+    "notExecuted": [
+      "22-03",
+      "22-04",
+      "22-05",
+      "22-06",
+      "22-07",
+      "22-08",
+      "22-09"
+    ],
+    "rule": "Follow the existing Prompt22 section 5 dependency diagram. Actual registry, producer, baseline reader, incremental assembler, independent verifier and CLI are reserved follow-up implementations; a parseable schema or producer claim is not execution evidence.",
+    "globalIntegration": "23 owns final shared borders, global IDs/ordinals/topology, tiles, CHN display, full metadata, game compatibility and activation."
+  }
+}
