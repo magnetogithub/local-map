@@ -1,0 +1,2213 @@
+{
+  "schemaVersion": "prompt22-baseline-v1",
+  "task": {
+    "id": "22-01",
+    "status": "completed",
+    "countryId": null,
+    "requestedScope": "Investigate current generation paths, latest active inputs, byte pins and compatibility boundaries only.",
+    "completionBasis": "Latest active canonical input and its manual-merge/CHN/national-boundary proof chain are identified; all active indexed delivery and adopted input pins match; historical replay blockers and new-path boundaries are explicit.",
+    "implementedFollowupTasks": [],
+    "nextTask": "22-02 (not executed)",
+    "dependencyReference": "prompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt section 5"
+  },
+  "observedAt": "2026-11-04T03:30:28.886Z",
+  "clientDate": "2026-11-04",
+  "timezone": "Asia/Seoul",
+  "repository": {
+    "root": "C:/Users/SSAFY/Desktop/gen/local-map",
+    "head": "a265fda26986bf1fb8495aa97be71ae072bdaf26",
+    "branch": "main",
+    "initialStatus": "",
+    "initialTreeClean": true,
+    "worktrees": [
+      {
+        "root": ".",
+        "branch": "main",
+        "head": "a265fda26986bf1fb8495aa97be71ae072bdaf26"
+      },
+      {
+        "root": "../local-map-worktrees/country-prep-20261104t011700z",
+        "branch": "country-prep/20261104t011700z",
+        "head": "1a311db2e17d0b64f7b05624e312bde0ecc02bcd",
+        "status": ""
+      }
+    ],
+    "worktreeDecision": "No new workspace or synchronization is needed for this read-only common investigation. Preparation checkout is clean and differs from main only by the Prompt22 prompt commit; no shared code is changed.",
+    "instructions": "AGENTS.md and the Prompt22 task/ownership contracts were read. No Next.js code or configuration is edited.",
+    "versions": {
+      "node": "v24.19.0",
+      "git": "git version 2.54.0.windows.1",
+      "gitLfs": "git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)"
+    },
+    "dependencies": {
+      "checked": 27,
+      "allMatchLock": true,
+      "packages": [
+        {
+          "name": "@maplibre/vt-pbf",
+          "installed": "4.3.2",
+          "expected": "4.3.2",
+          "pass": true
+        },
+        {
+          "name": "@playwright/test",
+          "installed": "1.62.1",
+          "expected": "1.62.1",
+          "pass": true
+        },
+        {
+          "name": "@tailwindcss/postcss",
+          "installed": "4.3.3",
+          "expected": "4.3.3",
+          "pass": true
+        },
+        {
+          "name": "@testing-library/jest-dom",
+          "installed": "7.0.1",
+          "expected": "7.0.1",
+          "pass": true
+        },
+        {
+          "name": "@testing-library/react",
+          "installed": "16.3.2",
+          "expected": "16.3.2",
+          "pass": true
+        },
+        {
+          "name": "@testing-library/user-event",
+          "installed": "14.6.4",
+          "expected": "14.6.4",
+          "pass": true
+        },
+        {
+          "name": "@turf/boolean-valid",
+          "installed": "7.4.0",
+          "expected": "7.4.0",
+          "pass": true
+        },
+        {
+          "name": "@types/node",
+          "installed": "20.19.43",
+          "expected": "20.19.43",
+          "pass": true
+        },
+        {
+          "name": "@types/react",
+          "installed": "19.2.18",
+          "expected": "19.2.18",
+          "pass": true
+        },
+        {
+          "name": "@types/react-dom",
+          "installed": "19.2.4",
+          "expected": "19.2.4",
+          "pass": true
+        },
+        {
+          "name": "eslint",
+          "installed": "9.39.5",
+          "expected": "9.39.5",
+          "pass": true
+        },
+        {
+          "name": "eslint-config-next",
+          "installed": "16.3.0",
+          "expected": "16.3.0",
+          "pass": true
+        },
+        {
+          "name": "fast-check",
+          "installed": "4.10.2",
+          "expected": "4.10.2",
+          "pass": true
+        },
+        {
+          "name": "fontkit",
+          "installed": "2.0.4",
+          "expected": "2.0.4",
+          "pass": true
+        },
+        {
+          "name": "geojson-vt",
+          "installed": "4.0.3",
+          "expected": "4.0.3",
+          "pass": true
+        },
+        {
+          "name": "jsdom",
+          "installed": "30.0.1",
+          "expected": "30.0.1",
+          "pass": true
+        },
+        {
+          "name": "jsts",
+          "installed": "2.12.1",
+          "expected": "2.12.1",
+          "pass": true
+        },
+        {
+          "name": "maplibre-gl",
+          "installed": "5.9.0",
+          "expected": "5.9.0",
+          "pass": true
+        },
+        {
+          "name": "next",
+          "installed": "16.3.0",
+          "expected": "16.3.0",
+          "pass": true
+        },
+        {
+          "name": "polygon-clipping",
+          "installed": "0.15.7",
+          "expected": "0.15.7",
+          "pass": true
+        },
+        {
+          "name": "react",
+          "installed": "19.2.8",
+          "expected": "19.2.8",
+          "pass": true
+        },
+        {
+          "name": "react-dom",
+          "installed": "19.2.8",
+          "expected": "19.2.8",
+          "pass": true
+        },
+        {
+          "name": "tailwindcss",
+          "installed": "4.3.3",
+          "expected": "4.3.3",
+          "pass": true
+        },
+        {
+          "name": "typescript",
+          "installed": "5.9.3",
+          "expected": "5.9.3",
+          "pass": true
+        },
+        {
+          "name": "vitest",
+          "installed": "4.1.10",
+          "expected": "4.1.10",
+          "pass": true
+        },
+        {
+          "name": "zod",
+          "installed": "4.4.3",
+          "expected": "4.4.3",
+          "pass": true
+        },
+        {
+          "name": "zustand",
+          "installed": "5.0.14",
+          "expected": "5.0.14",
+          "pass": true
+        }
+      ]
+    },
+    "python": {
+      "status": "not-found-on-PATH",
+      "observedFailure": "PowerShell CommandNotFoundException for python",
+      "impact": "Blocks the historical CHN Python command in this shell, not this Node/read-only audit or input interpretation.",
+      "recovery": "No installation performed. Resolve a Python executable and verify only the selected generation profile requirements if fresh CHN geometry execution is later required."
+    }
+  },
+  "latestBaseline": {
+    "status": "active-inputs-verified-with-historical-limitations",
+    "catalogPointer": {
+      "pin": {
+        "path": "data/runtime/operational-catalog/current.json",
+        "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609",
+        "byteLength": 251
+      },
+      "value": {
+        "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+        "root": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee",
+        "index": {
+          "sha256": "184de11efa21ffaaaa80afdd0105e06716508eb170e75e0fe16596d24c9bb480",
+          "byteLength": 757545
+        }
+      }
+    },
+    "geographyPointer": {
+      "pin": {
+        "path": "data/runtime/geography/current.json",
+        "sha256": "c626f8dd1fab13bd23381b9e535509d724085c1141ac535c8281c1fd9af4cae8",
+        "byteLength": 1218
+      },
+      "value": {
+        "schemaVersion": "geography-registry-v1",
+        "catalogRef": {
+          "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+          "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+          "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json",
+          "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+          "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2"
+        },
+        "metadataRef": {
+          "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf",
+          "schemaVersion": "geography-metadata-ref-v1"
+        },
+        "manifest": {
+          "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/manifest.json",
+          "sha256": "211411c3194037103b1a175d298701be57329e868aaf62a752572384322b4910",
+          "byteLength": 1115
+        }
+      }
+    },
+    "catalogRef": {
+      "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+      "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+      "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+      "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+      "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+    },
+    "metadataRef": {
+      "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf",
+      "schemaVersion": "geography-metadata-ref-v1"
+    },
+    "index": {
+      "pin": {
+        "path": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee/artifact-index.json",
+        "sha256": "184de11efa21ffaaaa80afdd0105e06716508eb170e75e0fe16596d24c9bb480",
+        "byteLength": 757545
+      },
+      "schemaVersion": "operational-world-delivery-v2",
+      "artifactCount": 6036,
+      "totalBytes": 108945219,
+      "failures": [],
+      "method": "Each of the 6,036 indexed relative artifacts was physically read, checked for workspace containment/LFS pointer-only content, and compared by SHA-256 and exact byte length. Counts are observations, not future success constants."
+    },
+    "descriptor": {
+      "pin": {
+        "path": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee/catalog.json",
+        "sha256": "6d6b02f6b4dd60e16507af5ca62bd1054e0dd4d0b7d70139b5d9a79d651b4a7d",
+        "byteLength": 2378
+      }
+    },
+    "manifest": {
+      "path": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee/manifest.json",
+      "sha256": "388be8d964f4d7e1da3d577e8973a4e1ab264b74f2175300541b36b0647c9659",
+      "byteLength": 3152
+    },
+    "provenance": {
+      "pin": {
+        "path": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee/provenance.json",
+        "sha256": "6cc9bc0e8dcbbea2c593c7f907c27546f4bd895eca969153279f2600edf1a597",
+        "byteLength": 6104447
+      },
+      "stage": "manual-contained-cell-merge",
+      "inputRoot": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+      "fineCountries": [
+        "CHN",
+        "KOR",
+        "PRK"
+      ]
+    },
+    "canonical": {
+      "pin": {
+        "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+        "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+        "byteLength": 169441215
+      },
+      "schemaVersion": "prompt19-joined-world-input-v1",
+      "features": 8004,
+      "records": 8004,
+      "edges": 26272,
+      "links": {
+        "uniqueRecordIds": 8004,
+        "uniqueFeatureIds": 8004,
+        "allRecordFeaturePairs": true,
+        "allParentCountries": true,
+        "allMetadataIds": true,
+        "allEdgeEndpoints": true
+      },
+      "currentManualMerge": {
+        "administrativeTruthClaim": false,
+        "baseline": {
+          "bundle": {
+            "byteLength": 169444234,
+            "path": "data/derived/chn-2020/candidate-df4f04ceeb9cecb0b5b3/joined-world-input.json",
+            "sha256": "df4f04ceeb9cecb0b5b3320f0e819c40064317f2f03dcc42f0a5746396f793d0"
+          },
+          "pointer": {
+            "byteLength": 251,
+            "path": "data/derived/manual-cell-merges/baseline-5cefd603265f5a1c74b1/active-pointer.json",
+            "sha256": "5cefd603265f5a1c74b115c4086d5d7b51a56fe65f279bb72355ac3e2101337e"
+          },
+          "provenance": {
+            "byteLength": 6100740,
+            "path": "data/derived/prompt19/mixed-world-v2-95ea496a8aa66910a9a7/provenance.json",
+            "sha256": "8dfd4ed45ca5f65333f47d12b08e7396fc9a16df711aa60d4e9ad28799a513cd"
+          }
+        },
+        "code": [
+          {
+            "byteLength": 7228,
+            "path": "scripts/apply-contained-cell-merges.py",
+            "sha256": "783fad8e7c6bbd68d066a63c8b0e4fa261c31cac4670a7fd49842013e4dcfdf5"
+          },
+          {
+            "byteLength": 8263,
+            "path": "scripts/verify-contained-cell-merges.py",
+            "sha256": "441825394d7e1927f0e0de2dfaedcc778ecd5dae44d16eacd2ce66882f06536b"
+          }
+        ],
+        "operations": [
+          {
+            "countryId": "CHN",
+            "evidencePin": {
+              "byteLength": 9058,
+              "path": "reports/tianjin-detached-parcel-audit-20261103/comparison-report.json",
+              "sha256": "b9ac86881f5b6cd057a10f79abe383358fe8bb7e2a8cba5a7003e8e95b3f5ac9"
+            },
+            "evidenceReport": "reports/tianjin-detached-parcel-audit-20261103/comparison-report.json",
+            "expectedRecipientGeometrySha256": "36343cbcf87906acf3c0dad0f74fdb50ff9efe892e34aebcd4796d31a53e7231",
+            "expectedRemoveGeometrySha256": "4de62d5d445cb4deeb76bca395d207cbb2b94e9a0cc0ee5ee7ec61055c23c2fa",
+            "id": "tianjin-southern-detached-parcel-20261103",
+            "maximumRemovedAreaKm2": 2,
+            "mergeIntoCellId": "territory:catalog:cd77a205ccdd3ef9427a18f1ecf005804927f5d5a9db6d15f03888eb341cf416",
+            "mergedCellId": "territory:catalog:931baa0ac0bdd543e1b491cf6515c1e8cb37fedaf6191ab993d16b49f5e29e8a",
+            "mergedGeometrySha256": "96ab5bbbb6d1bc3a2e713b6fb6311a11b78102025f4c310205defe080be51be1",
+            "reason": "User requested merging the suspected detached Binhai source parcel into the surrounding Huanghua cell after official-map comparison. This is a game correction, not a certified historical administrative finding.",
+            "removeCellId": "territory:catalog:0719d07c04a63bb0c1dd4d7fe26bccc8972a767facb8d9ef02552dd4dacb99a3",
+            "removedAreaKm2": 1.9566434619780182,
+            "removedEdgeIds": [
+              "edge:operational:79506854f0921889be3157936d932399e2b65a20e34c34a409db2849e8aa2d86"
+            ],
+            "removedHoleIndex": 1
+          }
+        ],
+        "plan": {
+          "byteLength": 985,
+          "path": "data/manual-map-corrections/tianjin-contained-cell-merge-20261103.json",
+          "sha256": "f117349bf50d1650270078a6d05c98ee993851443b3d5c7760b5ef20fcd8c7d7"
+        },
+        "schemaVersion": "catalog-contained-cell-merge-v1"
+      },
+      "incrementalBaseline": {
+        "bundle": {
+          "byteLength": 75275879,
+          "path": "reports/maintenance/prompt19-C/western-sector-2020-joined-world-input.json",
+          "sha256": "ce438f6027baa0a0ff8831b224b32ceadd7377791604395d89b5a8b3d491aa3d"
+        },
+        "cells": {
+          "byteLength": 2024769,
+          "path": "reports/maintenance/prompt19-C/western-sector-2020-joint-arrangement-cells.geojson",
+          "sha256": "f57e3cfe226928c15c66278bd89db8f27ea7e8981d1d4accaf667b3849162ddf"
+        },
+        "nationalBoundaryVerification": {
+          "byteLength": 370222,
+          "path": "reports/maintenance/20261030-western-sector-independent-verification.json",
+          "sha256": "62be6912793b6137125f15b74f74f81b26a9db6c0890cdd4f01fb4c072081bb3"
+        },
+        "pointer": {
+          "byteLength": 241,
+          "path": "reports/chn-2020/baseline-runtime-pointer.json",
+          "sha256": "652a233e6b26397fdb32bc56781e2fbc6dcc67a1545774a7ed7d571a3e5ad8df"
+        }
+      },
+      "geometry": {
+        "byteLength": 123996651,
+        "path": "data/derived/chn-2020/geometry-v12/geometry.json",
+        "sha256": "ef33c6341da4125c34ac7c390816bff0cda339f9f12be1fcc81fb90761e0689e"
+      },
+      "stage": "manual-contained-cell-merge",
+      "role": "Full canonical producer geometry, records, edges, administrative/previous parents and regionNames. This is the latest accepted manual-merge input, not geometry-v12, a coarse baseline or simplified map tiles."
+    },
+    "geographyManifest": {
+      "admission": {
+        "byteLength": 434595,
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/admission.json.gz",
+        "sha256": "5f412fa4256ef22f3aa91b25e6ea721cdd0f8349789b1332caa6a122cc3b456b"
+      },
+      "catalogRef": {
+        "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+        "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+        "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json",
+        "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+        "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2"
+      },
+      "metadata": {
+        "byteLength": 3357737,
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/metadata.json.gz",
+        "sha256": "98926b07e58a3a345af92c3334a0ac81d58ec86560b9312c1b1a417246d99823"
+      },
+      "metadataRef": {
+        "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf",
+        "schemaVersion": "geography-metadata-ref-v1"
+      },
+      "purpose": "production",
+      "schemaVersion": "state-province-manifest-v1"
+    },
+    "metadata": {
+      "counts": {
+        "countries": 247,
+        "provinces": 8004,
+        "states": 4201,
+        "sourceRegions": 7399,
+        "fine": 3793,
+        "coarse": 4169,
+        "residual": 42,
+        "sourceLinked": 7935,
+        "sourceFree": 69,
+        "unassignedParents": 1436
+      },
+      "schemaVersion": "state-province-metadata-v1",
+      "sourceRegions": 7399,
+      "coverageWitnesses": 0,
+      "producerCode": [
+        {
+          "byteLength": 337285,
+          "path": "package-lock.json",
+          "sha256": "22908144c69e75dc1ae90633b58fe933c7b6d6629ec2e8a775156c32fb004d14"
+        },
+        {
+          "byteLength": 1431,
+          "path": "scripts/geography/build-current-metadata.cjs",
+          "sha256": "f5fead78faba6a8d010ca2053f19785f9ece1665af440504b725994b0cc1fdd7"
+        },
+        {
+          "byteLength": 7305,
+          "path": "scripts/geography/country-adapters.ts",
+          "sha256": "64d2ddee9a5eaec10a0277bff5c97d724636b379289d7aaba2305761940a6261"
+        },
+        {
+          "byteLength": 20147,
+          "path": "scripts/geography/current-input.ts",
+          "sha256": "44b959fc1ee5fcc3895b7723bfa281c3f7e294f31c5fb26cbe28a3650dfe04ff"
+        },
+        {
+          "byteLength": 10482,
+          "path": "scripts/geography/metadata-builder.ts",
+          "sha256": "cf84b42dc8c4a36803e46693b6f0e300abbbf703ff429639726259292bcf3f18"
+        },
+        {
+          "byteLength": 6275,
+          "path": "scripts/geography/name-enrichment.ts",
+          "sha256": "170422e5c6360d860a61eaf71ed8a854072f6f9e2a70b5106cee2f8958c528be"
+        },
+        {
+          "byteLength": 10374,
+          "path": "scripts/geography/verify-metadata.ts",
+          "sha256": "8a80c2e8e966a18b2078b0594af1f3346596365f6d9dbc288e03b6e85fca98ac"
+        },
+        {
+          "byteLength": 7697,
+          "path": "scripts/geography/verify-name-metadata.ts",
+          "sha256": "9bef4d87a2c65e6338ab0b9b992d858a322fc9ba25e70325235f52f038aa82dc"
+        },
+        {
+          "byteLength": 9101,
+          "path": "src/lib/geography/state-province-contract.ts",
+          "sha256": "f350076106ced6e03ae880840e55666f20ee72a424d9d2ae8790e016fbcfd40f"
+        },
+        {
+          "byteLength": 9445,
+          "path": "src/lib/geography/state-province-io.ts",
+          "sha256": "73fef37e8384ed2f4e2bac2fd7597f93b09a739dac2ca3c6527633b824249bab"
+        },
+        {
+          "byteLength": 17426,
+          "path": "src/lib/geography/state-province-validation.ts",
+          "sha256": "bef4d1013481236755ccf2b8a668a6d163409d363126cc995fbc4528fa2f7863"
+        },
+        {
+          "byteLength": 3084,
+          "path": "src/lib/world/canonical-serializer.ts",
+          "sha256": "69f5e4b260c2a0a9d2399a05de4d19595eda6acff3500f49f486c87e004b118c"
+        },
+        {
+          "byteLength": 4925,
+          "path": "src/lib/world/country-id.ts",
+          "sha256": "713c89fd047bdc44b7d9ca4b09b5a175bbf0bc813930321d001bbaa4427f7777"
+        },
+        {
+          "byteLength": 2881,
+          "path": "src/lib/world/domain-hash-root.ts",
+          "sha256": "00e07ebbbe79abd87289f4d05355e4c19797cf22f962a0691a8678a006dfa1fc"
+        },
+        {
+          "byteLength": 2650,
+          "path": "src/lib/world/immutable-readonly-set.ts",
+          "sha256": "3ca2fc0997c77e07cd246935f8f5e1a5e9ecc65db5af27b20f52642956bc1931"
+        },
+        {
+          "byteLength": 3612,
+          "path": "src/lib/world/sha256.ts",
+          "sha256": "b73d8b736cd30637a7b0a6a689607fc358a0f47a1cad27bffe27e3868eec0df0"
+        },
+        {
+          "byteLength": 6371,
+          "path": "src/lib/world/territory-id.ts",
+          "sha256": "c545f9c2ec948a03ac76b25f366ec6c29299a03ff1863ac1b6e431a5d066e662"
+        },
+        {
+          "byteLength": 3975,
+          "path": "src/lib/world/world-geometry-catalog-ref.ts",
+          "sha256": "4e69b24d6de50d089632f85c4dfe2fdc242a0fcac48e8181bb57b2f29f8bf5cc"
+        },
+        {
+          "byteLength": 4507,
+          "path": "src/lib/world/world-v3-validation.ts",
+          "sha256": "bbf0690d2b03c86d39f9ade1ba7f560f75ad7bbca3a5371507209c858faa4c3a"
+        }
+      ],
+      "producerInputCount": 285,
+      "independentVerification": {
+        "manifest": {
+          "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/manifest.json",
+          "sha256": "211411c3194037103b1a175d298701be57329e868aaf62a752572384322b4910",
+          "byteLength": 1115
+        },
+        "metadataRef": {
+          "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf",
+          "schemaVersion": "geography-metadata-ref-v1"
+        },
+        "catalogRef": {
+          "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+          "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+          "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+          "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+          "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+        },
+        "status": "validated-metadata-only",
+        "counts": {
+          "countries": 247,
+          "provinces": 8004,
+          "states": 4201,
+          "sourceRegions": 7399,
+          "fine": 3793,
+          "coarse": 4169,
+          "residual": 42,
+          "sourceLinked": 7935,
+          "sourceFree": 69,
+          "unassignedParents": 1436
+        },
+        "checks": {
+          "exactCatalogProvinceSet": true,
+          "sourceCountryMatches": true,
+          "rawSourceAndParentJoins": true,
+          "knownSourceMembershipComplete": true,
+          "unknownParentsRemainNull": true,
+          "coarsePrecisionPreserved": true,
+          "noUnverifiedCompleteCoverage": true,
+          "commonSchemaAndContentRoot": true
+        },
+        "names": {
+          "status": "validated-static-names",
+          "aliasCount": 41600,
+          "recordsWithKoreanName": 12942,
+          "recordsWithEnglishName": 12925,
+          "curatedSourceIdentities": 2,
+          "originalNamesPreserved": true,
+          "allCandidatesRetained": true,
+          "runtimeLoaderOrApiVerification": false
+        },
+        "administrativeTruthClaim": false,
+        "outputDirectory": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf"
+      }
+    },
+    "currentFineCountries": [
+      {
+        "countryId": "CHN",
+        "cells": 3319,
+        "fine": 3312,
+        "precision": {
+          "fine": 3312,
+          "residual": 7
+        },
+        "parentStatus": {
+          "verified": 1945,
+          "unassigned": 1374
+        },
+        "geometryStatus": {
+          "game-adjusted": 3312,
+          "source-free": 7
+        },
+        "nullStateParents": 1374,
+        "administrativeParents": 32,
+        "previousParents": 33,
+        "transitiveSeeds": 33,
+        "cellIdSetSha256": "deb9b91a6dc162466ee83bd186bb9635bb0b16a39d91dce860de3e89c2e82d64",
+        "seedIdSetSha256": "62cc920f3060b2ebeb2478571e2043c3ee0ac5ff998a7624b559fcb6f90e7e63",
+        "recordsSha256": "a8f335a616e2902dee5d71c3e39b9f2adc4a1e0cb4c187549cafdd3a9bfabd5f",
+        "storedProvenanceSummary": {
+          "cells": 3320,
+          "coarseResidualCells": 7,
+          "confirmedMacroFamilies": 1663,
+          "countryId": "CHN",
+          "fineCells": 3313,
+          "sourceFeatures": 2864,
+          "sourceVintage": "Metadata 2017 with source processing in 2021; not certified exact 2020",
+          "unconfirmedMacroFamilies": 1201
+        }
+      },
+      {
+        "countryId": "KOR",
+        "cells": 322,
+        "fine": 289,
+        "precision": {
+          "residual": 33,
+          "fine": 289
+        },
+        "parentStatus": {
+          "unassigned": 33,
+          "verified": 289
+        },
+        "geometryStatus": {
+          "source-free": 33,
+          "game-adjusted": 289
+        },
+        "nullStateParents": 33,
+        "administrativeParents": 18,
+        "previousParents": 18,
+        "transitiveSeeds": 18,
+        "cellIdSetSha256": "bc5e7d6cc05063da8c7f9e99b2e778ae350065583f3b418717acef96b4a39218",
+        "seedIdSetSha256": "0d6b4e971b3c4080da7178db80e421fa3144b0e3433d2ee03bc4c84527315aca",
+        "recordsSha256": "7618a9dde56742e6f94396820723494fc4ca9e7a6896f08d8d01a6269d8507ca",
+        "storedProvenanceSummary": {
+          "arrangedFaceArea": 9.898048074226002,
+          "cells": 322,
+          "coarseResidualArea": 0.04600488717934568,
+          "coarseResidualCells": 33,
+          "countryId": "KOR",
+          "envelopeArea": 9.898048074225994,
+          "fineCells": 289,
+          "sourceFeatures": 228,
+          "unresolvedArea": 0
+        }
+      },
+      {
+        "countryId": "PRK",
+        "cells": 194,
+        "fine": 192,
+        "precision": {
+          "fine": 192,
+          "residual": 2
+        },
+        "parentStatus": {
+          "verified": 192,
+          "unassigned": 2
+        },
+        "geometryStatus": {
+          "game-adjusted": 192,
+          "source-free": 2
+        },
+        "nullStateParents": 2,
+        "administrativeParents": 12,
+        "previousParents": 11,
+        "transitiveSeeds": 11,
+        "cellIdSetSha256": "390e7294cd81730fe01643956ccbdbb78c9521951896b0aeb33616802d3ef423",
+        "seedIdSetSha256": "cd24404aaf88a1690f200f178f028240cc485dcab5961667db2fe449ec20e480",
+        "recordsSha256": "7fe86fdb7a38b9c30585a7e43c694b639b0e283ae8e14be98de98bfdbcfc46a4",
+        "storedProvenanceSummary": {
+          "arrangedFaceArea": 12.938046093470422,
+          "cells": 194,
+          "coarseResidualArea": 0.00034051376836949175,
+          "coarseResidualCells": 2,
+          "countryId": "PRK",
+          "envelopeArea": 12.938046093470511,
+          "fineCells": 192,
+          "sourceFeatures": 179,
+          "unresolvedArea": 0
+        }
+      }
+    ],
+    "countCaveat": "Current CHN records/metadata contain 3,319 cells (3,312 fine + 7 residual). Inherited provenance.summary still says 3,320/3,313 from before the contained-cell merge. Derive present membership from canonical records, delivered metadata and the manual merge proof, not this historical summary."
+  },
+  "proofChain": {
+    "latestManualMerge": {
+      "pin": {
+        "path": "reports/tianjin-detached-parcel-audit-20261103/merge-verification.json",
+        "sha256": "6d7768b4a5e237f8f77eed7e293f402a175cae7a88ee2b8528831febe77a0ad9",
+        "byteLength": 2176
+      },
+      "pass": true,
+      "before": {
+        "byteLength": 169444234,
+        "path": "data/derived/chn-2020/candidate-df4f04ceeb9cecb0b5b3/joined-world-input.json",
+        "sha256": "df4f04ceeb9cecb0b5b3320f0e819c40064317f2f03dcc42f0a5746396f793d0"
+      },
+      "after": {
+        "byteLength": 169441215,
+        "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+        "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e"
+      },
+      "baselinePointer": {
+        "byteLength": 251,
+        "path": "data/derived/manual-cell-merges/baseline-5cefd603265f5a1c74b1/active-pointer.json",
+        "sha256": "5cefd603265f5a1c74b115c4086d5d7b51a56fe65f279bb72355ac3e2101337e"
+      },
+      "checks": {
+        "coverage": true,
+        "lineage": true,
+        "reproducibility": true,
+        "scope": true,
+        "sourcePreservation": true,
+        "topology": true
+      },
+      "role": "Despite the field name incrementalVerification, the active proof is catalog contained-cell merge acceptance.",
+      "beforeMatchesManualBaseline": true,
+      "afterMatchesCurrentCanonical": true
+    },
+    "originalChn": {
+      "pin": {
+        "path": "reports/chn-2020/proofs/geometry-79534cd214bb417062d2565bd0aa02406aa788d26d71d48e1e8bb4da87e103cf.json",
+        "sha256": "79534cd214bb417062d2565bd0aa02406aa788d26d71d48e1e8bb4da87e103cf",
+        "byteLength": 65964710
+      },
+      "pass": true,
+      "before": {
+        "path": "reports/maintenance/prompt19-C/western-sector-2020-joined-world-input.json",
+        "sha256": "ce438f6027baa0a0ff8831b224b32ceadd7377791604395d89b5a8b3d491aa3d",
+        "byteLength": 75275879
+      },
+      "after": {
+        "path": "data/derived/chn-2020/candidate-df4f04ceeb9cecb0b5b3/joined-world-input.json",
+        "sha256": "df4f04ceeb9cecb0b5b3320f0e819c40064317f2f03dcc42f0a5746396f793d0",
+        "byteLength": 169444234
+      },
+      "baselinePointer": {
+        "path": "reports/chn-2020/baseline-runtime-pointer.json",
+        "sha256": "652a233e6b26397fdb32bc56781e2fbc6dcc67a1545774a7ed7d571a3e5ad8df",
+        "byteLength": 241
+      },
+      "checks": {
+        "nonTargetPreservation": true,
+        "sourcePins": true,
+        "hierarchy": true,
+        "topology": true,
+        "coverage": true,
+        "residualAudit": true,
+        "reproducibility": true
+      },
+      "linkedPins": [
+        {
+          "expected": {
+            "path": "reports/chn-2020/proofs/geometry-79534cd214bb417062d2565bd0aa02406aa788d26d71d48e1e8bb4da87e103cf.json",
+            "sha256": "79534cd214bb417062d2565bd0aa02406aa788d26d71d48e1e8bb4da87e103cf",
+            "byteLength": 65964710
+          },
+          "observed": {
+            "path": "reports/chn-2020/proofs/geometry-79534cd214bb417062d2565bd0aa02406aa788d26d71d48e1e8bb4da87e103cf.json",
+            "sha256": "79534cd214bb417062d2565bd0aa02406aa788d26d71d48e1e8bb4da87e103cf",
+            "byteLength": 65964710
+          },
+          "pass": true
+        },
+        {
+          "expected": {
+            "path": "reports/maintenance/prompt19-C/western-sector-2020-joined-world-input.json",
+            "sha256": "ce438f6027baa0a0ff8831b224b32ceadd7377791604395d89b5a8b3d491aa3d",
+            "byteLength": 75275879
+          },
+          "observed": {
+            "path": "reports/maintenance/prompt19-C/western-sector-2020-joined-world-input.json",
+            "sha256": "ce438f6027baa0a0ff8831b224b32ceadd7377791604395d89b5a8b3d491aa3d",
+            "byteLength": 75275879
+          },
+          "pass": true
+        },
+        {
+          "expected": {
+            "path": "data/derived/chn-2020/candidate-df4f04ceeb9cecb0b5b3/joined-world-input.json",
+            "sha256": "df4f04ceeb9cecb0b5b3320f0e819c40064317f2f03dcc42f0a5746396f793d0",
+            "byteLength": 169444234
+          },
+          "observed": {
+            "path": "data/derived/chn-2020/candidate-df4f04ceeb9cecb0b5b3/joined-world-input.json",
+            "sha256": "df4f04ceeb9cecb0b5b3320f0e819c40064317f2f03dcc42f0a5746396f793d0",
+            "byteLength": 169444234
+          },
+          "pass": true
+        },
+        {
+          "expected": {
+            "path": "reports/chn-2020/baseline-runtime-pointer.json",
+            "sha256": "652a233e6b26397fdb32bc56781e2fbc6dcc67a1545774a7ed7d571a3e5ad8df",
+            "byteLength": 241
+          },
+          "observed": {
+            "path": "reports/chn-2020/baseline-runtime-pointer.json",
+            "sha256": "652a233e6b26397fdb32bc56781e2fbc6dcc67a1545774a7ed7d571a3e5ad8df",
+            "byteLength": 241
+          },
+          "pass": true
+        },
+        {
+          "expected": {
+            "path": "scripts/chn-2020/prepare-china.py",
+            "sha256": "20e7b9fbe91dc043a83834480fba02d17373398dcfb0bd10eb1bc93038b9c824"
+          },
+          "observed": {
+            "path": "scripts/chn-2020/prepare-china.py",
+            "sha256": "20e7b9fbe91dc043a83834480fba02d17373398dcfb0bd10eb1bc93038b9c824",
+            "byteLength": 63063
+          },
+          "pass": true
+        },
+        {
+          "expected": {
+            "path": "scripts/chn-2020/incremental-coordinator.mjs",
+            "sha256": "30ebb5141af16e9c4d11679b88eff6a230e57bcce11db5484c4f1aaa8ab70985"
+          },
+          "observed": {
+            "path": "scripts/chn-2020/incremental-coordinator.mjs",
+            "sha256": "30ebb5141af16e9c4d11679b88eff6a230e57bcce11db5484c4f1aaa8ab70985",
+            "byteLength": 11292
+          },
+          "pass": true
+        },
+        {
+          "expected": {
+            "path": "scripts/prepare-prompt19-mixed-world.mjs",
+            "sha256": "90cedef52430ab353bd99f1b10b45ba03d4ba372f862a9f0e7ed22f0236f6abd"
+          },
+          "observed": {
+            "path": "scripts/prepare-prompt19-mixed-world.mjs",
+            "sha256": "88ecba38649ec1673208235f9abf4e053f52ce355bc1271f1cda62b0f153a619",
+            "byteLength": 33219
+          },
+          "pass": false
+        },
+        {
+          "expected": {
+            "path": "scripts/prompt14-catalog-core.mjs",
+            "sha256": "39d397229635cfa0fd0166dd6858ef4275b8bde86447b9c444d56e76539ce63c"
+          },
+          "observed": {
+            "path": "scripts/prompt14-catalog-core.mjs",
+            "sha256": "39d397229635cfa0fd0166dd6858ef4275b8bde86447b9c444d56e76539ce63c",
+            "byteLength": 12241
+          },
+          "pass": true
+        },
+        {
+          "expected": {
+            "byteLength": 42,
+            "path": "scripts/chn-2020/requirements.txt",
+            "sha256": "09a92982dac522481e80a20e5a02556a0db882fa6e76ba79790e536d22cd8b82"
+          },
+          "observed": {
+            "path": "scripts/chn-2020/requirements.txt",
+            "sha256": "09a92982dac522481e80a20e5a02556a0db882fa6e76ba79790e536d22cd8b82",
+            "byteLength": 42
+          },
+          "pass": true
+        }
+      ],
+      "role": "Obtained from the manual-merge baseline provenance; its after pin is the manual-merge before pin. A historical PASS is retained evidence, not a new execution.",
+      "afterMatchesManualBefore": true
+    },
+    "nationalBoundary": {
+      "pin": {
+        "byteLength": 370222,
+        "path": "reports/maintenance/20261030-western-sector-independent-verification.json",
+        "sha256": "62be6912793b6137125f15b74f74f81b26a9db6c0890cdd4f01fb4c072081bb3"
+      },
+      "pass": true,
+      "before": {
+        "path": "reports/maintenance/prompt19-C/fine-macro-2020-joined-world-input.json",
+        "sha256": "c9a98be75d28980c2c9390e2d29a7311c745e4625340e75fc3be014e305c3ea5",
+        "byteLength": 69665183
+      },
+      "after": {
+        "path": "reports/maintenance/prompt19-C/western-sector-2020-joined-world-input.json",
+        "sha256": "ce438f6027baa0a0ff8831b224b32ceadd7377791604395d89b5a8b3d491aa3d",
+        "byteLength": 75275879
+      },
+      "cleanupPass": true,
+      "westernPass": true,
+      "reproducibilityPass": true,
+      "role": "Verified western-sector/cleanup predecessor used by original CHN geometry.",
+      "afterMatchesChnBefore": true
+    },
+    "historicReceipt": {
+      "pin": {
+        "byteLength": 241,
+        "path": "reports/chn-2020/baseline-runtime-pointer.json",
+        "sha256": "652a233e6b26397fdb32bc56781e2fbc6dcc67a1545774a7ed7d571a3e5ad8df"
+      },
+      "value": {
+        "catalogVersion": "catalog-v3-prompt19-korea-bd5f69398db196fa244d",
+        "root": "data/derived/prompt19/mixed-world-v2-bd5f69398db196fa244d",
+        "index": {
+          "sha256": "bac01e28fa6e694fe1a2c9974c9bde9c0c5caa519e47b8a10d47d9dc017ae388",
+          "byteLength": 748935
+        }
+      },
+      "isLatestPointer": false
+    },
+    "rawGeometryReceipt": {
+      "pin": {
+        "byteLength": 123996651,
+        "path": "data/derived/chn-2020/geometry-v12/geometry.json",
+        "sha256": "ef33c6341da4125c34ac7c390816bff0cda339f9f12be1fcc81fb90761e0689e"
+      },
+      "baseline": {
+        "byteLength": 75275879,
+        "path": "reports/maintenance/prompt19-C/western-sector-2020-joined-world-input.json",
+        "sha256": "ce438f6027baa0a0ff8831b224b32ceadd7377791604395d89b5a8b3d491aa3d"
+      },
+      "isLatestCanonical": false,
+      "staleForCurrentReplay": "Geometry-v12 and the df4f04 CHN joined-world replay predate the active 1765f1 manual merge. Replaying either as a latest-base replacement would drop that correction."
+    }
+  },
+  "adoptedSourceProfiles": [
+    {
+      "countryId": "CHN",
+      "lock": {
+        "byteLength": 2159,
+        "countryId": "CHN",
+        "path": "data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json",
+        "sha256": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13"
+      },
+      "hierarchy": {
+        "byteLength": 1142103,
+        "countryId": "CHN",
+        "path": "data/source-locks/chn-2020/CHN-hierarchy.json",
+        "sha256": "072ddaf551d5aec7061d9f5301c213820d554f77daa5d489f654b123d15fcfc2"
+      },
+      "schemaVersion": "incremental-country-source-lock-v1",
+      "sources": [
+        {
+          "adminLevel": 3,
+          "artifact": {
+            "byteLength": 88780624,
+            "path": "data/raw/chn-2020/references/geoBoundaries-CHN-ADM3.geojson",
+            "sha256": "3cc71d6cd23e7dbb5646422b40dd92a7a74d8779f340eb9377158c961dec310e"
+          },
+          "boundaryBasis": "administrative",
+          "license": {
+            "attribution": "© OpenStreetMap contributors / Lee Beryman, Wambacher; geoBoundaries / William & Mary geoLab, Runfola et al. (2020). Adapted database offered under ODbL 1.0; raw source retained. https://www.openstreetmap.org/copyright",
+            "name": "ODbL 1.0 source database; geoBoundaries distribution CC BY 4.0",
+            "redistributionAllowed": true,
+            "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+          },
+          "originalCrs": "OGC:CRS84 longitude,latitude; no datum/GCJ02/BD09 conversion",
+          "scenarioDateCaveat": "Experimental 2020-01-01 scenario only. Not certified exact 2020 or wholly 2017 administrative boundaries. No unverified historical edits.",
+          "sourceId": "geoboundaries-CHN-ADM3-62558664-9469f095",
+          "temporalCoverage": "metadata represented 2017; source XML proves processing in August 2021; mixed/uncertified vintage",
+          "url": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09592ced973a3448cf66b6100b741b64c0d/releaseData/gbOpen/CHN/ADM3/geoBoundaries-CHN-ADM3.geojson",
+          "version": "9469f09592ced973a3448cf66b6100b741b64c0d/CHN-ADM3-62558664"
+        }
+      ],
+      "normalizedInput": {
+        "byteLength": 77987491,
+        "path": "data/raw/chn-2020/normalized-boundaries.geojson",
+        "sha256": "69fba4066901bd212b9c9696c91c6cc90a4c120ed89adf75cc07df11856e1697"
+      },
+      "preprocessing": {
+        "code": [
+          {
+            "byteLength": 63063,
+            "path": "scripts/chn-2020/prepare-china.py",
+            "sha256": "20e7b9fbe91dc043a83834480fba02d17373398dcfb0bd10eb1bc93038b9c824"
+          }
+        ],
+        "description": "Property-only normalization; all original source coordinates/components/holes and distributor shapeID preserved. Offline gameplay partition separately clips to the unchanged active CHN envelope and records residual gains."
+      },
+      "sourceFeatureCount": 2864,
+      "normalizedFeatureCount": 2864,
+      "uniqueRawFeatureIds": 2864,
+      "normalizedCountryIds": [
+        "CHN"
+      ],
+      "macroGroups": 31,
+      "assignments": 1663,
+      "unresolved": 1201,
+      "modesForPrompt22": {
+        "currentInputInterpretation": "planned: use these verified adopted raw/normalized/hierarchy artifacts and the CURRENT canonical cells; no new data adoption",
+        "currentBaseReplay": "planned: identity replay can be used only after full current base/code/artifact verification; it is not a new-source generation test",
+        "rawGeneration": "historical CHN geometry-v12 regeneration requires its old western-sector base, Python and exact pinned profile; direct use against the latest manual-merge base is unsupported",
+        "validationRunIn22_01": "read actual raw and normalized features, source/hierarchy pins and current metadata; no country candidate generated"
+      },
+      "sourceFactsStatus": "Recorded from already-adopted local source locks. Publisher, date and license were not newly researched or independently re-adopted in this task."
+    },
+    {
+      "countryId": "KOR",
+      "lock": {
+        "byteLength": 3371,
+        "countryId": "KOR",
+        "path": "data/source-locks/prompt19/KOR-ADM2-2020.json",
+        "sha256": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12"
+      },
+      "hierarchy": {
+        "byteLength": 130991,
+        "countryId": "KOR",
+        "path": "data/source-locks/prompt19/KOR-macro-hierarchy.json",
+        "sha256": "afc73949fece273c09850a7b5612375f5e40ba8b3b4e04d129a5263b22f523f4"
+      },
+      "schemaVersion": "prompt19-country-source-lock-v1",
+      "sources": [
+        {
+          "sourceId": "geoboundaries-gbOpen-KOR-ADM2-2020",
+          "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09592ced973a3448cf66b6100b741b64c0d/releaseData/gbOpen/KOR/ADM2/geoBoundaries-KOR-ADM2.geojson",
+          "version": "9469f09592ced973a3448cf66b6100b741b64c0d/KOR-ADM2-91817680/228-actual-features",
+          "publishedAt": null,
+          "retrievedAt": "2026-10-29T07:32:36.958Z",
+          "boundaryBasis": "administrative",
+          "adminLevel": 2,
+          "temporalCoverage": "2020 as represented by geoBoundaries KOR ADM2; Si/Kun districts and city districts. Fixed GeoJSON has 228 features although its metadata states 229.",
+          "scenarioDateCaveat": "Year 2020 is the source-represented year, not certification of exact boundaries on 2020-01-01. Metadata reports 229 units but the fixed published GeoJSON contains 228; no missing polygon or parent identity is guessed. Fixed game country/coast/island/shared-border envelopes remain authoritative. Source outside the envelope and uncovered baseline residuals require independent reporting.",
+          "originalCrs": "OGC:CRS84 (longitude,latitude); equivalent 2D positions to EPSG:4326 under the contract axis order",
+          "license": {
+            "name": "CC BY 3.0 as designated in geoBoundaries dataset metadata; CC BY 4.0 geoBoundaries derivative/distribution",
+            "url": "https://creativecommons.org/licenses/by/3.0/",
+            "attribution": "geoBoundaries / William & Mary geoLab, https://www.geoboundaries.org ; source credited as geoBoundaries and Thomas Brinkhoff / City Population, https://www.citypopulation.de/en/southkorea/admin/ ; Runfola et al. (2020), doi:10.1371/journal.pone.0231866. Adapted to the game schema; no institutional endorsement implied.",
+            "redistributionAllowed": true
+          },
+          "artifact": {
+            "path": "data/raw/prompt19/KOR/geoboundaries-adm2-2020-9469f095/source.geojson",
+            "sha256": "c367911b02f2cd7dcae6512087d84965131971de0c9def2fc5d0ed9a7392f2d8",
+            "byteLength": 1203660
+          }
+        }
+      ],
+      "normalizedInput": {
+        "path": "data/raw/prompt19/KOR/geoboundaries-adm2-2020-9469f095/normalized-boundaries.geojson",
+        "sha256": "2bd78b22bd1363ed20425ae1068626b46f7cf852431ccb9ce99f80daddc835e2",
+        "byteLength": 1064265
+      },
+      "preprocessing": {
+        "description": "Fixed geoBoundaries KOR ADM2 2020 source, 228 actual features versus 229 in upstream metadata. Preserve all source coordinates/components/holes and IDs. Only property names and CRS labels are normalized. Source parent codes are absent, so sourceParentId is null. No dissolve, clipping, simplification, snapping, filling, repair or invented boundary. Shared candidate engine performs alignment separately. Distribution license is from geoBoundaries citation/metadata, not inferred from City Population population-data terms.",
+        "code": [
+          {
+            "path": "scripts/prompt19/KOR/acquire-adm2-source.mjs",
+            "sha256": "9210e01613cf826dd772718cc8756c726b76c773bc5acbdc9e65e216e1ff4761",
+            "byteLength": 2103
+          },
+          {
+            "path": "scripts/prompt19/KOR/normalize-adm2-source.mjs",
+            "sha256": "b7e115eee3ab23cbde9bf0b24f545087050406eaf3531a55f09a8359aa0b9986",
+            "byteLength": 8309
+          }
+        ]
+      },
+      "sourceFeatureCount": 228,
+      "normalizedFeatureCount": 228,
+      "uniqueRawFeatureIds": 228,
+      "normalizedCountryIds": [
+        "KOR"
+      ],
+      "macroGroups": 17,
+      "assignments": 228,
+      "unresolved": 0,
+      "modesForPrompt22": {
+        "currentInputInterpretation": "planned: use these verified adopted raw/normalized/hierarchy artifacts and the CURRENT canonical cells; no new data adoption",
+        "currentBaseReplay": "planned: identity replay can be used only after full current base/code/artifact verification; it is not a new-source generation test",
+        "rawGeneration": "historical KOR/PRK core can produce small synthetic candidates; the existing wrapper is currently rejected before generation and is not a latest-base producer",
+        "validationRunIn22_01": "read actual raw and normalized features, source/hierarchy pins and current metadata; no country candidate generated"
+      },
+      "sourceFactsStatus": "Recorded from already-adopted local source locks. Publisher, date and license were not newly researched or independently re-adopted in this task."
+    },
+    {
+      "countryId": "PRK",
+      "lock": {
+        "byteLength": 2504,
+        "countryId": "PRK",
+        "path": "data/source-locks/prompt19/PRK.json",
+        "sha256": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c"
+      },
+      "hierarchy": {
+        "byteLength": 82983,
+        "countryId": "PRK",
+        "path": "data/source-locks/prompt19/PRK-macro-hierarchy.json",
+        "sha256": "e8f3afeba4da1c58e13710c598fa09ca115be1d53c61e3ffdd6173ee339c6134"
+      },
+      "schemaVersion": "prompt19-country-source-lock-v1",
+      "sources": [
+        {
+          "adminLevel": 2,
+          "artifact": {
+            "byteLength": 1694102,
+            "path": "data/raw/prompt19/PRK/geoBoundaries-PRK-ADM2.geojson",
+            "sha256": "4265ce501c4402a8bafdc27298c8462e41ed6f3170d50624503c3770b8ce91e9"
+          },
+          "boundaryBasis": "administrative",
+          "license": {
+            "attribution": "DPR Korea administrative boundaries: World Food Programme, OCHA ROAP; distributed by geoBoundaries, gbOpen PRK ADM2 PRK-ADM2-82179303, revision 9469f09. CC BY 3.0 IGO, https://creativecommons.org/licenses/by/3.0/igo/. Original: https://data.humdata.org/dataset/dpr-korea-administrative-boundaries. Changes: properties normalized; candidate generation intersects original components with pinned project coarse parents; no source coordinates moved.",
+            "name": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+            "redistributionAllowed": true,
+            "url": "https://creativecommons.org/licenses/by/3.0/igo/"
+          },
+          "originalCrs": "OGC:CRS84 (WGS84 longitude,latitude); values unchanged for EPSG:4326 GeoJSON",
+          "publishedAt": null,
+          "retrievedAt": "2026-10-29T04:51:48Z",
+          "scenarioDateCaveat": "Not an exact reconstruction or certification of 2020-01-01. Metadata years conflict (gbOpen 2019 vs gbHumanitarian 2013); build date 2023-12-12 is a distribution date, not boundary effective date.",
+          "sourceId": "geoboundaries-gbOpen-PRK-ADM2-82179303",
+          "temporalCoverage": "gbOpen metadata: 2019 represented; related gbHumanitarian WFP/HDX metadata: 2013 represented. Underlying survey/geometry vintage unresolved.",
+          "url": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/PRK/ADM2/geoBoundaries-PRK-ADM2.geojson",
+          "version": "geoBoundaries gbOpen PRK-ADM2-82179303 / revision 9469f09 / build 2023-12-12"
+        }
+      ],
+      "normalizedInput": {
+        "byteLength": 1488933,
+        "path": "data/raw/prompt19/PRK/normalized-adm2.geojson",
+        "sha256": "0cf590800aebb1967975ad55175f2f64da5c683eabbc1354b1645736ee52da99"
+      },
+      "preprocessing": {
+        "code": [
+          {
+            "byteLength": 5241,
+            "path": "scripts/prompt19/PRK/normalize-source.mjs",
+            "sha256": "e145ab252b7756b9916ac44acc15097a6a2089dc441ced78d3fd353b4e54ac3f"
+          }
+        ],
+        "description": "Retain all 179 original shapeID feature identities and all polygon coordinates/components/holes unchanged. Map shapeName to name; sourceParentId=null because no native ADM1 field is supplied. CRS84 WGS84 values require no numeric conversion. Common pinned generator alone intersects coarse parents. No simplification, snap, repair, synthetic fill, global IDs or publication."
+      },
+      "sourceFeatureCount": 179,
+      "normalizedFeatureCount": 179,
+      "uniqueRawFeatureIds": 179,
+      "normalizedCountryIds": [
+        "PRK"
+      ],
+      "macroGroups": 11,
+      "assignments": 179,
+      "unresolved": 0,
+      "modesForPrompt22": {
+        "currentInputInterpretation": "planned: use these verified adopted raw/normalized/hierarchy artifacts and the CURRENT canonical cells; no new data adoption",
+        "currentBaseReplay": "planned: identity replay can be used only after full current base/code/artifact verification; it is not a new-source generation test",
+        "rawGeneration": "historical KOR/PRK core can produce small synthetic candidates; the existing wrapper is currently rejected before generation and is not a latest-base producer",
+        "validationRunIn22_01": "read actual raw and normalized features, source/hierarchy pins and current metadata; no country candidate generated"
+      },
+      "sourceFactsStatus": "Recorded from already-adopted local source locks. Publisher, date and license were not newly researched or independently re-adopted in this task."
+    }
+  ],
+  "pinAudit": {
+    "method": "Byte-hash all delivery artifacts; traverse declared pin objects in current provenance, canonical report, locks, hierarchy, active metadata provenance, selected proofs and historical handoff; compare historical expectations separately.",
+    "declaredIdentities": 370,
+    "matchedIdentities": 360,
+    "unmatchedIdentities": 10,
+    "activeRequired": {
+      "checked": 340,
+      "passed": 340,
+      "failures": []
+    },
+    "missingHistoricalArtifacts": [
+      {
+        "expected": {
+          "path": "reports/maintenance/prompt19-C/kor-adm2-2020-joined-world-input.json",
+          "sha256": "5d3d8a8d07ea9979b507378d0d5821a245b61b5a17277b9afccbeb519b9a78ff",
+          "byteLength": 70647194
+        },
+        "pass": false,
+        "origins": [
+          "canonical-bundle/report/fineMacroInput/bundle"
+        ],
+        "observed": {
+          "path": "reports/maintenance/prompt19-C/kor-adm2-2020-joined-world-input.json",
+          "error": "ENOENT: no such file or directory, lstat 'C:\\Users\\SSAFY\\Desktop\\gen\\local-map\\reports\\maintenance\\prompt19-C\\kor-adm2-2020-joined-world-input.json'"
+        }
+      },
+      {
+        "expected": {
+          "path": "reports/maintenance/prompt19-C/kor-adm2-2020-joint-arrangement-cells.geojson",
+          "sha256": "961b724ad1791c82aa93baf52c8505b91734eeca2e9ad5c62f31901423b7edc6",
+          "byteLength": 5468098
+        },
+        "pass": false,
+        "origins": [
+          "canonical-bundle/report/fineMacroInput/cells"
+        ],
+        "observed": {
+          "path": "reports/maintenance/prompt19-C/kor-adm2-2020-joint-arrangement-cells.geojson",
+          "error": "ENOENT: no such file or directory, lstat 'C:\\Users\\SSAFY\\Desktop\\gen\\local-map\\reports\\maintenance\\prompt19-C\\kor-adm2-2020-joint-arrangement-cells.geojson'"
+        }
+      },
+      {
+        "expected": {
+          "path": "reports/maintenance/prompt19-C/national-boundary-2020-joined-world-input.json",
+          "sha256": "b3f308a0c025c3856b5833ed677e22b75af85910ab53b916940eddafedfeeeec",
+          "byteLength": 70747824
+        },
+        "pass": false,
+        "origins": [
+          "proof/nationalBoundaryVerification/cleanupBaseline"
+        ],
+        "observed": {
+          "path": "reports/maintenance/prompt19-C/national-boundary-2020-joined-world-input.json",
+          "error": "ENOENT: no such file or directory, lstat 'C:\\Users\\SSAFY\\Desktop\\gen\\local-map\\reports\\maintenance\\prompt19-C\\national-boundary-2020-joined-world-input.json'"
+        }
+      },
+      {
+        "expected": {
+          "path": "data/derived/prompt19/baseline-v1/artifact-index.json",
+          "sha256": "a787f630041d7dbfb7c1cb13e0b7dde0d705c5720fae541f74ca171b919fc1f6",
+          "byteLength": 581
+        },
+        "pass": false,
+        "origins": [
+          "historical-handoff/baseline-index"
+        ],
+        "observed": {
+          "path": "data/derived/prompt19/baseline-v1/artifact-index.json",
+          "error": "ENOENT: no such file or directory, lstat 'C:\\Users\\SSAFY\\Desktop\\gen\\local-map\\data\\derived\\prompt19\\baseline-v1'"
+        }
+      },
+      {
+        "expected": {
+          "path": "data/derived/prompt19/coarse-world-v1/artifact-index.json",
+          "sha256": "66c1791b985ff5e012c6900a9bec97c22959a7acc7df47ad3645948fc4e24b25",
+          "byteLength": 748788
+        },
+        "pass": false,
+        "origins": [
+          "historical-handoff/coarse-index"
+        ],
+        "observed": {
+          "path": "data/derived/prompt19/coarse-world-v1/artifact-index.json",
+          "error": "ENOENT: no such file or directory, lstat 'C:\\Users\\SSAFY\\Desktop\\gen\\local-map\\data\\derived\\prompt19\\coarse-world-v1'"
+        }
+      }
+    ],
+    "historicalCodeDrift": [
+      {
+        "expected": {
+          "path": "scripts/prepare-prompt19-joined-candidates.mjs",
+          "sha256": "cfbe41f2ef1d6ca3e1e0388f818e41aa7ef53281e1afec062b52b52b1cd83190",
+          "byteLength": 7722
+        },
+        "pass": false,
+        "origins": [
+          "historical-handoff/commonGenerator/0"
+        ],
+        "observed": {
+          "path": "scripts/prepare-prompt19-joined-candidates.mjs",
+          "sha256": "ae4c70b235e0caecf6d3f7520f2b917aa52b8029bc6175ba4f93a89a935c8c3f",
+          "byteLength": 8522,
+          "lfsPointerOnly": false,
+          "physicalPath": "scripts/prepare-prompt19-joined-candidates.mjs"
+        }
+      },
+      {
+        "expected": {
+          "path": "scripts/prompt19-source-arrangement.mjs",
+          "sha256": "941ea3f50ce7471f11eb0583251459d088b69de0a45b5d2639e9495098130227",
+          "byteLength": 17043
+        },
+        "pass": false,
+        "origins": [
+          "historical-handoff/commonGenerator/1"
+        ],
+        "observed": {
+          "path": "scripts/prompt19-source-arrangement.mjs",
+          "sha256": "e24f3a0e50c071009ef1722c6e93ee6372e12cf458c0b60cf551d9e815d3a472",
+          "byteLength": 17519,
+          "lfsPointerOnly": false,
+          "physicalPath": "scripts/prompt19-source-arrangement.mjs"
+        }
+      },
+      {
+        "expected": {
+          "path": "scripts/prepare-prompt19-mixed-world.mjs",
+          "sha256": "3c2314e5ec2ec2142ef8f1632b966af13971d057f5a6742d80f389fcbc0e2201",
+          "byteLength": 13356
+        },
+        "pass": false,
+        "origins": [
+          "historical-handoff/commonGenerator/4"
+        ],
+        "observed": {
+          "path": "scripts/prepare-prompt19-mixed-world.mjs",
+          "sha256": "88ecba38649ec1673208235f9abf4e053f52ce355bc1271f1cda62b0f153a619",
+          "byteLength": 33219,
+          "lfsPointerOnly": false,
+          "physicalPath": "scripts/prepare-prompt19-mixed-world.mjs"
+        }
+      },
+      {
+        "expected": {
+          "path": "scripts/verify-prompt19-mixed-world.mjs",
+          "sha256": "158cbdd044a803748bf18499d60553837067eed9323d192b74a50d73bb93af35",
+          "byteLength": 8165
+        },
+        "pass": false,
+        "origins": [
+          "historical-handoff/commonGenerator/5"
+        ],
+        "observed": {
+          "path": "scripts/verify-prompt19-mixed-world.mjs",
+          "sha256": "ff1d602261b1dc56b0f7bf28525f24e25499d566f8baae09ee2ce11f4c2a4be6",
+          "byteLength": 8563,
+          "lfsPointerOnly": false,
+          "physicalPath": "scripts/verify-prompt19-mixed-world.mjs"
+        }
+      },
+      {
+        "expected": {
+          "path": "scripts/prompt14-catalog-topology.mjs",
+          "sha256": "4b4759221bc4cbb19d143e11d62e0b247dadc52c4829b5e5d4fc849ec2a12fde",
+          "byteLength": 10344
+        },
+        "pass": false,
+        "origins": [
+          "historical-handoff/preparationContract/4"
+        ],
+        "observed": {
+          "path": "scripts/prompt14-catalog-topology.mjs",
+          "sha256": "b499dec261c08e75f41afee419e0a844d01b659de68fb12cb25265507cb848b9",
+          "byteLength": 10659,
+          "lfsPointerOnly": false,
+          "physicalPath": "scripts/prompt14-catalog-topology.mjs"
+        }
+      }
+    ],
+    "originalChnPackagerDrift": [
+      {
+        "expected": {
+          "path": "scripts/prepare-prompt19-mixed-world.mjs",
+          "sha256": "90cedef52430ab353bd99f1b10b45ba03d4ba372f862a9f0e7ed22f0236f6abd"
+        },
+        "observed": {
+          "path": "scripts/prepare-prompt19-mixed-world.mjs",
+          "sha256": "88ecba38649ec1673208235f9abf4e053f52ce355bc1271f1cda62b0f153a619",
+          "byteLength": 33219
+        },
+        "pass": false
+      }
+    ],
+    "interpretation": "The 10 mismatches in the broad historical audit are explicit limitations, not passes: five absent historical paths and five historical code expectations. An additional old CHN packager code pin differs from the current packager. No current indexed delivery, adopted source/hierarchy, canonical bundle or current metadata producer pin failed.",
+    "lfs": {
+      "repositoryTrackedPayloads": 43,
+      "selectedPayloadsChecked": 10,
+      "selectedPayloadBytes": 863192953,
+      "failures": [],
+      "payloads": [
+        {
+          "sha256": "df4f04ceeb9cecb0b5b3320f0e819c40064317f2f03dcc42f0a5746396f793d0",
+          "marker": "*",
+          "path": "data/derived/chn-2020/candidate-df4f04ceeb9cecb0b5b3/joined-world-input.json",
+          "pass": true
+        },
+        {
+          "sha256": "ef33c6341da4125c34ac7c390816bff0cda339f9f12be1fcc81fb90761e0689e",
+          "marker": "*",
+          "path": "data/derived/chn-2020/geometry-v12/geometry.json",
+          "pass": true
+        },
+        {
+          "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+          "marker": "*",
+          "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+          "pass": true
+        },
+        {
+          "sha256": "8f84f45b070b85042cf2bb2e0a9054d7e9b11330c9c47dd06c85479d2ede559e",
+          "marker": "*",
+          "path": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee/detail/countries/CHN.geojson.gz",
+          "pass": true
+        },
+        {
+          "sha256": "69fba4066901bd212b9c9696c91c6cc90a4c120ed89adf75cc07df11856e1697",
+          "marker": "*",
+          "path": "data/raw/chn-2020/normalized-boundaries.geojson",
+          "pass": true
+        },
+        {
+          "sha256": "1d1cdd59eae6da72950e4666da587ae125f09a94a02f8b89720d1c9240eb7d72",
+          "marker": "*",
+          "path": "data/raw/chn-2020/references/gb3-CHN-ADM1.geojson",
+          "pass": true
+        },
+        {
+          "sha256": "3cc71d6cd23e7dbb5646422b40dd92a7a74d8779f340eb9377158c961dec310e",
+          "marker": "*",
+          "path": "data/raw/chn-2020/references/geoBoundaries-CHN-ADM3.geojson",
+          "pass": true
+        },
+        {
+          "sha256": "4c2590f560cb19d591b768bf0fa2b9230a69228bc1bc0b91fdb456c0ebe40e81",
+          "marker": "*",
+          "path": "reports/maintenance/prompt19-C/boundary-cleanup-2020-joined-world-input.json",
+          "pass": true
+        },
+        {
+          "sha256": "c9a98be75d28980c2c9390e2d29a7311c745e4625340e75fc3be014e305c3ea5",
+          "marker": "*",
+          "path": "reports/maintenance/prompt19-C/fine-macro-2020-joined-world-input.json",
+          "pass": true
+        },
+        {
+          "sha256": "ce438f6027baa0a0ff8831b224b32ceadd7377791604395d89b5a8b3d491aa3d",
+          "marker": "*",
+          "path": "reports/maintenance/prompt19-C/western-sector-2020-joined-world-input.json",
+          "pass": true
+        }
+      ],
+      "method": "git lfs ls-files --long reports materialized * entries; selected reachable LFS files were physically read and their SHA-256 matched both recorded pins and Git LFS OIDs. No fetch or checkout was performed."
+    },
+    "recoveryPolicy": "Latest active inputs are available, so no repair was needed for 22-01. Missing historical paths are not tracked at HEAD; git lfs pull alone is not a recovery plan. If exact historical regeneration becomes necessary, recover the exact expected bytes in an isolated historical workspace or use verified archived outputs with explicit mode/limitations. Do not point current to coarse-world, fabricate aliases, regenerate the world, or rewrite source-lock/proof/handoff hashes."
+  },
+  "generationPathConstraints": [
+    {
+      "component": "metadata reader and metadata adapters",
+      "files": [
+        "scripts/geography/current-input.ts",
+        "scripts/geography/country-adapters.ts"
+      ],
+      "countryAndProfile": "Derives fine profiles from provenance.fineCountries and sourceLockArtifacts/hierarchyArtifacts. Requires one source per lock, shapeID, hierarchy macroGroups and members/assignments/unresolved. Coarse source is the pinned Natural Earth ADM1 input.",
+      "timeAndCounts": "Scenario date from incremental.scenarioDate or historical 2020-01-01 fallback. Validates current descriptor/index/parents/cell identities; profile feature counts are derived from the raw file.",
+      "predecessor": "Uses current canonical bundle and existing administrative/previous-parent ordinals. Extracts feature properties and discards large polygon coordinates.",
+      "outputAndSideEffects": "Pure file reads and assertUnchanged; no geometry candidate registry or producer. Does not read the geography registry pointer itself.",
+      "reuse": "PinnedInputReader, readFineProfile semantics and raw/name/parent joins; new geometry baseline reader must retain full canonical shapes and bind both active pointers."
+    },
+    {
+      "component": "KOR/PRK geometry core",
+      "files": [
+        "scripts/prompt19-country-core.mjs"
+      ],
+      "countryAndProfile": "z.enum([KOR, PRK]) in country, feature and source-lock schemas; prompt19-country-source-lock-v1. CHN incremental-country-source-lock-v1 is not accepted by this schema.",
+      "timeAndCounts": "No generic source count constant; source artifact/version is part of local identity. Validation inherits CANONICAL_P0_VALIDATOR_POLICY; do not promote profile counts into common country gates.",
+      "predecessor": "buildPrompt19CountryCandidate({countryId,sourceLock,normalized,envelope,coarseParents,baselineIdentity}); local identity includes source version/artifact/feature/component, coarse parent and normalized geometry. coarseParentTerritoryId is not an arbitrary latest multi-predecessor relation.",
+      "outputAndSideEffects": "Returns local cells/topology/residual diagnostics/validation in memory. No runtime writes or final global ordinal allocation.",
+      "reuse": "Canonical geometry, stable identity ingredients, source component/hole trace and local adjacency/coverage operations. Generalize predecessor intersection/seed lineage in a new version rather than weakening historical schemas."
+    },
+    {
+      "component": "KOR/PRK wrapper and physical path checks",
+      "files": [
+        "scripts/prepare-prompt19-country.mjs",
+        "scripts/prompt19-country-files.mjs"
+      ],
+      "countryAndProfile": "preparePrompt19Country(countryId, root=process.cwd()); CLI positional country. Defaults to data/source-locks/prompt19/<country>.json, which selects old KOR ADM3 rather than active KOR ADM2.",
+      "timeAndCounts": "Requires prompt19-handoff-v1, baseline-v1 and all PROMPT19_GENERATOR_FILES in handoff.commonGenerator.files; checks recorded bytes, not the current function alone.",
+      "predecessor": "Current pointer must equal the historical handoff.coarseWorld version/index. baseline-v1 and coarse-world-v1 are absent in this checkout.",
+      "outputAndSideEffects": "data/derived/prompt19/candidates/<KOR|PRK>/<20-hex-key>; rejects existing output. Raw/code physical country scope and nearest existing output ancestor are checked before mkdir. Writes cells, topology, residuals, validation, manifest and artifact-index with wx; no runId/staging/retry protocol.",
+      "reuse": "safeRelative/inside, realpath checks, country scope and no-overwrite behavior. Keep legacy signature/refusals; route new work through explicit versioned input/output context.",
+      "observed": {
+        "expectedFiles": [
+          "scripts/prepare-prompt19-country.mjs",
+          "scripts/prompt19-country-core.mjs",
+          "scripts/prompt19-country-files.mjs",
+          "scripts/prompt14-catalog-core.mjs",
+          "scripts/prompt14-catalog-topology.mjs",
+          "scripts/prompt14-source-gate.mjs",
+          "scripts/prompt14-exact-ring.mjs",
+          "package-lock.json"
+        ],
+        "missingFromTopLevel": [
+          "scripts/prepare-prompt19-country.mjs"
+        ],
+        "nestedPreparationInventoryComplete": true,
+        "observedKORRejection": "PROMPT19_GENERATOR_CONTRACT_REQUIRED",
+        "observedPRKRejection": "PROMPT19_GENERATOR_CONTRACT_REQUIRED",
+        "note": "Both existing exported function calls rejected before any generator/output. The top-level handoff is a later joint-arrangement contract, while the original wrapper inventory survives under preparationContract. Do not rewrite historical hashes or substitute the nested contract silently."
+      }
+    },
+    {
+      "component": "historical joint KOR/PRK arrangement",
+      "files": [
+        "scripts/prepare-prompt19-joined-candidates.mjs",
+        "scripts/prompt19-source-arrangement.mjs",
+        "scripts/prompt19-joined-topology.mjs"
+      ],
+      "countryAndProfile": "Fixed KOR+PRK, or PRK-only --prk-probe. Supports --kor-source-lock, --prk-source-lock and --output-prefix; these options do not make it country-generic.",
+      "timeAndCounts": "Default historical locks; exact source arrangement and source-free residual policy. Fine-macro and boundary cleanup are later historical stages.",
+      "predecessor": "Restores non-selected countries from coarse-world-v1, reads envelopes/coarse parents from baseline-v1 and stitches global neighbors/edges.",
+      "outputAndSideEffects": "Top-level executable module writes reports/maintenance/prompt19-C and snapshots/country candidates, even when imported. --output-prefix only changes some output names; it does not isolate every path.",
+      "reuse": "Extract reviewed pure arrangement/topology operations where appropriate; never call this whole coordinator for a latest-base single-country replacement."
+    },
+    {
+      "component": "CHN geometry",
+      "files": [
+        "scripts/chn-2020/prepare-china.py",
+        "scripts/chn-2020/requirements.txt"
+      ],
+      "countryAndProfile": "Fixed CHN geoBoundaries ADM3 source 62558664 at revision 9469f095; profile contains source-specific residual, contact, numerical exception and coast policies.",
+      "timeAndCounts": "2020-01-01 experimental scenario; source metadata 2017 and processing evidence 2021, without exact scenario-date certification. 2,864 raw features are a property of this adopted distribution.",
+      "predecessor": "BASELINE is reports/maintenance/prompt19-C/western-sector-2020-joined-world-input.json, not the active manual-merge bundle. Geometry-v12 binds that baseline and source-decision pins.",
+      "outputAndSideEffects": "--output defaults to data/derived/chn-2020/work, ROOT is fixed from __file__. Also writes immutable normalized-boundaries.geojson and a content-addressed CHN source lock outside --output. Returns cells, neighborFeatures and CHN-touching global edges.",
+      "dependencies": "Python command plus shapely==2.2.0, pyproj==3.8.0, numpy==2.5.4. Python was not found on PATH in this shell; generation packages were not installed or executed.",
+      "reuse": "Source/profile interpretation and explicit numeric/residual ledger. Keep generation optional/lazy and move all paths into a run context before supporting fresh generation; do not copy neighbor mutation into Prompt22."
+    },
+    {
+      "component": "CHN incremental coordinator",
+      "files": [
+        "scripts/chn-2020/incremental-coordinator.mjs"
+      ],
+      "countryAndProfile": "CHN only, sourceIds.size===2864, fineCountries=[CHN,KOR,PRK], fixed source decision/hierarchy/macro source and scenario date.",
+      "timeAndCounts": "The preserved baseline receipt and geometry baseline must match; --geometry-replay requires exact geometry bytes. Historical summary reports 3,320 CHN cells before the later manual merge.",
+      "predecessor": "reports/chn-2020/baseline-runtime-pointer.json is reused if it exists; it is not refreshed from current. Expands baselineCellIds through record/previous-parent seedParentIds, keeps all seeds and chooses a representative seed for the runtime old-parent field.",
+      "outputAndSideEffects": "Import executes immediately. Creates the fixed baseline receipt if missing, verifies its delivery index, spawns python if default geometry-v1 is missing, writes candidate-<key> and optional --replay-output. Replaces non-target feature geometry with neighborFeatures and assembles touching global edges/topology.pass:true.",
+      "reuse": "Target-only filtering of current records, explicit source/hierarchy partition and complete transitive seed expansion. New code must independently verify positive-area predecessor sets, preserve exact non-target geometry and submit shared-border proposals to 23."
+    },
+    {
+      "component": "global mixed-world packager",
+      "files": [
+        "scripts/prepare-prompt19-mixed-world.mjs",
+        "scripts/catalog-cell-merge-gate.mjs"
+      ],
+      "countryAndProfile": "Completed prompt19-joined-world-input-v1 only. Incremental branch requires countryId===CHN, fixed fine-country set [CHN,KOR,PRK], matching locks and CHN code pins. Manual-contained-cell-merge has a separate acceptance gate.",
+      "timeAndCounts": "Requires full topology pass and no report.invalid/unresolved. --check-input still performs complete historical baseline, proof, raw/normalized/code/hierarchy acceptance; no generic integration-pending state.",
+      "predecessor": "Checks baseline receipt/index/provenance/canonical bundle/proof relationships; protects already active fine countries before activation.",
+      "outputAndSideEffects": "Top-level executable. Without --check-input writes data/derived/prompt19/mixed-world-v2-<key>, artifacts, tiles and versioned pointer. Nonincremental activation defaults on unless --no-activate; CHN incremental requires --activate. --check-input exits before output and activation; it was not run in 22-01.",
+      "reuse": "Read-only pin/proof validation patterns and fine-preservation checks. Candidate-specific verifier and integration-pending format belong to 22; completed edges, ID/ordinal assignment, publication and active switching remain in 23."
+    }
+  ],
+  "codeConsumers": [
+    {
+      "producer": "buildPrompt19CountryCandidate / prompt19SourceLockSchema",
+      "consumers": [
+        "scripts/prepare-prompt19-country.mjs",
+        "scripts/prompt19-country-candidate.node-test.mjs",
+        "scripts/prompt19/KOR/source.node-test.mjs",
+        "scripts/prompt19/KOR/adm2-source.node-test.mjs"
+      ],
+      "impact": "Country enum and source-lock strict fields are shared by source tests. Current active KOR uses ADM2; KOR/source.node-test.mjs also preserves a distinct historical 3,504-feature ADM3 profile."
+    },
+    {
+      "producer": "preparePrompt19Country(countryId,root)",
+      "consumers": [
+        "scripts/prompt19/KOR/run-candidate.mjs",
+        "scripts/prompt19/KOR/reproduce-common-failure.mjs",
+        "scripts/prompt19/PRK/verify-candidate.mjs (reproduction command)",
+        "reports/maintenance/prompt19-handoff.json branches and preparationContract"
+      ],
+      "impact": "Preserve positional CLI and function signature plus explicit refusal semantics. run-candidate writes a country verification report even after rejection; it was not invoked in this task."
+    },
+    {
+      "producer": "resolvePrompt19Input / createPrompt19CandidateDirectory",
+      "consumers": [
+        "scripts/prepare-prompt19-country.mjs",
+        "scripts/prompt19-country-files.node-test.mjs"
+      ],
+      "impact": "KOR/PRK and 20-hex output guard, physical scope, symlink/junction escapes and duplicate output refusal are historical behavior. Use a versioned helper for new country/run paths."
+    },
+    {
+      "producer": "historical handoff.commonGenerator.files vs preparationContract.commonGenerator.files",
+      "consumers": [
+        "scripts/prepare-prompt19-country.mjs",
+        "reports/maintenance/prompt19-handoff.json",
+        "scripts/prompt19/KOR/source.node-test.mjs"
+      ],
+      "impact": "Top-level joint-arrangement inventory no longer contains prepare-prompt19-country.mjs. Nested original inventory is complete but has one topology code-pin drift. Do not silently substitute it or update expected hashes."
+    },
+    {
+      "producer": "adopted source locks / hierarchy",
+      "consumers": [
+        "scripts/geography/current-input.ts",
+        "scripts/geography/country-adapters.ts",
+        "scripts/geography/verify-metadata.ts",
+        "data/derived/geography active metadata provenance",
+        "scripts/prepare-prompt19-mixed-world.mjs"
+      ],
+      "impact": "Active locks are provenance-selected: KOR-ADM2-2020.json, PRK.json and CHN-093b45f9a696d17968a8.json. The old default KOR.json is a different source, not an alias of active KOR."
+    },
+    {
+      "producer": "CHN geometry and coordinator",
+      "consumers": [
+        "scripts/chn-2020/incremental-coordinator.mjs",
+        "scripts/prepare-prompt19-mixed-world.mjs",
+        "scripts/chn-2020/package-gates.node-test.mjs",
+        "scripts/chn-2020/write-final-report.mjs",
+        "active provenance.incremental and original CHN proof"
+      ],
+      "impact": "Fixed old base/receipt and code pins are historical evidence. Original packager code hash differs from current manual-merge-capable packager; active provenance records the current hash. No proof is rewritten."
+    },
+    {
+      "producer": "readCurrentGeographyInput / provinceSource / parentSource",
+      "consumers": [
+        "scripts/geography/metadata-builder.ts",
+        "scripts/geography/verify-metadata.ts",
+        "src/lib/geography/production-geography.integration.test.ts"
+      ],
+      "impact": "Current metadata generation and independent read verification depend on these exact files. New geometry adapters should be separate from the existing metadata adapter role and must not invalidate published metadata provenance."
+    },
+    {
+      "producer": "operational and geography runtime pointers",
+      "consumers": [
+        "src/lib/world/operational-catalog.server.ts",
+        "src/lib/geography/production-geography.server.ts",
+        "src/lib/world/operational-game.server.ts",
+        "scripts/workspaces/validate-country-handoff.cjs"
+      ],
+      "impact": "Runtime loaders consume delivered catalog/metadata, not the historical candidate wrapper. validateCountryMetadataInput validates all current catalog IDs for one country; the workspace handoff supports only unassigned/source-preparation/country-metadata-preparation. Future candidate localIds require an explicit geometry-candidate contract."
+    }
+  ],
+  "modificationBoundary": {
+    "preferred": "Add a new versioned common geometry-candidate entry/registry and run context. Reuse reviewed pure geometry/source/path/metadata operations; preserve historical entry signatures, source-locks, proofs and expected byte pins.",
+    "existingFilesRequiringCare": [
+      "scripts/prompt14-catalog-core.mjs",
+      "scripts/prompt14-catalog-topology.mjs",
+      "scripts/prompt14-source-gate.mjs",
+      "scripts/chn-2020/prepare-china.py",
+      "scripts/geography/current-input.ts",
+      "scripts/geography/country-adapters.ts",
+      "package-lock.json"
+    ],
+    "why": "These files are consumed or byte-pinned by current geography metadata, source preprocessing, historical handoffs or geometry/proof contracts. Common refactoring can invalidate consumers without changing the apparent geometry.",
+    "legacyWrapper": "Currently rejects both KOR and PRK with PROMPT19_GENERATOR_CONTRACT_REQUIRED before bytes, coarse predecessor or output. Even after that first guard, historical drift and missing baseline/coarse output remain. Record each limitation; do not claim working raw generation.",
+    "runtime": "Current runtime metadata/catalog loaders do not call preparePrompt19Country. New offline geometry preparation must preserve stateId/TerritoryId, sourceCountryId/official parents versus owner/controller, explicit null/partial/unsupported/source-free, active pointers and existing games."
+  },
+  "reuseAndVerificationPlan": {
+    "status": "planning for 22-02 onward; no new CLI/schema/registry is implemented in this task",
+    "A": {
+      "ownership": "geometry registry, profile-specific input interpretation, producer adapters and legacy compatibility; common registry/schema edits have one owner",
+      "reuse": [
+        "prompt14 canonical geometry/hash/source validity and local topology operations",
+        "prompt19 component/geometry-based local identity and trace",
+        "prompt19 physical path scope and no-overwrite rules",
+        "existing metadata profile raw/hierarchy/name joins"
+      ],
+      "profiles": "Only the adopted source profiles enumerated here for real regression input interpretation/current-base replay; small synthetic producer in a test-only registry for actual new generation.",
+      "checks": [
+        "Registry import/selection has no writes, Python spawn or network",
+        "Reject duplicate/unregistered/wrong-country input",
+        "Separately report input interpretation, identity replay, historical regeneration and fresh generation",
+        "Preserve old function/CLI refusal and physical-path tests; use independent country/run paths"
+      ]
+    },
+    "B": {
+      "ownership": "latest baseline reader, current target cells, positive-area predecessor mapping, seed closure, target-only replacement and non-target preservation",
+      "reuse": [
+        "active pointer/index/descriptor/provenance to canonical bundle path",
+        "current metadata registry/manifest and source/hierarchy pins",
+        "CHN complete baselineCellIds to seedParentIds expansion, after replacing its fixed receipt and CHN filters"
+      ],
+      "checks": [
+        "Bind all five catalogRef fields plus metadataRef and both pointer bytes",
+        "Read exact canonical geometry and manual merge ledger, not map tiles",
+        "Derive active fine set and actual cell counts dynamically",
+        "Verify all positive-area predecessors, reject same-country spatially unrelated or line-only contacts",
+        "Compare non-target ID/geometry/record/source/hierarchy/name/seed data by ID; do not use ordinal equality",
+        "Detect changed pointers/consumed code or input pins at start, completion and handoff; rebind unchanged raw bytes to a new snapshot and rerun affected checks"
+      ]
+    },
+    "C": {
+      "ownership": "independent candidate verifier and geometry handoff extension to the existing workspace workflow; common schema remains single-owner",
+      "reuse": [
+        "Prompt20 shared source/state/name/coverage types and validators",
+        "validate-country-handoff capture/check path, exact full-ref and dependency comparison",
+        "run-verification skip/todo/missing execution failure accounting"
+      ],
+      "checks": [
+        "Independently reread pinned base/source/candidate files; producer pass flags are not acceptance",
+        "Verify local geometry, source/state/null status, complete predecessor/seed relations and non-target preservation",
+        "Use integration-pending; do not submit incomplete edges or topology.pass:true to the legacy world packager",
+        "Keep existing unassigned/source-preparation/country-metadata-preparation behavior intact; future localIds do not belong in the current-catalog metadata helper",
+        "Pass boundary/neighbor-node proposals and old target-touching edge references to 23"
+      ]
+    },
+    "limitedExecution": [
+      "Define small coarse-to-fine, fine-to-fine, multiple-predecessor, null-parent and source-free fixtures in 22-02",
+      "Use synthetic E2E generation and independent verifier; one pair of concurrent country/run outputs in 22-08",
+      "Inject stale base, output collision, partial output and verifier failure, and reject completion/handoff",
+      "Run Node .node-test files with node --test separately from Vitest; verify collected/passed/failed/skipped/todo totals from actual output",
+      "Rerun only affected source/contract/producer checks after implementation; reuse unchanged actual frontier and session evidence after pin comparison"
+    ],
+    "historicTestCaveats": [
+      "scripts/prompt19-baseline.node-test.mjs reads missing baseline-v1 at module load; it was not run or counted as passing",
+      "scripts/prompt19/KOR/source.node-test.mjs is an older ADM3 source test with missing baseline dependencies; active ADM2 regression belongs to adm2-source.node-test.mjs and current metadata joins",
+      "No CHN Python geometry regeneration, legacy candidate output, global topology/tiles, server, API, build or browser was started in 22-01"
+    ]
+  },
+  "verification": {
+    "fresh": [
+      {
+        "name": "all active delivery byte pins",
+        "command": "node --max-old-space-size=4096 .tmp/prompt22/audit-baseline.cjs",
+        "exitCode": 0,
+        "status": "passed for active delivery/inputs; historical mismatches reported separately",
+        "artifactCount": 6036,
+        "bytes": 108945219
+      },
+      {
+        "name": "current metadata independent read verification",
+        "command": "node --max-old-space-size=4096 scripts/geography/build-current-metadata.cjs --verify data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/manifest.json",
+        "exitCode": 0,
+        "status": "validated-metadata-only",
+        "counts": {
+          "countries": 247,
+          "provinces": 8004,
+          "states": 4201,
+          "sourceRegions": 7399,
+          "fine": 3793,
+          "coarse": 4169,
+          "residual": 42,
+          "sourceLinked": 7935,
+          "sourceFree": 69,
+          "unassignedParents": 1436
+        },
+        "evidence": {
+          "path": ".tmp/prompt22/current-metadata-verification.json",
+          "sha256": "906017da8cd5f806961d1b03aac0a44ccba6ee790ec4ea748d34b190f6698540",
+          "byteLength": 2018
+        },
+        "stderr": {
+          "path": ".tmp/prompt22/current-metadata-verification.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      },
+      {
+        "name": "legacy exported function guard",
+        "command": "Import preparePrompt19Country from scripts/prepare-prompt19-country.mjs and call KOR and PRK in try/catch.",
+        "processExitCode": 0,
+        "results": [
+          {
+            "countryId": "KOR",
+            "status": "expected-rejection",
+            "error": "PROMPT19_GENERATOR_CONTRACT_REQUIRED"
+          },
+          {
+            "countryId": "PRK",
+            "status": "expected-rejection",
+            "error": "PROMPT19_GENERATOR_CONTRACT_REQUIRED"
+          }
+        ],
+        "candidateGenerated": false
+      },
+      {
+        "name": "existing frontier consumed pins and direct installed dependencies",
+        "command": "node --max-old-space-size=4096 .tmp/prompt22/audit-reuse.cjs",
+        "exitCode": 0,
+        "frontierPins": {
+          "source": {
+            "path": ".tmp/prompt21/21-05-20261104/frontiers-final.json",
+            "sha256": "bcea4970972e9e67b553f5c58eafbb37fbb5e44661d1e8be1e8d92379a010888",
+            "byteLength": 1346220
+          },
+          "required": 5828,
+          "checked": 5828,
+          "passed": 5828,
+          "failures": [],
+          "summary": {
+            "required": 3,
+            "executed": 3,
+            "passed": 3,
+            "failed": 0,
+            "missingTargets": [],
+            "duplicateTargets": [],
+            "unexpected": []
+          },
+          "newTurnsExecuted": 0
+        },
+        "dependenciesChecked": 27,
+        "dependencyFailures": []
+      }
+    ],
+    "reused": {
+      "reason": "No production, test, generator, lockfile, fixture or installed direct-package version has changed since the reviewed Prompt21 source. Git changes since 02809e3 are only attributes, review reports and the Prompt22 prompt; current active producer pins and frontier-consumed files also match.",
+      "source": {
+        "path": "reports/maintenance/prompt21-review-20261104.json",
+        "sha256": "2357c48673d317bd26f0394bf99c081bd647de7fca12d56c6adc803bebec3477",
+        "byteLength": 18774
+      },
+      "verifiedSourceCommit": "02809e38c59289a61f09aede5b00175d3dc8c659",
+      "changedSinceReview": "M\t.gitattributes\nA\tprompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt\nA\treports/maintenance/prompt21-review-20261104.json\nA\treports/maintenance/prompt21-review-20261104.md",
+      "vitest": {
+        "status": "reused, not rerun",
+        "command": "node scripts/workspaces/run-verification.mjs --workspace-key review --run-id full-20261104t023943z -- src/lib/geography scripts/geography src/lib/simulation/catalog-region.test.ts src/lib/simulation/catalog-region-integration.test.ts src/lib/simulation/operational-region.test.ts src/lib/simulation/operational-territorial-runtime.test.ts src/lib/simulation/server src/lib/world/world-state-v3.test.ts src/lib/world/operational-catalog-runtime.test.ts src/lib/world/operational-mixed-membership.test.ts src/lib/world/operational-game.server.test.ts src/lib/simulation/prompt19-mixed-frontier.test.ts",
+        "counts": {
+          "total": 239,
+          "passed": 239,
+          "failed": 0,
+          "pending": 0,
+          "todo": 0,
+          "files": 25
+        },
+        "evidence": [
+          {
+            "path": ".tmp/prompt21/review/full-20261104t023943z/execution.json",
+            "sha256": "79da20d74f9259e00f735cb46b6f2dcb596f97f76c84f2a5d9f739a4589a0c28",
+            "byteLength": 1674
+          },
+          {
+            "path": ".tmp/prompt21/review/full-20261104t023943z/results/observed-paths.json",
+            "sha256": "1a143f3126be000ee6523609e125e55b773c9a90aab9c0b57ac855de5e9f9df1",
+            "byteLength": 5222
+          },
+          {
+            "path": ".tmp/prompt21/review/full-20261104t023943z/results/vitest.json",
+            "sha256": "2171c8f67e9075296db6bbecc5d64fe49af94f3b5e09e9bc3b15e7c2de90c12a",
+            "byteLength": 93819
+          }
+        ],
+        "files": [
+          "scripts/geography/metadata-builder.test.ts",
+          "scripts/geography/name-enrichment.test.ts",
+          "src/lib/geography/country-metadata-input.test.ts",
+          "src/lib/geography/current-geography-expectations.test.ts",
+          "src/lib/geography/production-geography.integration.test.ts",
+          "src/lib/geography/prompt20-name-release.snapshot.test.ts",
+          "src/lib/geography/state-province-consumer.test.ts",
+          "src/lib/geography/state-province-contract.test.ts",
+          "src/lib/geography/state-province-identity.test.ts",
+          "src/lib/geography/state-province-loader.server.test.ts",
+          "src/lib/simulation/catalog-region-integration.test.ts",
+          "src/lib/simulation/catalog-region.test.ts",
+          "src/lib/simulation/operational-region.test.ts",
+          "src/lib/simulation/operational-territorial-runtime.test.ts",
+          "src/lib/simulation/prompt19-mixed-frontier.test.ts",
+          "src/lib/world/operational-catalog-runtime.test.ts",
+          "src/lib/world/operational-game.server.test.ts",
+          "src/lib/world/operational-mixed-membership.test.ts",
+          "src/lib/world/world-state-v3.test.ts",
+          "src/lib/simulation/server/operational-game-allocation.test.ts",
+          "src/lib/simulation/server/operational-game-checkpoint.test.ts",
+          "src/lib/simulation/server/operational-game-pool-preservation.test.ts",
+          "src/lib/simulation/server/operational-game-version.test.ts",
+          "src/lib/simulation/server/operational-provider.test.ts",
+          "src/lib/simulation/server/provider-route.test.ts"
+        ]
+      },
+      "node": {
+        "status": "reused, not rerun",
+        "command": "node --test --test-reporter=tap scripts/prompt19-country-files.node-test.mjs scripts/workspaces/audit-current-frontiers.node-test.cjs scripts/workspaces/validate-country-handoff.node-test.cjs",
+        "exitCode": 0,
+        "counts": {
+          "tests": 23,
+          "suites": 0,
+          "pass": 23,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "actualFrontier": {
+        "status": "reused after fresh pin audit; no new game turns",
+        "source": {
+          "path": ".tmp/prompt21/21-05-20261104/frontiers-final.json",
+          "sha256": "bcea4970972e9e67b553f5c58eafbb37fbb5e44661d1e8be1e8d92379a010888",
+          "byteLength": 1346220
+        },
+        "required": 5828,
+        "checked": 5828,
+        "passed": 5828,
+        "failures": [],
+        "summary": {
+          "required": 3,
+          "executed": 3,
+          "passed": 3,
+          "failed": 0,
+          "missingTargets": [],
+          "duplicateTargets": [],
+          "unexpected": []
+        },
+        "newTurnsExecuted": 0
+      },
+      "concurrency": {
+        "status": "prior Prompt21 workspace validation only; no Prompt22 candidate concurrency claim",
+        "successfulPairs": 1,
+        "runId": "concurrent-20261104t024445z",
+        "evidence": {
+          "path": ".tmp/prompt21/review-20261104/concurrency/result.json",
+          "sha256": "a5cd532a6934183b9266b76306d28eecc9059e035f7835c463189830f6520a9e",
+          "byteLength": 787039
+        }
+      },
+      "prompt20": {
+        "source": {
+          "path": "reports/maintenance/prompt20-final-readiness-20261103.json",
+          "sha256": "d66538ec36e82a19bb21c2b18d508b04dec0893dc43d8fe0c81d32860fa29e9d",
+          "byteLength": 5225
+        },
+        "decision": "ready-for-prompt21-workspace-separation",
+        "role": "Shared ID/state/province/game-preservation contract; current refs match. Readiness report is historical, not a new country generation result."
+      }
+    },
+    "notRunAsUnnecessary": [
+      "No full Vitest/Node rerun or type/lint rebuild for an investigation-only JSON report",
+      "No new actual frontier/session turns; all 5,828 consumed byte pins match",
+      "No raw geometry regeneration or global delivery rebuild",
+      "No package download/install, git lfs fetch, external source research or deployment"
+    ],
+    "countsPolicy": "239 Vitest and 23 Node are reused observed Prompt21 counts, not target constants or fresh Prompt22 test runs. Fresh pin checks and metadata validation are separate checks; historical missing/mismatched identities are not counted as passes."
+  },
+  "codePins": [
+    {
+      "path": "scripts/geography/current-input.ts",
+      "sha256": "44b959fc1ee5fcc3895b7723bfa281c3f7e294f31c5fb26cbe28a3650dfe04ff",
+      "byteLength": 20147
+    },
+    {
+      "path": "scripts/geography/country-adapters.ts",
+      "sha256": "64d2ddee9a5eaec10a0277bff5c97d724636b379289d7aaba2305761940a6261",
+      "byteLength": 7305
+    },
+    {
+      "path": "scripts/geography/metadata-builder.ts",
+      "sha256": "cf84b42dc8c4a36803e46693b6f0e300abbbf703ff429639726259292bcf3f18",
+      "byteLength": 10482
+    },
+    {
+      "path": "scripts/geography/verify-metadata.ts",
+      "sha256": "8a80c2e8e966a18b2078b0594af1f3346596365f6d9dbc288e03b6e85fca98ac",
+      "byteLength": 10374
+    },
+    {
+      "path": "scripts/prepare-prompt19-country.mjs",
+      "sha256": "5ef969073334d8407ae105ba8dba3e642bd7961671d95837013cdb3bf3bc5303",
+      "byteLength": 5347
+    },
+    {
+      "path": "scripts/prompt19-country-core.mjs",
+      "sha256": "99eefbd814ccd37716fa2178e880480d1a95a33ccc320b869e14a2e1376ca8b9",
+      "byteLength": 11234
+    },
+    {
+      "path": "scripts/prompt19-country-files.mjs",
+      "sha256": "694326ae6acb6f90af4fc4801b27da93a894fd33ec7ef4bffe809863f9f9d2f9",
+      "byteLength": 2200
+    },
+    {
+      "path": "scripts/prompt14-catalog-core.mjs",
+      "sha256": "39d397229635cfa0fd0166dd6858ef4275b8bde86447b9c444d56e76539ce63c",
+      "byteLength": 12241
+    },
+    {
+      "path": "scripts/prompt14-catalog-topology.mjs",
+      "sha256": "b499dec261c08e75f41afee419e0a844d01b659de68fb12cb25265507cb848b9",
+      "byteLength": 10659
+    },
+    {
+      "path": "scripts/prompt14-source-gate.mjs",
+      "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+      "byteLength": 38582
+    },
+    {
+      "path": "scripts/prompt14-exact-ring.mjs",
+      "sha256": "c21476d3da4de7867811e578df3ca2c17755ae740bb0dcdff29e11ba1bb9fe70",
+      "byteLength": 4898
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "22908144c69e75dc1ae90633b58fe933c7b6d6629ec2e8a775156c32fb004d14",
+      "byteLength": 337285
+    },
+    {
+      "path": "scripts/prepare-prompt19-joined-candidates.mjs",
+      "sha256": "ae4c70b235e0caecf6d3f7520f2b917aa52b8029bc6175ba4f93a89a935c8c3f",
+      "byteLength": 8522
+    },
+    {
+      "path": "scripts/prompt19-source-arrangement.mjs",
+      "sha256": "e24f3a0e50c071009ef1722c6e93ee6372e12cf458c0b60cf551d9e815d3a472",
+      "byteLength": 17519
+    },
+    {
+      "path": "scripts/prompt19-joined-topology.mjs",
+      "sha256": "59547b84268203e6ec91a5dc86f18482ba5ffc3c740c4a0265ebbe86d398c0fe",
+      "byteLength": 4977
+    },
+    {
+      "path": "scripts/chn-2020/incremental-coordinator.mjs",
+      "sha256": "30ebb5141af16e9c4d11679b88eff6a230e57bcce11db5484c4f1aaa8ab70985",
+      "byteLength": 11292
+    },
+    {
+      "path": "scripts/chn-2020/prepare-china.py",
+      "sha256": "20e7b9fbe91dc043a83834480fba02d17373398dcfb0bd10eb1bc93038b9c824",
+      "byteLength": 63063
+    },
+    {
+      "path": "scripts/chn-2020/requirements.txt",
+      "sha256": "09a92982dac522481e80a20e5a02556a0db882fa6e76ba79790e536d22cd8b82",
+      "byteLength": 42
+    },
+    {
+      "path": "scripts/chn-2020/package-gates.node-test.mjs",
+      "sha256": "bccb9a7aff2f4def98af84fd1bfc7ce45cd059b4a5fb24d62b345667d098aa1e",
+      "byteLength": 11180
+    },
+    {
+      "path": "scripts/prepare-prompt19-mixed-world.mjs",
+      "sha256": "88ecba38649ec1673208235f9abf4e053f52ce355bc1271f1cda62b0f153a619",
+      "byteLength": 33219
+    },
+    {
+      "path": "scripts/catalog-cell-merge-gate.mjs",
+      "sha256": "94d30ec60c1e8612547e912afeb7f034ebd586aa13643b7bc40551b2ed2354ff",
+      "byteLength": 2527
+    },
+    {
+      "path": "scripts/workspaces/run-verification.mjs",
+      "sha256": "f39f112a1113c836d764f07fabb4ede1e029eab8c9ba3ab2b1d89bab12c9569e",
+      "byteLength": 9825
+    },
+    {
+      "path": "scripts/workspaces/validate-country-handoff.cjs",
+      "sha256": "2fa412fe677ab012bac1170557f5db90bbae5ed2bb7cc2e78572e21fa6f589bb",
+      "byteLength": 18855
+    },
+    {
+      "path": "scripts/workspaces/audit-current-frontiers.cjs",
+      "sha256": "4ea11fd7855b99d75aacc0204f34a4bc56a715c75ce1580d711719d7217319d1",
+      "byteLength": 16257
+    },
+    {
+      "path": "src/lib/geography/country-metadata-input.ts",
+      "sha256": "864429f272bb579f32995ebf9c17df4ea5ec184580b0ddbd49a9ec098936a9f0",
+      "byteLength": 3222
+    },
+    {
+      "path": "src/lib/geography/state-province-validation.ts",
+      "sha256": "bef4d1013481236755ccf2b8a668a6d163409d363126cc995fbc4528fa2f7863",
+      "byteLength": 17426
+    },
+    {
+      "path": "src/lib/world/operational-catalog.server.ts",
+      "sha256": "f60600c11d5677f9b818aeb7bfb35221c566f8b3cd82b48a091f6b86eac95f7f",
+      "byteLength": 15907
+    },
+    {
+      "path": "src/lib/world/operational-game.server.ts",
+      "sha256": "be76fcbde3c2e8f69958a9306d2c34fae82d9bca4de0130165a150f623f3fa9e",
+      "byteLength": 3492
+    },
+    {
+      "path": "src/lib/simulation/server/operational-game.server.ts",
+      "sha256": "885ab825417505644457954e2a5628b2449cf73b57d11b994b09077e477526dc",
+      "byteLength": 8482
+    },
+    {
+      "path": "scripts/prompt19-country-candidate.node-test.mjs",
+      "sha256": "7cc95df7f49f33412e9a179836266f0a2b35bd0427d2c654bdb9903b4e934d52",
+      "byteLength": 7046
+    },
+    {
+      "path": "scripts/prompt19-country-files.node-test.mjs",
+      "sha256": "b18e2929cb43662b0df25efbbcca9db678d12351ed8f2dcea2b9adb804b951a8",
+      "byteLength": 2116
+    },
+    {
+      "path": "scripts/prompt19-baseline.node-test.mjs",
+      "sha256": "8179c1968a19e7a552c7636c2517ff06d3d9809a7db99879b303dc1cf6667a7b",
+      "byteLength": 2644
+    },
+    {
+      "path": "scripts/prompt19/KOR/adm2-source.node-test.mjs",
+      "sha256": "68712d758c812a61b9a8d10f9862e3778fe0e6a5b2542baf588aa93a42231b42",
+      "byteLength": 3153
+    },
+    {
+      "path": "scripts/prompt19/KOR/source.node-test.mjs",
+      "sha256": "997e156102ccf524d80b152e7c17d5c8f00e1877b6773ea1716835575f18cbb1",
+      "byteLength": 27866
+    },
+    {
+      "path": "scripts/prompt19/PRK/macro-hierarchy.node-test.mjs",
+      "sha256": "98e614f3c7505ed2a4da5f92c13d5c964ed9b13d8443be9893382f67306cec0b",
+      "byteLength": 2325
+    },
+    {
+      "path": "docs/development/workspace-ownership-v1.md",
+      "sha256": "d868ba448aae67f2b9540be5f2e1b4f9183416ee99f9c95f18a210d7b3e06a2e",
+      "byteLength": 12765
+    },
+    {
+      "path": "docs/development/workspace-layout-v1.md",
+      "sha256": "d17498c90a55946cdcd97dd37d7e4f62a07fe80a003b66b0d35e252938065b2e",
+      "byteLength": 24799
+    },
+    {
+      "path": "docs/development/verification-baseline-v1.md",
+      "sha256": "66d0c9608844d9c6109e1502a6282b9556fdf98535e0d85b5a66f2f7d6234967",
+      "byteLength": 21793
+    },
+    {
+      "path": "docs/development/country-workspace-handoff-v1.md",
+      "sha256": "ec135d57ea36283d43971256df92a0296390e8557bf75d5219b634ffefdaef74",
+      "byteLength": 16122
+    },
+    {
+      "path": "docs/geography/state-province-contract-v1.md",
+      "sha256": "b4a1288c8184d426f6717b09b26a49d6bccc0d567ec1886546e8da90e8ddc158",
+      "byteLength": 23649
+    },
+    {
+      "path": "docs/geography/country-metadata-handoff-v1.md",
+      "sha256": "e5a9148f410e226ce918f9dbbcdba3148dea307b2a253061abe4fb1e6ad71f34",
+      "byteLength": 15836
+    },
+    {
+      "path": "prompts/COUNTRY_MICRO_BOUNDARY_GUIDE.txt",
+      "sha256": "3d3356af4cb0e32cc77765130c90527e408b29d28f6094a45ec955c2292c82ff",
+      "byteLength": 24655
+    },
+    {
+      "path": "prompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt",
+      "sha256": "e1f925e5089fe28157610bd2acba58adcca71ed4a1a0139806cb50010c24cb0f",
+      "byteLength": 37784
+    }
+  ],
+  "evidence": {
+    "localAuditFiles": [
+      {
+        "path": ".tmp/prompt22/audit-baseline.cjs",
+        "sha256": "fb06862002e7bc6dfd419fe8076bcc7d67b234cfed6c31f94fb9c0556436468e",
+        "byteLength": 11898
+      },
+      {
+        "path": ".tmp/prompt22/baseline-measurements.json",
+        "sha256": "6729eedb65e341d8a03f35e36da12ccdbf907be082415b4698554c2b84127c67",
+        "byteLength": 456585
+      },
+      {
+        "path": ".tmp/prompt22/audit-reuse.cjs",
+        "sha256": "c52519d04b41d23627f9dcd8a5bcb8aca16f450d82f4cb7faafdaddd6aad4c54",
+        "byteLength": 5390
+      },
+      {
+        "path": ".tmp/prompt22/reuse-measurements.json",
+        "sha256": "f19d0853fdc728b4186e31b1678e584c97aaea0d1277d834602ac1c980f21976",
+        "byteLength": 18272
+      }
+    ],
+    "localOnlyNote": "Ignored .tmp files contain detailed observations; the essential refs, pins, findings, counts and plans are embedded in this tracked report. The audit helpers are not production tools.",
+    "priorReports": [
+      {
+        "path": "reports/maintenance/prompt21-completion.json",
+        "sha256": "8edc68c03f478ce2ff9316ae40778d4578fe2a165eba1784573fd23b37cec9a6",
+        "byteLength": 208069
+      },
+      {
+        "path": "reports/maintenance/prompt21-review-20261104.json",
+        "sha256": "2357c48673d317bd26f0394bf99c081bd647de7fca12d56c6adc803bebec3477",
+        "byteLength": 18774
+      },
+      {
+        "path": "reports/maintenance/prompt20-final-readiness-20261103.json",
+        "sha256": "d66538ec36e82a19bb21c2b18d508b04dec0893dc43d8fe0c81d32860fa29e9d",
+        "byteLength": 5225
+      },
+      {
+        "path": "reports/province-independence-parallelism-20261103/report.md",
+        "sha256": "9d40161092f20bdafd9606118eedaa5adc6f1cdc35e71bd4ad464e21a3e97e0c",
+        "byteLength": 25251
+      },
+      {
+        "path": "reports/simulation-territorial-issues-20261103/report.md",
+        "sha256": "d00b2ee0f05528697833bcb3b4c42d66c3a39a424d8eb9749b93ecf925d9a1c2",
+        "byteLength": 41087
+      }
+    ]
+  },
+  "preservation": {
+    "trackedWrites": [
+      "reports/maintenance/prompt22-baseline.json"
+    ],
+    "productionCodeChanged": false,
+    "sourceDataRegenerated": false,
+    "countryCandidatesGenerated": false,
+    "activeCatalogPublished": false,
+    "activeGeographyPublished": false,
+    "serverOrBuildStarted": false,
+    "gameOrCheckpointReadOrChanged": false,
+    "preparationWorktreeChanged": false,
+    "remotePush": false,
+    "pointerPinsRechecked": true,
+    "historicalExpectedPinsRewritten": false
+  },
+  "remainingLimits": [
+    "Generic geometry adapter registry, latest-base candidate producer, incremental candidate assembler, verifier, CLI and geometry handoff are follow-up tasks, not implemented by 22-01.",
+    "No target country has been selected or newly researched. Existing country IDs identify regression profiles only.",
+    "Recorded source vintage/license limitations and unresolved official parents remain explicit. Current whole-world sourceFree=69 includes coarse cases as well as the 42 fine-country residual cells.",
+    "Three missing earlier intermediate files and two absent baseline/coarse indexes prevent a claim of full historical source-to-world reproducibility in this checkout; current canonical/proof read validation succeeds.",
+    "Shared-border reconciliation, final global IDs/ordinals/topology/tiles, CHN display reconnect, full metadata publication, game compatibility and active switching belong to 23; a real new-country end-to-end exercise belongs to 24."
+  ]
+}

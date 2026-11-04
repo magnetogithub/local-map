@@ -200,3 +200,8 @@ scripts/workspaces/audit-current-frontiers.node-test.cjs text eol=lf
 reports/maintenance/prompt21-completion.md text eol=lf
 reports/maintenance/prompt21-review-20261104.md text eol=lf
 prompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt text eol=lf
+
+# Prompt 22 common contracts and evidence retain identical checkout bytes.
+reports/maintenance/prompt22*.json -text
+scripts/country-candidates/** text eol=lf
+docs/development/country-candidate-contract-v1.md text eol=lf
