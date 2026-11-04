@@ -1,0 +1,786 @@
+{
+  "schemaVersion": "prompt22-producer-v1",
+  "task": {
+    "id": "22-04",
+    "status": "completed",
+    "countryId": null,
+    "completionBasis": "Registered supported source profiles execute fresh source-bytes -> interpretation -> candidate generation against every current predecessor. Actual adopted KOR/PRK/CHN interpretation and legacy compatibility were verified. No real country was regenerated or newly adopted."
+  },
+  "observedAt": "2026-11-04T04:52:56.788Z",
+  "clientDate": "2026-11-04",
+  "timezone": "Asia/Seoul",
+  "prerequisites": {
+    "initialMainCommit": "253600c816ee6d8c96600a3ef0958a4be06251c7",
+    "reports": [
+      {
+        "path": "reports/maintenance/prompt22-baseline.json",
+        "sha256": "ffaecc4b016339a9a718ad45dda4718377c47fc825dc9b0cddbf8a3516670c24",
+        "byteLength": 104555
+      },
+      {
+        "path": "reports/maintenance/prompt22-contract.json",
+        "sha256": "eebe49d6dd4b4d4767ddd8f47af7ed81ea8132940c1e182838075251a33db2ce",
+        "byteLength": 20702
+      },
+      {
+        "path": "reports/maintenance/prompt22-registry.json",
+        "sha256": "edb79769cadd85ed92faa392d574017222b91e5b305934598e0b44fbdb8b9e47",
+        "byteLength": 23881
+      },
+      {
+        "path": "reports/maintenance/prompt22-baseline-reader.json",
+        "sha256": "5d7b86c9a9b9f9782d44c826b036f95e594dd7f3076f712da5014b3b32bc3d5e",
+        "byteLength": 25133
+      }
+    ]
+  },
+  "commits": {
+    "implementation": "320edc5eec4bf8830026cfa67adac919207b0cdf",
+    "headWhenEvidenceWritten": "320edc5eec4bf8830026cfa67adac919207b0cdf",
+    "finalEvidenceCommit": "Reported in final response and local final-state record; not embedded to avoid self-reference.",
+    "scope": "Implementation commit --only included exactly the 17 file pins below; unrelated staging was preserved. Isolated 22-06 and 22-07 worktrees were not changed."
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "7c625ecb965663d4d01c1cae5e559aaa6aee416c77073c8d6ae1896c470fbe95",
+      "byteLength": 12029
+    },
+    {
+      "path": "docs/development/country-candidate-baseline-v1.md",
+      "sha256": "aa7ad4cbbc10a25a70e32ad5d59e198c424c3ae903805a64866228844d4bb5d1",
+      "byteLength": 7645
+    },
+    {
+      "path": "docs/development/country-geometry-adapters-v1.md",
+      "sha256": "979eaf78a210e7735a448d6544094ee59271e3c1dd5d32f41775b4d48902ac53",
+      "byteLength": 10997
+    },
+    {
+      "path": "docs/development/country-candidate-producer-v1.md",
+      "sha256": "8362d37a283db6d6d9dff657a3a5d081a9a6cae560dcb3e525280a0523807276",
+      "byteLength": 11851
+    },
+    {
+      "path": "scripts/country-candidates/baseline.test.ts",
+      "sha256": "bb89f7ad50bbf7381829fcb15e1af28422bc6b19a04c740bfdb67961bed37213",
+      "byteLength": 18545
+    },
+    {
+      "path": "scripts/country-candidates/baseline.ts",
+      "sha256": "de3eda7628501513ce2f3c0ad6eda80f70ac41c7777bce85176bc8dabeb9e544",
+      "byteLength": 31199
+    },
+    {
+      "path": "scripts/country-candidates/interfaces.ts",
+      "sha256": "3fd4ce439a7eff8fea32c71751a0f113d2f1229f8f3f941c6a9765270ba4c2ea",
+      "byteLength": 5185
+    },
+    {
+      "path": "scripts/country-candidates/registry-import.node-test.cjs",
+      "sha256": "e2f66d2d934f768c9cf2a00a440f9421a23def84cadc55385a7e41b6424c95b1",
+      "byteLength": 3389
+    },
+    {
+      "path": "scripts/country-candidates/registry.integration.test.ts",
+      "sha256": "e518dc2dc1284a52fad97ab7194524fd4a4a22a8ddebf68b9ff021cbfc90e838",
+      "byteLength": 12212
+    },
+    {
+      "path": "scripts/country-candidates/registry.ts",
+      "sha256": "3ed753c6254886deb2bad368325207eadbb637cd1cad9bf6cac08b5e13235f39",
+      "byteLength": 10124
+    },
+    {
+      "path": "scripts/country-candidates/adapters/source.ts",
+      "sha256": "6b763e570427fa962fa878524ebdfad29644b56ac3e1575cadb9819ee391ceef",
+      "byteLength": 3273
+    },
+    {
+      "path": "scripts/country-candidates/prepare.ts",
+      "sha256": "8a4966632cf8b4f99037257b71eee2b050a78555dc3c7a51bd77eef733ff8588",
+      "byteLength": 2856
+    },
+    {
+      "path": "scripts/country-candidates/producer-code.ts",
+      "sha256": "6f915bad793ebf1cbdf6e64acab6adde94215d43efd86f88cd744a52e29b8a62",
+      "byteLength": 775
+    },
+    {
+      "path": "scripts/country-candidates/producer-compatibility.node-test.cjs",
+      "sha256": "fdb8cb37936a49234e332f490da04e54f9fa037f55d3ac15ecf71ecfcccb09e3",
+      "byteLength": 1193
+    },
+    {
+      "path": "scripts/country-candidates/producer.test.ts",
+      "sha256": "65e8bad8734ce6377cc13fa388aa0c21691525e8652c452feaa88383ceebc05b",
+      "byteLength": 13084
+    },
+    {
+      "path": "scripts/country-candidates/producer.ts",
+      "sha256": "ce0124b3a49ce80d5193ecacf7c19c9a1546f111104a9499c68f4a4ba128a190",
+      "byteLength": 14992
+    },
+    {
+      "path": "scripts/country-candidates/test-only/source-fixture.ts",
+      "sha256": "33e2ae7843da6de01c5cc387907cc4c82f2fb6cc10ed2f8b747bbd9542810e36",
+      "byteLength": 6626
+    }
+  ],
+  "implementation": {
+    "entryPoints": [
+      "createSourceGeometryAdapter({descriptor, interpret, policy})",
+      "prepareRegisteredCountryCandidate({registry, request, snapshot, inputs, context, assertCurrent})",
+      "produceCountryGeometryCandidate(input, {policy})",
+      "candidatePredecessors(geometry, snapshot)",
+      "buildCandidateLocalTopology(cells, envelope, countryId)"
+    ],
+    "documentation": "docs/development/country-candidate-producer-v1.md",
+    "geometry": "Reuse existing normalization, geometryMetadata, canonical P0 validity/partition checks and robust catalog noder. No new rounding, snap/buffer/repair, nearest-cell assignment or source-order overlap assignment.",
+    "sourcePartition": "Normalize raw original components, intersect each with the complete current envelope, preserve holes and disconnected clipped parts plus original source/component/name/official parent evidence. Reject invalid, wholly outside and any positively overlapping source components. Parent remains verified source State or explicit null, independent of predecessors.",
+    "identity": "Use existing prompt22-country-local-cell-v1 source+canonical geometry identity; names, array order, current ordinal and representative seed do not allocate identities. Multiple clipped cells can share the same original component identity.",
+    "predecessors": "Intersect each candidate with every actual current coarse/fine/residual target cell. Preserve every strictly positive intersection, sorted baseline cell IDs, full previousParentIds union and complete seedParentIds union. Sum of intersections must account for candidate area with the unchanged P0 policy; line-only contact is excluded and tiny positive intersections retained.",
+    "sourceFree": "Pinned country-source-partition-policy-v1 bytes explicitly authorize residuals. Subtract source union from exact current land envelope; emit source-free residual geometry, null State, empty sources/components, derived name, reason and area ledger with canonical-bundle and policy evidence. Unauthorized gaps reject.",
+    "areaAccounting": "Compute actual envelope, summed cells, union, missing, overlap, outside and source-free areas in longitude/latitude degrees squared. Reuse existing numeric policy and record its byte pin; no tolerance weakening.",
+    "localTopology": "Node only candidate cells and current country envelope, map internal temporary catalog IDs to localIds, return local edges with length and symmetric adjacency as country-local/producer-checked. No global ordinals or publication.",
+    "modes": {
+      "sourcePartitionFactory": [
+        "generate",
+        "interpret"
+      ],
+      "adoptedMetadata": {
+        "KOR": [
+          "interpret"
+        ],
+        "PRK": [
+          "interpret"
+        ],
+        "CHN": [
+          "interpret"
+        ]
+      },
+      "replay": "Not configured or advertised. Reject replay capability without a separate independently verified replay binding; historical receipts are not new-source generation evidence."
+    },
+    "execution": "Require country/run/process scoped input/output/staging/temp/cache/log context and injected physical assertCurrent at start and before return. Clone/freeze request and snapshot, copy caller-owned byte buffers, recheck interpreter input pins. API returns memory only; physical output validation and atomic completion/CLI remain 22-08.",
+    "dependencyCapture": "Baseline default code inventory includes common producer modules and existing geometry kernels. Optional explicit codeDependencies verifies scripts/src/package-lock pins and physical paths, seals extra interpreter dependencies and rechecks changes. Existing reader calls remain compatible; changed code inventory changes the base seal without modifying geometry.",
+    "requirements": {
+      "node": "v24.19.0",
+      "polygonClipping": "0.15.7",
+      "jsts": "2.12.1",
+      "zod": "4.4.3",
+      "missingInputOrDependency": "Structured INPUT_MISSING/PIN_MISMATCH/UNSUPPORTED_PROFILE/VERIFICATION_FAILED/STALE_BASELINE with missing pin/profile/dependency context. No install, Python probe, network or receipt write in import/selection/execution."
+    },
+    "legacy": "preparePrompt19Country(countryId, root), positional KOR/PRK CLI, old files/core and CHN coordinator/Python/packager were not edited. Existing explicit handoff refusal and historical path/proof gates remain in effect; no source-lock/proof hash was rewritten."
+  },
+  "boundedGeneration": {
+    "registry": "test-only-source-partition",
+    "countryId": "AAA",
+    "source": "Fresh in-memory source/lock/hierarchy/policy JSON bytes, separate from the old contract canned candidate stub.",
+    "defaultFixture": {
+      "rawFeatures": 4,
+      "candidateCells": 5,
+      "sourceFreeCells": 1,
+      "envelopeArea": 5,
+      "sumCellArea": 5,
+      "unionArea": 5,
+      "sourceFreeArea": 1,
+      "missingArea": 0,
+      "overlapArea": 0,
+      "outsideArea": 0
+    },
+    "scenarios": [
+      "coarse-to-fine and fine-to-fine",
+      "multiple predecessors and all prior seeds",
+      "same-name independent sources",
+      "verified parent and null",
+      "MultiPolygon original components and source holes",
+      "one component clipped into disconnected parts",
+      "current envelope water holes",
+      "tiny positive intersection and line-only contact",
+      "deterministic interpreted enumeration",
+      "explicit source-free policy/version",
+      "source overlap/outside/invalid rejection",
+      "missing/tampered bytes and mutation isolation",
+      "missing code/runtime dependencies",
+      "final stale abort"
+    ],
+    "status": "integration-pending",
+    "independentCandidateVerifierExecuted": false,
+    "realCountryGeneration": false,
+    "replayExecuted": false
+  },
+  "actualAdoptedSourceInterpretations": [
+    {
+      "scope": "adopted-source-interpretation",
+      "countryId": "KOR",
+      "rawFeatures": 228,
+      "components": 389,
+      "verifiedSourceFamilies": 228,
+      "unresolvedSourceFamilies": 0,
+      "currentCells": 322,
+      "sourceCoordinatesUnchanged": true,
+      "candidateGenerated": false,
+      "evidence": {
+        "path": ".tmp/prompt21/prompt22/producer-real-final-20261104/os-temp/producer-source-KOR.json",
+        "sha256": "fcc75e9d2ec4b2b9439d3a67092df84c119c1c28f6e23b11379dadba0c39e55a",
+        "byteLength": 270
+      }
+    },
+    {
+      "scope": "adopted-source-interpretation",
+      "countryId": "PRK",
+      "rawFeatures": 179,
+      "components": 230,
+      "verifiedSourceFamilies": 179,
+      "unresolvedSourceFamilies": 0,
+      "currentCells": 194,
+      "sourceCoordinatesUnchanged": true,
+      "candidateGenerated": false,
+      "evidence": {
+        "path": ".tmp/prompt21/prompt22/producer-real-final-20261104/os-temp/producer-source-PRK.json",
+        "sha256": "9b833eef15416212cae2a4eae7337ab25a9f129b08736f911445061b31f247de",
+        "byteLength": 270
+      }
+    },
+    {
+      "scope": "adopted-source-interpretation",
+      "countryId": "CHN",
+      "rawFeatures": 2864,
+      "components": 3508,
+      "verifiedSourceFamilies": 1663,
+      "unresolvedSourceFamilies": 1201,
+      "currentCells": 3319,
+      "sourceCoordinatesUnchanged": true,
+      "candidateGenerated": false,
+      "evidence": {
+        "path": ".tmp/prompt21/prompt22/producer-real-final-20261104/os-temp/producer-source-CHN.json",
+        "sha256": "26307d4cb0351de81f1c7ffda35669622d9c7e97aa41b6ff812175a6c6f6cba9",
+        "byteLength": 277
+      }
+    }
+  ],
+  "actualCurrentBaselineConnection": {
+    "countryId": "KOR",
+    "base": "232ee7b8a45f6454e3e4e2df6a6fcbd183846f9ac6659ea231c4e918b648418c",
+    "canonicalBundle": {
+      "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+      "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+      "byteLength": 169441215
+    },
+    "catalogRef": {
+      "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+      "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+      "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+      "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+      "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+    },
+    "metadataRef": {
+      "schemaVersion": "geography-metadata-ref-v1",
+      "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf"
+    },
+    "targetCells": 322,
+    "inputPins": 308,
+    "codePins": 54,
+    "status": "interpreted-source",
+    "candidateGenerated": false,
+    "evidence": {
+      "path": ".tmp/prompt21/prompt22/producer-real-final-20261104/os-temp/producer-current-baseline.json",
+      "sha256": "130cb2651fec0cd42f1b07d0bf578e2200a8bda79b2d74d8e8cdbc4c12ebacaa",
+      "byteLength": 1120
+    },
+    "scope": "Actual latest KOR geometry snapshot reader with selected adapter codeDependencies, then explicit preparation with physical start/end baseline checks. All three raw countries also checked against actual metadata/current cells."
+  },
+  "verification": {
+    "vitest": [
+      {
+        "runId": "producer-core-final-20261104",
+        "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22 --run-id producer-core-final-20261104 -- scripts/country-candidates/producer.test.ts scripts/country-candidates/registry.test.ts scripts/country-candidates/contracts.test.ts scripts/country-candidates/baseline.test.ts",
+        "environment": {},
+        "startedAt": "2026-11-04T04:48:47.487Z",
+        "finishedAt": "2026-11-04T04:49:00.301Z",
+        "exitCode": 0,
+        "status": "passed",
+        "counts": {
+          "total": 63,
+          "passed": 63,
+          "failed": 0,
+          "pending": 0,
+          "todo": 0,
+          "files": 4
+        },
+        "unhandledErrors": 0,
+        "protectedPointersUnchanged": true,
+        "nextBuildExecuted": false,
+        "paths": {
+          "runRoot": ".tmp/prompt21/prompt22/producer-core-final-20261104",
+          "osTmpdir": ".tmp/prompt21/prompt22/producer-core-final-20261104/os-temp",
+          "cache": ".tmp/prompt21/prompt22/producer-core-final-20261104/vite-cache"
+        },
+        "evidence": [
+          {
+            "path": ".tmp/prompt21/prompt22/producer-core-final-20261104/execution.json",
+            "sha256": "dbc2f18c9cd9c5a43e8b4b450d2fa54329bae7d29010a673b84532f54356a26d",
+            "byteLength": 1332
+          },
+          {
+            "path": ".tmp/prompt21/prompt22/producer-core-final-20261104/results/observed-paths.json",
+            "sha256": "4f88d00723823d58ae5c734bfa87c582d83ed006b99e3a2b2c16f585f5d737af",
+            "byteLength": 2242
+          },
+          {
+            "path": ".tmp/prompt21/prompt22/producer-core-final-20261104/results/vitest.json",
+            "sha256": "bacfa65e40367934850320ce93d28543afafaad88e1bd54743cdb2bd005083f7",
+            "byteLength": 24236
+          }
+        ]
+      },
+      {
+        "runId": "producer-real-final-20261104",
+        "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22 --run-id producer-real-final-20261104 -- scripts/country-candidates/registry.integration.test.ts",
+        "environment": {
+          "NODE_OPTIONS": "--max-old-space-size=8192"
+        },
+        "startedAt": "2026-11-04T04:48:47.137Z",
+        "finishedAt": "2026-11-04T04:49:52.249Z",
+        "exitCode": 0,
+        "status": "passed",
+        "counts": {
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "pending": 0,
+          "todo": 0,
+          "files": 1
+        },
+        "unhandledErrors": 0,
+        "protectedPointersUnchanged": true,
+        "nextBuildExecuted": false,
+        "paths": {
+          "runRoot": ".tmp/prompt21/prompt22/producer-real-final-20261104",
+          "osTmpdir": ".tmp/prompt21/prompt22/producer-real-final-20261104/os-temp",
+          "cache": ".tmp/prompt21/prompt22/producer-real-final-20261104/vite-cache"
+        },
+        "evidence": [
+          {
+            "path": ".tmp/prompt21/prompt22/producer-real-final-20261104/execution.json",
+            "sha256": "30358cfb2aa19cd5fbbd92ced9915e5ac34f25b72558698da5f3f6fd17493423",
+            "byteLength": 1191
+          },
+          {
+            "path": ".tmp/prompt21/prompt22/producer-real-final-20261104/results/observed-paths.json",
+            "sha256": "e7a87aed98c58a9e1851b451a6dc1cfeb999332243e91f0cbcc248b47e5da2f4",
+            "byteLength": 1848
+          },
+          {
+            "path": ".tmp/prompt21/prompt22/producer-real-final-20261104/results/vitest.json",
+            "sha256": "bf48f0ab9e4b0d767b53affb0cb227fc89f09b8346164565520a9ac36fade76a",
+            "byteLength": 3159
+          }
+        ]
+      }
+    ],
+    "nodeAndStatic": [
+      {
+        "name": "node-compatibility",
+        "command": "node --test --test-reporter=tap scripts/country-candidates/registry-import.node-test.cjs scripts/country-candidates/producer-compatibility.node-test.cjs scripts/prompt19-country-candidate.node-test.mjs scripts/prompt19-country-files.node-test.mjs scripts/chn-2020/package-gates.node-test.mjs",
+        "startedAt": "2026-11-04T04:48:48.220Z",
+        "finishedAt": "2026-11-04T04:48:54.570Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22/producer/node-compatibility.stdout.log",
+          "sha256": "c41d07c8276864f1c83c2f118d73e274ac89833096c452927537e858fb9691d7",
+          "byteLength": 5838
+        },
+        "stderr": {
+          "path": ".tmp/prompt22/producer/node-compatibility.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      },
+      {
+        "name": "typecheck",
+        "command": "node node_modules/typescript/bin/tsc --noEmit -p scripts/country-candidates/tsconfig.json --incremental false",
+        "startedAt": "2026-11-04T04:48:54.570Z",
+        "finishedAt": "2026-11-04T04:48:58.031Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22/producer/typecheck.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22/producer/typecheck.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      },
+      {
+        "name": "eslint",
+        "command": "node node_modules/eslint/bin/eslint.js scripts/country-candidates/producer.ts scripts/country-candidates/prepare.ts scripts/country-candidates/producer-code.ts scripts/country-candidates/adapters/source.ts scripts/country-candidates/test-only/source-fixture.ts scripts/country-candidates/producer.test.ts scripts/country-candidates/producer-compatibility.node-test.cjs scripts/country-candidates/baseline.ts scripts/country-candidates/baseline.test.ts scripts/country-candidates/registry.ts scripts/country-candidates/registry-import.node-test.cjs scripts/country-candidates/registry.integration.test.ts scripts/country-candidates/interfaces.ts",
+        "startedAt": "2026-11-04T04:48:58.031Z",
+        "finishedAt": "2026-11-04T04:49:01.993Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22/producer/eslint.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22/producer/eslint.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      }
+    ],
+    "counts": {
+      "vitest": {
+        "passed": 69,
+        "failed": 0,
+        "pending": 0,
+        "todo": 0
+      },
+      "node": {
+        "passed": 25,
+        "failed": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "nodeScope": {
+      "freshImportRegistrationSelection": 1,
+      "legacyFunctionAndCliRefusal": 1,
+      "existingCountryCore": 8,
+      "existingCountryFiles": 3,
+      "CHNPackageProofGates": 12
+    },
+    "diffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    "nextBuildExecuted": false,
+    "dependencyInstallationOrRepair": false,
+    "interpretationCountSemantics": "expectedFeatureCount counts unique sourceId/sourceFeatureId pairs, not MultiPolygon components or generated cells. Independent verifier must use this meaning."
+  },
+  "preservation": {
+    "status": "passed",
+    "checkedAt": "2026-11-04T04:52:56.830Z",
+    "checkedWorktrees": [
+      "local-map",
+      "local-map-worktrees/country-prep-20261104t011700z"
+    ],
+    "protectedPinCount": 55,
+    "protectedPins": [
+      {
+        "path": "data/runtime/operational-catalog/current.json",
+        "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609",
+        "byteLength": 251
+      },
+      {
+        "path": "data/runtime/geography/current.json",
+        "sha256": "c626f8dd1fab13bd23381b9e535509d724085c1141ac535c8281c1fd9af4cae8",
+        "byteLength": 1218
+      },
+      {
+        "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+        "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+        "byteLength": 169441215
+      },
+      {
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/manifest.json",
+        "sha256": "211411c3194037103b1a175d298701be57329e868aaf62a752572384322b4910",
+        "byteLength": 1115
+      },
+      {
+        "byteLength": 3357737,
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/metadata.json.gz",
+        "sha256": "98926b07e58a3a345af92c3334a0ac81d58ec86560b9312c1b1a417246d99823"
+      },
+      {
+        "byteLength": 434595,
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/admission.json.gz",
+        "sha256": "5f412fa4256ef22f3aa91b25e6ea721cdd0f8349789b1332caa6a122cc3b456b"
+      },
+      {
+        "path": "scripts/geography/current-input.ts",
+        "sha256": "44b959fc1ee5fcc3895b7723bfa281c3f7e294f31c5fb26cbe28a3650dfe04ff",
+        "byteLength": 20147
+      },
+      {
+        "path": "scripts/geography/country-adapters.ts",
+        "sha256": "64d2ddee9a5eaec10a0277bff5c97d724636b379289d7aaba2305761940a6261",
+        "byteLength": 7305
+      },
+      {
+        "path": "scripts/geography/metadata-builder.ts",
+        "sha256": "cf84b42dc8c4a36803e46693b6f0e300abbbf703ff429639726259292bcf3f18",
+        "byteLength": 10482
+      },
+      {
+        "path": "scripts/geography/verify-metadata.ts",
+        "sha256": "8a80c2e8e966a18b2078b0594af1f3346596365f6d9dbc288e03b6e85fca98ac",
+        "byteLength": 10374
+      },
+      {
+        "path": "scripts/prepare-prompt19-country.mjs",
+        "sha256": "5ef969073334d8407ae105ba8dba3e642bd7961671d95837013cdb3bf3bc5303",
+        "byteLength": 5347
+      },
+      {
+        "path": "scripts/prompt19-country-core.mjs",
+        "sha256": "99eefbd814ccd37716fa2178e880480d1a95a33ccc320b869e14a2e1376ca8b9",
+        "byteLength": 11234
+      },
+      {
+        "path": "scripts/prompt19-country-files.mjs",
+        "sha256": "694326ae6acb6f90af4fc4801b27da93a894fd33ec7ef4bffe809863f9f9d2f9",
+        "byteLength": 2200
+      },
+      {
+        "path": "scripts/prompt14-catalog-core.mjs",
+        "sha256": "39d397229635cfa0fd0166dd6858ef4275b8bde86447b9c444d56e76539ce63c",
+        "byteLength": 12241
+      },
+      {
+        "path": "scripts/prompt14-catalog-topology.mjs",
+        "sha256": "b499dec261c08e75f41afee419e0a844d01b659de68fb12cb25265507cb848b9",
+        "byteLength": 10659
+      },
+      {
+        "path": "scripts/prompt14-source-gate.mjs",
+        "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+        "byteLength": 38582
+      },
+      {
+        "path": "scripts/prompt14-exact-ring.mjs",
+        "sha256": "c21476d3da4de7867811e578df3ca2c17755ae740bb0dcdff29e11ba1bb9fe70",
+        "byteLength": 4898
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "22908144c69e75dc1ae90633b58fe933c7b6d6629ec2e8a775156c32fb004d14",
+        "byteLength": 337285
+      },
+      {
+        "path": "scripts/prepare-prompt19-joined-candidates.mjs",
+        "sha256": "ae4c70b235e0caecf6d3f7520f2b917aa52b8029bc6175ba4f93a89a935c8c3f",
+        "byteLength": 8522
+      },
+      {
+        "path": "scripts/prompt19-source-arrangement.mjs",
+        "sha256": "e24f3a0e50c071009ef1722c6e93ee6372e12cf458c0b60cf551d9e815d3a472",
+        "byteLength": 17519
+      },
+      {
+        "path": "scripts/prompt19-joined-topology.mjs",
+        "sha256": "59547b84268203e6ec91a5dc86f18482ba5ffc3c740c4a0265ebbe86d398c0fe",
+        "byteLength": 4977
+      },
+      {
+        "path": "scripts/chn-2020/incremental-coordinator.mjs",
+        "sha256": "30ebb5141af16e9c4d11679b88eff6a230e57bcce11db5484c4f1aaa8ab70985",
+        "byteLength": 11292
+      },
+      {
+        "path": "scripts/chn-2020/prepare-china.py",
+        "sha256": "20e7b9fbe91dc043a83834480fba02d17373398dcfb0bd10eb1bc93038b9c824",
+        "byteLength": 63063
+      },
+      {
+        "path": "scripts/chn-2020/requirements.txt",
+        "sha256": "09a92982dac522481e80a20e5a02556a0db882fa6e76ba79790e536d22cd8b82",
+        "byteLength": 42
+      },
+      {
+        "path": "scripts/chn-2020/package-gates.node-test.mjs",
+        "sha256": "bccb9a7aff2f4def98af84fd1bfc7ce45cd059b4a5fb24d62b345667d098aa1e",
+        "byteLength": 11180
+      },
+      {
+        "path": "scripts/prepare-prompt19-mixed-world.mjs",
+        "sha256": "88ecba38649ec1673208235f9abf4e053f52ce355bc1271f1cda62b0f153a619",
+        "byteLength": 33219
+      },
+      {
+        "path": "scripts/catalog-cell-merge-gate.mjs",
+        "sha256": "94d30ec60c1e8612547e912afeb7f034ebd586aa13643b7bc40551b2ed2354ff",
+        "byteLength": 2527
+      },
+      {
+        "path": "scripts/workspaces/run-verification.mjs",
+        "sha256": "f39f112a1113c836d764f07fabb4ede1e029eab8c9ba3ab2b1d89bab12c9569e",
+        "byteLength": 9825
+      },
+      {
+        "path": "scripts/workspaces/validate-country-handoff.cjs",
+        "sha256": "2fa412fe677ab012bac1170557f5db90bbae5ed2bb7cc2e78572e21fa6f589bb",
+        "byteLength": 18855
+      },
+      {
+        "path": "scripts/workspaces/audit-current-frontiers.cjs",
+        "sha256": "4ea11fd7855b99d75aacc0204f34a4bc56a715c75ce1580d711719d7217319d1",
+        "byteLength": 16257
+      },
+      {
+        "path": "src/lib/geography/country-metadata-input.ts",
+        "sha256": "864429f272bb579f32995ebf9c17df4ea5ec184580b0ddbd49a9ec098936a9f0",
+        "byteLength": 3222
+      },
+      {
+        "path": "src/lib/geography/state-province-validation.ts",
+        "sha256": "bef4d1013481236755ccf2b8a668a6d163409d363126cc995fbc4528fa2f7863",
+        "byteLength": 17426
+      },
+      {
+        "path": "src/lib/world/operational-catalog.server.ts",
+        "sha256": "f60600c11d5677f9b818aeb7bfb35221c566f8b3cd82b48a091f6b86eac95f7f",
+        "byteLength": 15907
+      },
+      {
+        "path": "src/lib/world/operational-game.server.ts",
+        "sha256": "be76fcbde3c2e8f69958a9306d2c34fae82d9bca4de0130165a150f623f3fa9e",
+        "byteLength": 3492
+      },
+      {
+        "path": "src/lib/simulation/server/operational-game.server.ts",
+        "sha256": "885ab825417505644457954e2a5628b2449cf73b57d11b994b09077e477526dc",
+        "byteLength": 8482
+      },
+      {
+        "path": "scripts/prompt19-country-candidate.node-test.mjs",
+        "sha256": "7cc95df7f49f33412e9a179836266f0a2b35bd0427d2c654bdb9903b4e934d52",
+        "byteLength": 7046
+      },
+      {
+        "path": "scripts/prompt19-country-files.node-test.mjs",
+        "sha256": "b18e2929cb43662b0df25efbbcca9db678d12351ed8f2dcea2b9adb804b951a8",
+        "byteLength": 2116
+      },
+      {
+        "path": "scripts/prompt19-baseline.node-test.mjs",
+        "sha256": "8179c1968a19e7a552c7636c2517ff06d3d9809a7db99879b303dc1cf6667a7b",
+        "byteLength": 2644
+      },
+      {
+        "path": "scripts/prompt19/KOR/adm2-source.node-test.mjs",
+        "sha256": "68712d758c812a61b9a8d10f9862e3778fe0e6a5b2542baf588aa93a42231b42",
+        "byteLength": 3153
+      },
+      {
+        "path": "scripts/prompt19/KOR/source.node-test.mjs",
+        "sha256": "997e156102ccf524d80b152e7c17d5c8f00e1877b6773ea1716835575f18cbb1",
+        "byteLength": 27866
+      },
+      {
+        "path": "scripts/prompt19/PRK/macro-hierarchy.node-test.mjs",
+        "sha256": "98e614f3c7505ed2a4da5f92c13d5c964ed9b13d8443be9893382f67306cec0b",
+        "byteLength": 2325
+      },
+      {
+        "path": "docs/development/workspace-ownership-v1.md",
+        "sha256": "d868ba448aae67f2b9540be5f2e1b4f9183416ee99f9c95f18a210d7b3e06a2e",
+        "byteLength": 12765
+      },
+      {
+        "path": "docs/development/workspace-layout-v1.md",
+        "sha256": "d17498c90a55946cdcd97dd37d7e4f62a07fe80a003b66b0d35e252938065b2e",
+        "byteLength": 24799
+      },
+      {
+        "path": "docs/development/verification-baseline-v1.md",
+        "sha256": "66d0c9608844d9c6109e1502a6282b9556fdf98535e0d85b5a66f2f7d6234967",
+        "byteLength": 21793
+      },
+      {
+        "path": "docs/development/country-workspace-handoff-v1.md",
+        "sha256": "ec135d57ea36283d43971256df92a0296390e8557bf75d5219b634ffefdaef74",
+        "byteLength": 16122
+      },
+      {
+        "path": "docs/geography/state-province-contract-v1.md",
+        "sha256": "b4a1288c8184d426f6717b09b26a49d6bccc0d567ec1886546e8da90e8ddc158",
+        "byteLength": 23649
+      },
+      {
+        "path": "docs/geography/country-metadata-handoff-v1.md",
+        "sha256": "e5a9148f410e226ce918f9dbbcdba3148dea307b2a253061abe4fb1e6ad71f34",
+        "byteLength": 15836
+      },
+      {
+        "path": "prompts/COUNTRY_MICRO_BOUNDARY_GUIDE.txt",
+        "sha256": "3d3356af4cb0e32cc77765130c90527e408b29d28f6094a45ec955c2292c82ff",
+        "byteLength": 24655
+      },
+      {
+        "path": "prompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt",
+        "sha256": "e1f925e5089fe28157610bd2acba58adcca71ed4a1a0139806cb50010c24cb0f",
+        "byteLength": 37784
+      },
+      {
+        "byteLength": 2159,
+        "countryId": "CHN",
+        "path": "data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json",
+        "sha256": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13"
+      },
+      {
+        "byteLength": 1142103,
+        "countryId": "CHN",
+        "path": "data/source-locks/chn-2020/CHN-hierarchy.json",
+        "sha256": "072ddaf551d5aec7061d9f5301c213820d554f77daa5d489f654b123d15fcfc2"
+      },
+      {
+        "byteLength": 3371,
+        "countryId": "KOR",
+        "path": "data/source-locks/prompt19/KOR-ADM2-2020.json",
+        "sha256": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12"
+      },
+      {
+        "byteLength": 130991,
+        "countryId": "KOR",
+        "path": "data/source-locks/prompt19/KOR-macro-hierarchy.json",
+        "sha256": "afc73949fece273c09850a7b5612375f5e40ba8b3b4e04d129a5263b22f523f4"
+      },
+      {
+        "byteLength": 2504,
+        "countryId": "PRK",
+        "path": "data/source-locks/prompt19/PRK.json",
+        "sha256": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c"
+      },
+      {
+        "byteLength": 82983,
+        "countryId": "PRK",
+        "path": "data/source-locks/prompt19/PRK-macro-hierarchy.json",
+        "sha256": "e8f3afeba4da1c58e13710c598fa09ca115be1d53c61e3ffdd6173ee339c6134"
+      }
+    ],
+    "implementationFilePinsIdenticalInPreparationWorktree": true,
+    "catalogRef": {
+      "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+      "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+      "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+      "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+      "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+    },
+    "metadataRef": {
+      "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf",
+      "schemaVersion": "geography-metadata-ref-v1"
+    },
+    "canonicalBundle": {
+      "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+      "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+      "byteLength": 169441215
+    },
+    "preparationHead": "320edc5eec4bf8830026cfa67adac919207b0cdf",
+    "primaryPreparationFastForwarded": true,
+    "activePointersChanged": false,
+    "activeCatalogOrMetadataPublished": false,
+    "gamesOrCheckpointsReadOrWritten": false,
+    "historicalPinExpectationsRewritten": false
+  },
+  "remainingLimits": [
+    "No new country or source adoption, real nationwide geometry generation or verified replay was performed.",
+    "Generic generation supports valid finite source components without positive overlap. Overlapping sources require a separately evidenced arrangement profile.",
+    "Independent candidate verification, incremental integration and shared CLI/storage completion are separate 22-06/22-07/22-08 tasks. Global border integration, final IDs/ordinals and activation remain Prompt 23.",
+    "Actual sources retain their adopted mixed/source-vintage-only temporal and hierarchy limitations; unresolved CHN parents remain null. No current envelope was used to certify official State parents.",
+    "Old reports describe the byte pins at their historical execution time; current producer code changes require fresh base/code sealing rather than editing those reports."
+  ]
+}
