@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "prompt22-independent-candidate-verifier-evidence-v1",
+  "task": "22-07",
+  "status": "completed",
+  "countryId": null,
+  "observedAt": "2026-11-04T04:09:45.205Z",
+  "clientDate": "2026-11-04",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "434a1b6c721e6dec8efa04be5319d0a9227d1f1e",
+  "implementationCommit": "cb6f23ef7f0cb8378ccd746095c714f2933f2859",
+  "branch": "prompt22/22-07-isolated",
+  "worktree": "../local-map-worktrees/prompt22-07-verifier",
+  "files": [
+    {
+      "path": "scripts/country-candidates/verify.ts",
+      "sha256": "672a6d47068747a21515bae1f147d33b0d96e7de279edbae96588d33698923cd",
+      "byteLength": 26957
+    },
+    {
+      "path": "scripts/country-candidates/handoff.ts",
+      "sha256": "f063417ffab5a99f640e2bd902887c6db9ff9dfc939231df3151f3b89071a101",
+      "byteLength": 5307
+    },
+    {
+      "path": "scripts/country-candidates/verify.test.ts",
+      "sha256": "e540f1cdabc56d66dd25e2d0b46c0fc45937dc78e00075630b4bdb926e19f560",
+      "byteLength": 25452
+    },
+    {
+      "path": "docs/development/country-candidate-integration-handoff-v1.md",
+      "sha256": "a7904458995ab4e319baa30b367dee2715da725033126d7c01b14052f292c361",
+      "byteLength": 14027
+    }
+  ],
+  "implementation": {
+    "verify": "createCandidateArtifactVerifier(services) returns VerifyCandidateArtifacts",
+    "handoff": "createGeometryCandidateHandoff(verify) returns AcceptGeometryCandidateHandoff",
+    "trustedComposition": [
+      "A registered source/profile resolver and pure decoder",
+      "B authoritative current snapshot reader",
+      "Integrator-reviewed direct/transitive port dependency pins"
+    ],
+    "admission": "accepted-geometry-candidate; integration-pending; globalOrdinalsAssigned=false; runtimePublication=false",
+    "independence": "Reads actual snapshot/source/candidate/incremental/base files, never calls produce and never trusts producer PASS. Recomputes source/parent, identity, positive-area predecessor completeness, seeds, JSTS validity, noded local boundaries/adjacency, area ledger, non-target/fine preservation and target-touching base edges.",
+    "handoffGate": "Replays verifier, compares the complete stored report and all inventories, requires actual tracked producer/verifier code at declared commits, and reuses real Prompt21 captureBaseline/validateCountryHandoff source-preparation checks.",
+    "requiredChecks": [
+      "pins",
+      "base-current",
+      "adapter-country-profile",
+      "identity",
+      "source-and-state",
+      "predecessor-intersections",
+      "seed-closure",
+      "geometry",
+      "local-topology",
+      "area-accounting",
+      "non-target-preservation",
+      "fine-country-preservation",
+      "boundary-impact"
+    ],
+    "numericPolicy": {
+      "id": "prompt14-canonical-p0-validity-jsts-v2",
+      "absoluteAreaTolerance": 1e-9,
+      "relativeAreaTolerance": 1e-9,
+      "unit": "longitude-latitude-degrees-squared",
+      "predecessorRule": "Every strictly positive intersection, without a tolerance threshold"
+    }
+  },
+  "verification": {
+    "vitest": {
+      "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22-07 --run-id verifier-final-02 -- scripts/country-candidates/verify.test.ts scripts/country-candidates/contracts.test.ts src/lib/geography/country-metadata-input.test.ts",
+      "status": "passed",
+      "startedAt": "2026-11-04T04:08:34.572Z",
+      "finishedAt": "2026-11-04T04:09:16.270Z",
+      "exitCode": 0,
+      "counts": {
+        "total": 76,
+        "passed": 76,
+        "failed": 0,
+        "pending": 0,
+        "todo": 0,
+        "files": 3
+      },
+      "modules": [
+        {
+          "path": "scripts/country-candidates/contracts.test.ts",
+          "passed": 11,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "scripts/country-candidates/verify.test.ts",
+          "passed": 37,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "src/lib/geography/country-metadata-input.test.ts",
+          "passed": 28,
+          "failed": 0,
+          "pending": 0
+        }
+      ],
+      "evidence": [
+        {
+          "path": ".tmp/prompt21/prompt22-07/verifier-final-02/execution.json",
+          "sha256": "486257697765466dc62402673046ba9a9a13d01bc157745bddbc105b54e45bdd",
+          "byteLength": 1349
+        },
+        {
+          "path": ".tmp/prompt21/prompt22-07/verifier-final-02/results/vitest.json",
+          "sha256": "4df83755cdcc66f4d6bf1e7656f72de8f256043ed2d353608903f61bcfe6d19d",
+          "byteLength": 25553
+        },
+        {
+          "path": ".tmp/prompt21/prompt22-07/verifier-final-02/results/observed-paths.json",
+          "sha256": "c56865adc66887ae7ed3d06f0332089cd5a90b9304d42fd81d12c927f0882f1d",
+          "byteLength": 2463
+        }
+      ],
+      "protectedPointersUnchanged": true
+    },
+    "legacyNode": {
+      "command": "node --test scripts/workspaces/validate-country-handoff.node-test.cjs",
+      "exitCode": 0,
+      "counts": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "durationMs": 29863.137,
+      "evidence": "Actual Node test runner stdout observed in this task; raw output was returned by exec session 31794. No separate stdout file was written.",
+      "unchangedHelper": {
+        "path": "scripts/workspaces/validate-country-handoff.cjs",
+        "sha256": "2fa412fe677ab012bac1170557f5db90bbae5ed2bb7cc2e78572e21fa6f589bb",
+        "byteLength": 18855
+      }
+    },
+    "staticChecks": [
+      {
+        "name": "typecheck",
+        "command": "node node_modules/typescript/bin/tsc --noEmit -p scripts/country-candidates/tsconfig.json --incremental false",
+        "startedAt": "2026-11-04T04:08:44.851Z",
+        "finishedAt": "2026-11-04T04:08:48.284Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22-07/final-static/typecheck.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22-07/final-static/typecheck.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      },
+      {
+        "name": "eslint",
+        "command": "node node_modules/eslint/bin/eslint.js scripts/country-candidates/verify.ts scripts/country-candidates/handoff.ts scripts/country-candidates/verify.test.ts",
+        "startedAt": "2026-11-04T04:08:48.285Z",
+        "finishedAt": "2026-11-04T04:09:05.849Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22-07/final-static/eslint.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22-07/final-static/eslint.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      }
+    ],
+    "initialFailures": [
+      "Initial fixture infrastructure overwrote synthetic active pointers while copying transitive modules; fixture copy order corrected.",
+      "Mutable runtime JSON imports were classified as executable code pins; now active inputs remain under the baseline/Prompt21 input inventory.",
+      "Output edge inventory was briefly included among input pins; generated artifacts now remain in completion.artifacts."
+    ],
+    "notRun": [
+      "Production country source regeneration or new-country adoption",
+      "22-08 full CLI/staging/retry/concurrency integration",
+      "Global packager, tiles, API/build/browser and activation",
+      "User game or checkpoint access"
+    ]
+  },
+  "preservation": {
+    "checked": 93,
+    "matched": 93,
+    "failures": [],
+    "activeCatalogRef": {
+      "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+      "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+      "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+      "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+      "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+    },
+    "activeMetadataRef": {
+      "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf",
+      "schemaVersion": "geography-metadata-ref-v1"
+    },
+    "auditScope": "Existing latestBaseline, adoptedSourceProfiles and all 43 codePins from prompt22-baseline.json re-read in this worktree.",
+    "historicalGeneratorsAndLocksUnchanged": true,
+    "legacyWorkspaceHelperUnchanged": true,
+    "existingMetadataHelperUnchanged": true,
+    "activePointersUnchanged": true,
+    "currentPublished": false,
+    "userGamesReadOrChanged": false,
+    "concurrentCheckoutChanges": "Other work introduced A/B files and interface changes in the original checkout during this turn; only C files were moved to an isolated worktree. Their changes were preserved; original main branch restored.",
+    "dependencies": "Independent real node_modules directory copied from the existing lockfile installation; direct geometry/TS package versions checked against the lock. No writable symlink/junction sharing."
+  },
+  "followup": {
+    "task": "22-08",
+    "automaticExecution": false,
+    "pending": [
+      "Connect actual A registry/request resolver and B latest snapshot reader using reviewed code pins",
+      "Full common CLI, atomic staging/completion, retry/concurrency/stale E2E and actual KOR/PRK/CHN input demonstration"
+    ],
+    "prompt23Checks": [
+      "shared-borders",
+      "global-topology",
+      "final-ids-and-ordinals",
+      "tiles",
+      "chn-display",
+      "whole-metadata",
+      "game-compatibility",
+      "active-switch"
+    ],
+    "limits": [
+      "22-07 validates small fictional on-disk candidates and real legacy capture/check; no production country candidate is claimed.",
+      "Current profile supports direct source-area membership and canonical P0 geometry. New source reconciliation exceptions need an explicit independently reviewed validator.",
+      "Boundary proposals are pinned for later review, never applied or certified as globally integrated.",
+      "Direct installed package versions and lockfile are verified; installed third-party module bytes are not individually inventoried."
+    ]
+  }
+}
