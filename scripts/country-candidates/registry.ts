@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {createHash} from 'node:crypto';
 import {
   adapterDescriptorSchema, baselineRefSchema, candidateEnvelopeSchema, candidateRequestSchema,
   interpretedCountrySourceSchema, type AdapterDescriptor, type CandidateRequest,
@@ -7,7 +8,6 @@ import {CANDIDATE_ERROR_EXIT_CODES, type CandidateErrorCode, type CandidateRegis
   type CountryGeometryAdapter, type CountryGeometryRegistry, type PinnedBytes, type InterpretationInput, type ProducerInput} from './interfaces';
 import {geographyCountryIdSchema, type GeographyArtifact} from '../../src/lib/geography/state-province-contract';
 import {canonicalStringify} from '../../src/lib/world/canonical-serializer';
-import {sha256Hex} from '../../src/lib/world/sha256';
 
 export class CandidateRegistryError extends Error {
   readonly exitCode: number;
@@ -22,7 +22,7 @@ export const samePin = (a: GeographyArtifact, b: GeographyArtifact) => a.path ==
 export function checkedInputBytes(inputs: PinnedBytes, expected: GeographyArtifact): Uint8Array {
   const supplied = inputs.get(expected.path);
   requireRegistry(supplied, 'INPUT_MISSING', `Missing supplied bytes: ${expected.path}`);
-  requireRegistry(samePin(supplied.pin, expected) && supplied.bytes.byteLength === expected.byteLength && sha256Hex(supplied.bytes) === expected.sha256,
+  requireRegistry(samePin(supplied.pin, expected) && supplied.bytes.byteLength === expected.byteLength && createHash('sha256').update(supplied.bytes).digest('hex') === expected.sha256,
     'PIN_MISMATCH', `Supplied bytes changed: ${expected.path}`);
   return supplied.bytes;
 }

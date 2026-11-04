@@ -22,6 +22,7 @@ import {
 } from './contracts';
 import type {ReadCandidateBaseline, AssertCandidateBaselineCurrent, CandidateErrorCode} from './interfaces';
 import {acceptContainedCellMerge} from '../catalog-cell-merge-gate.mjs';
+import {CANDIDATE_PRODUCER_CODE_PATHS} from './producer-code';
 import type {OperationalCell, OperationalAdministrativeParent} from '../../src/lib/world/operational-catalog';
 
 const catalogPointerPath = 'data/runtime/operational-catalog/current.json';
@@ -113,7 +114,7 @@ class Reader {
 }
 
 // Pin the reader and its runtime schema/geometry dependencies, independently of historical producer code.
-export const BASELINE_READER_CODE_PATHS = ['scripts/country-candidates/baseline.ts', 'scripts/country-candidates/contracts.ts',
+export const BASELINE_READER_CODE_PATHS = [...new Set(['scripts/country-candidates/baseline.ts', 'scripts/country-candidates/contracts.ts',
   'scripts/country-candidates/interfaces.ts', 'scripts/catalog-cell-merge-gate.mjs',
   'scripts/prompt14-catalog-core.mjs', 'scripts/prompt14-boundary-arrangement.mjs',
   'scripts/prompt14-source-gate.mjs', 'scripts/prompt14-shared-topology.mjs', 'scripts/prompt14-exact-ring.mjs', 'scripts/prompt14-repair.mjs',
@@ -125,7 +126,7 @@ export const BASELINE_READER_CODE_PATHS = ['scripts/country-candidates/baseline.
   'src/lib/commands/country-create-v2.ts', 'src/lib/commands/country-establish-v2.ts',
   'src/lib/commands/country-id-v2.ts', 'src/lib/commands/map-command-v2.ts', 'src/lib/commands/plain-command-data-v2.ts',
   'src/lib/world/country-entity.ts', 'src/lib/world/country-names.ts', 'src/lib/world/country-presentation-override.ts',
-  'package-lock.json'];
+  'package-lock.json', ...CANDIDATE_PRODUCER_CODE_PATHS])];
 
 /** Find embedded repository pins only in input inventories, never arbitrary diagnostic reports. */
 function readInventory(reader: Reader, value: unknown) {
@@ -164,10 +165,15 @@ function envelope(cells: CandidateBaselineSnapshot['target']['cells']) {
   return parse(candidateGeometrySchema, ringsFromSegments([...segments.values()]), 'target envelope');
 }
 
-export const readCandidateBaseline: ReadCandidateBaseline = async ({workspaceRoot, countryId}) => {
+export const readCandidateBaseline: ReadCandidateBaseline = async ({workspaceRoot, countryId, codeDependencies = []}) => {
   parse(country, countryId, 'countryId');
   const reader = new Reader(workspaceRoot), codePaths = new Set<string>();
   for (const file of BASELINE_READER_CODE_PATHS) {reader.read(file); codePaths.add(file);}
+  for (const value of codeDependencies) {
+    const dependency = parse(artifact, value, 'adapter code dependency');
+    requireBaseline(dependency.path.startsWith('scripts/') || dependency.path.startsWith('src/') || dependency.path === 'package-lock.json', 'ADAPTER_CODE_DEPENDENCY_PATH');
+    reader.artifact(dependency); codePaths.add(dependency.path);
+  }
   const addCode = (p: {path: string; sha256: string; byteLength?: number}) => {
     reader.read(p.path, p); codePaths.add(p.path);
   };

@@ -6,7 +6,7 @@ const childProcess = require('node:child_process');
 const ts = require('typescript');
 const Module = require('node:module');
 
-test('fresh registry/metadata bridge import does not read project artifacts, write, spawn or fetch', () => {
+test('fresh registry/source producer/metadata bridge import does not read project artifacts, write, spawn or fetch', async () => {
   const originalLoader = require.extensions['.ts'], originalResolve = Module._resolveFilename, read = fs.readFileSync;
   const saved = {write: fs.writeFileSync, mkdir: fs.mkdirSync, spawn: childProcess.spawn, spawnSync: childProcess.spawnSync, exec: childProcess.exec, execFile: childProcess.execFile, fetch: global.fetch};
   const attempts = [];
@@ -30,6 +30,9 @@ test('fresh registry/metadata bridge import does not read project artifacts, wri
     const {createCountryGeometryRegistry} = require('./registry.ts');
     const bridge = require('./adapters/metadata.ts');
     assert.equal(typeof bridge.createMetadataGeometryAdapters, 'function');
+    // JS geometry kernels are ESM; loading their explicit producer module is still side-effect free.
+    assert.equal(typeof require('./adapters/source.ts').createSourceGeometryAdapter, 'function');
+    assert.equal(typeof require('./prepare.ts').prepareRegisteredCountryCandidate, 'function');
     const f = require('./test-only/fixtures.ts').createCandidateContractFixture();
     let callbacks = 0;
     const registry = createCountryGeometryRegistry();

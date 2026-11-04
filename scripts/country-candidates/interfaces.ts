@@ -41,6 +41,8 @@ export interface CountryGeometryRegistry {
 /** Implementation belongs to 22-05. Reads canonical geometry, never live user game state. */
 export type ReadCandidateBaseline = (input: Readonly<{
   workspaceRoot: string; countryId: CountryId;
+  /** Explicit extra adapter code, physically checked and sealed into the run's baseline. */
+  codeDependencies?: readonly GeographyArtifact[];
 }>) => Promise<CandidateBaselineSnapshot>;
 /** Re-read both pointers and ALL consumed input/code pins; do not compare HEAD alone. */
 export type AssertCandidateBaselineCurrent = (input: Readonly<{

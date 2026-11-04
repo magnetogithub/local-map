@@ -12,6 +12,8 @@ await assertCandidateBaselineCurrent({workspaceRoot, snapshot});
 
 두 함수는 오프라인 파일을 읽고 메모리 값을 반환한다. 완성 후보·증분 조립·독립 후보 검증·CLI는 각각 22-04·06·07·08의 책임이다. 이 reader의 성공만으로 후보나 전역 통합을 완료 처리하지 않는다.
 
+22-04의 producer 연결은 공통 producer 코드 inventory를 기본 pin에 포함하고, 선택 profile의 추가 코드 pin을 `codeDependencies` 인자로 받을 수 있게 한다. 실제 파일·pin·stale 검사는 동일 reader가 수행한다. 자세한 호출과 base seal의 변화는 [producer 계약](country-candidate-producer-v1.md)을 참조한다.
+
 ## 읽기와 거부 조건
 
 1. `data/runtime/operational-catalog/current.json`과 `data/runtime/geography/current.json`에서 시작한다. 전체 catalogRef 5필드와 metadataRef를 실제 index·descriptor·두 manifest·metadata·admission에 대조한다.

@@ -117,6 +117,21 @@ function diskFixture(options: {changedNeighbor?: boolean; corruption?: string; b
 }
 
 describe('latest canonical country baseline reader', () => {
+  it('physically pins explicit adapter code dependencies without changing target geometry and rechecks them for staleness', async () => {
+    const f = diskFixture();
+    const dependency = f.write('scripts/country-candidates/test-adapter.ts', Buffer.from('// explicit test adapter\n'), true);
+    const old = await readCandidateBaseline({workspaceRoot: f.root, countryId: country('AAA')});
+    const snapshot = await readCandidateBaseline({workspaceRoot: f.root, countryId: country('AAA'), codeDependencies: [dependency]});
+    expect(snapshot.base.codePins).toContainEqual(dependency);
+    expect(snapshot.base.contentRoot).not.toBe(old.base.contentRoot);
+    expect(snapshot.target).toEqual(old.target);
+    expect(snapshot.preservation).toEqual(old.preservation);
+    await expect(readCandidateBaseline({workspaceRoot: f.root, countryId: country('AAA'), codeDependencies: [{...dependency, sha256: 'f'.repeat(64)}]})).rejects.toThrow('PIN_MISMATCH');
+    const data = f.write('data/raw/not-code.json', {source: true});
+    await expect(readCandidateBaseline({workspaceRoot: f.root, countryId: country('AAA'), codeDependencies: [data]})).rejects.toThrow('ADAPTER_CODE_DEPENDENCY_PATH');
+    fs.appendFileSync(path.join(f.root, dependency.path), '// changed');
+    await expect(assertCandidateBaselineCurrent({workspaceRoot: f.root, snapshot})).rejects.toThrow('STALE_BASELINE');
+  });
   it('pins the complete local runtime import graph, including reused geometry operations', () => {
     const visited = new Set<string>();
     const walk = (file: string) => {

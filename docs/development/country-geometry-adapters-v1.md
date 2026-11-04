@@ -2,6 +2,8 @@
 
 이 문서는 Prompt 22-03의 구현이다. [공통 후보 계약](country-candidate-contract-v1.md)을 따르며, 실제 검증·commit은 [실행 기록](../../reports/maintenance/prompt22-registry.json)에 남긴다.
 
+22-04에서 [source producer와 실행 API](country-candidate-producer-v1.md)를 추가했다. 채택 metadata adapter의 interpret 전용 모드는 유지하며, 별도 명시적인 source profile은 공통 factory로 generate 경로에 연결할 수 있다. KOR/PRK/CHN 전체 raw component 해석의 후속 검증은 producer 기록을 참조한다.
+
 ## 공통 진입점
 
 [registry.ts](../../scripts/country-candidates/registry.ts)의 `createCountryGeometryRegistry({runtime})`는 실행별 독립 registry를 만든다. 전역 singleton이나 국가별 분기문은 없다. `register(adapter)`는 descriptor를 공통 schema로 복제·검사하고 고정한다. countryId **또는** adapterId가 이미 등록돼 있으면 `DUPLICATE_ADAPTER`이며, 실패한 등록이 이전 adapter를 덮어쓰지 않는다. profile ID 중복·함수 누락·잘못된 pin·코드/입력 중첩도 거부한다.

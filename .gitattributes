@@ -206,3 +206,5 @@ reports/maintenance/prompt22*.json -text
 scripts/country-candidates/** text eol=lf
 docs/development/country-candidate-contract-v1.md text eol=lf
 docs/development/country-geometry-adapters-v1.md text eol=lf
+docs/development/country-candidate-producer-v1.md text eol=lf
+docs/development/country-candidate-baseline-v1.md text eol=lf
