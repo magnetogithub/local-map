@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "chn-state-integration-activation-v1",
+  "before": {
+    "catalog": {
+      "byteLength": 251,
+      "path": "data/derived/chn-2020/state-integration-baseline-8021847cf57984fe05a7/operational-catalog-pointer.json",
+      "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609"
+    },
+    "geography": {
+      "byteLength": 1218,
+      "path": "data/derived/chn-2020/state-integration-baseline-c626f8dd1fab13bd2338/geography-pointer.json",
+      "sha256": "c626f8dd1fab13bd23381b9e535509d724085c1141ac535c8281c1fd9af4cae8"
+    }
+  },
+  "after": {
+    "catalog": {
+      "path": "data/derived/prompt19/mixed-world-v2-c2ff4bccd087d9ecf865.pointer.json",
+      "sha256": "d80d397cc251c55579f4061bfd7aefefae599c3cb9f1c082730ceffe0cbe86b9",
+      "byteLength": 246
+    },
+    "geography": {
+      "schemaVersion": "geography-registry-v1",
+      "catalogRef": {
+        "catalogVersion": "catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865",
+        "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+        "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865/manifest.json",
+        "renderArtifactRoot": "3e1076b3218f205b2e3aecdbd7d412fb72c6d653ba21d13779d49766b5310776",
+        "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594"
+      },
+      "metadataRef": {
+        "contentRoot": "5d2bb63ed141bd2a6a4bc6337467d545623b63a411e35934992469911a0ac2fd",
+        "schemaVersion": "geography-metadata-ref-v1"
+      },
+      "manifest": {
+        "path": "data/derived/geography/5d2bb63ed141bd2a6a4bc6337467d545623b63a411e35934992469911a0ac2fd/manifest.json",
+        "sha256": "694df0056dfcd9b1ad288bcfbdce450898155dd28eddb0f506e3ad7d6f16465e",
+        "byteLength": 1105
+      }
+    }
+  },
+  "proof": {
+    "path": "reports/chn-state-integration-20261104/verification-6e02992c29d0d940c5d7.json",
+    "sha256": "6e02992c29d0d940c5d74e3aca295236ba0bd9055ca239ed811bc9dd10065272",
+    "byteLength": 6052
+  },
+  "metadataVerification": {
+    "manifest": {
+      "path": "data/derived/geography/5d2bb63ed141bd2a6a4bc6337467d545623b63a411e35934992469911a0ac2fd/manifest.json",
+      "sha256": "694df0056dfcd9b1ad288bcfbdce450898155dd28eddb0f506e3ad7d6f16465e",
+      "byteLength": 1105
+    },
+    "metadataRef": {
+      "contentRoot": "5d2bb63ed141bd2a6a4bc6337467d545623b63a411e35934992469911a0ac2fd",
+      "schemaVersion": "geography-metadata-ref-v1"
+    },
+    "catalogRef": {
+      "catalogVersion": "catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865",
+      "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+      "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594",
+      "renderArtifactRoot": "3e1076b3218f205b2e3aecdbd7d412fb72c6d653ba21d13779d49766b5310776",
+      "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865/manifest.json"
+    },
+    "status": "validated-metadata-only",
+    "counts": {
+      "countries": 247,
+      "provinces": 8004,
+      "states": 4201,
+      "sourceRegions": 7399,
+      "fine": 3793,
+      "coarse": 4169,
+      "residual": 42,
+      "sourceLinked": 7935,
+      "sourceFree": 69,
+      "unassignedParents": 62
+    },
+    "checks": {
+      "exactCatalogProvinceSet": true,
+      "sourceCountryMatches": true,
+      "rawSourceAndParentJoins": true,
+      "knownSourceMembershipComplete": true,
+      "unknownParentsRemainNull": true,
+      "coarsePrecisionPreserved": true,
+      "noUnverifiedCompleteCoverage": true,
+      "commonSchemaAndContentRoot": true
+    },
+    "names": {
+      "status": "validated-static-names",
+      "aliasCount": 41600,
+      "recordsWithKoreanName": 12942,
+      "recordsWithEnglishName": 12925,
+      "curatedSourceIdentities": 2,
+      "originalNamesPreserved": true,
+      "allCandidatesRetained": true,
+      "runtimeLoaderOrApiVerification": false
+    },
+    "administrativeTruthClaim": false,
+    "outputDirectory": "data/derived/geography/5d2bb63ed141bd2a6a4bc6337467d545623b63a411e35934992469911a0ac2fd"
+  },
+  "newGamesRequired": true,
+  "saveMigration": "No silent migration; old refs are preserved and rejected by new-catalog sessions.",
+  "activated": true,
+  "gameCheckpoint": {
+    "url": "http://127.0.0.1:3004",
+    "result": {
+      "pass": true,
+      "activeCatalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+      "activeCatalogKey": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee:184de11efa21ffaaaa80afdd0105e06716508eb170e75e0fe16596d24c9bb480",
+      "sessionCount": 0,
+      "busySessions": 0,
+      "mutationsLocked": true,
+      "checkpointFormat": "operational-game-preservation.v1",
+      "pools": [
+        {
+          "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+          "catalogKey": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee:184de11efa21ffaaaa80afdd0105e06716508eb170e75e0fe16596d24c9bb480",
+          "sessionCount": 0,
+          "checkpoints": []
+        }
+      ]
+    }
+  }
+}

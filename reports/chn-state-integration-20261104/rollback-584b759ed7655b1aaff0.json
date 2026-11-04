@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "chn-state-integration-rollback-v1",
+  "pass": true,
+  "reason": "Post-activation map bootstrap rejected unexpected province edgeOrdinals; fix before reactivation.",
+  "activation": "reports/chn-state-integration-20261104/activation-94c051c73664d27046e3.json",
+  "restored": {
+    "catalog": {
+      "byteLength": 251,
+      "path": "data/derived/chn-2020/state-integration-baseline-8021847cf57984fe05a7/operational-catalog-pointer.json",
+      "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609"
+    },
+    "geography": {
+      "byteLength": 1218,
+      "path": "data/derived/chn-2020/state-integration-baseline-c626f8dd1fab13bd2338/geography-pointer.json",
+      "sha256": "c626f8dd1fab13bd23381b9e535509d724085c1141ac535c8281c1fd9af4cae8"
+    }
+  }
+}

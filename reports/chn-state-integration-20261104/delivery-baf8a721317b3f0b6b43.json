@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "chn-state-delivery-verification-v1",
+  "pass": true,
+  "pointer": {
+    "path": "data/derived/prompt19/mixed-world-v2-c2ff4bccd087d9ecf865.pointer.json",
+    "sha256": "d80d397cc251c55579f4061bfd7aefefae599c3cb9f1c082730ceffe0cbe86b9",
+    "byteLength": 246
+  },
+  "catalogRef": {
+    "catalogVersion": "catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865",
+    "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+    "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594",
+    "renderArtifactRoot": "3e1076b3218f205b2e3aecdbd7d412fb72c6d653ba21d13779d49766b5310776",
+    "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865/manifest.json"
+  },
+  "membership": {
+    "byteLength": 5779009,
+    "path": "data/derived/chn-2020/state-integration-membership-4b59313ed03d26aa28f9/membership.json",
+    "sha256": "4b59313ed03d26aa28f9509372ed5eb41a9bf07c9c2e1b7ef2fe87b26d8e7ded"
+  },
+  "stateGeometry": {
+    "byteLength": 7708143,
+    "path": "data/derived/chn-2020/state-integration-state-unions-b7fced5c4d4463f8b667/states.geojson",
+    "sha256": "b7fced5c4d4463f8b66731b76d86261174a5dddb74dda3e611de2496efae54d7"
+  },
+  "independentGeometryProof": {
+    "path": "reports/chn-state-integration-20261104/verification-6e02992c29d0d940c5d7.json",
+    "sha256": "6e02992c29d0d940c5d74e3aca295236ba0bd9055ca239ed811bc9dd10065272",
+    "byteLength": 6052
+  },
+  "counts": {
+    "assets": 6040,
+    "tiles": 5461,
+    "decodedEdgeInstances": 199892,
+    "stateBoundaryEdges": 1001,
+    "microEdges": 7560,
+    "cells": 8004
+  },
+  "checks": {
+    "allArtifactPins": true,
+    "provinceGeometryBytesUnchanged": true,
+    "nonTargetMembershipUnchanged": true,
+    "seedHistoryRootUnchanged": true,
+    "stateMembershipMatches": true,
+    "deliveredStateGeometryMatches": true,
+    "exactStateLineGeometry": true,
+    "allTileFillUnchanged": true,
+    "allTileEdgeCoordinatesUnchanged": true,
+    "tileStateClassificationMatches": true
+  },
+  "code": [
+    {
+      "path": "scripts/chn-2020/verify-state-delivery.mjs",
+      "sha256": "7097d5fe2bede96ca01b77ad4f6e0b28047b57894c89790f8a4e20ecc025cd6c",
+      "byteLength": 6976
+    }
+  ],
+  "executedCodeCommit": "fb366e35e878b2a1c0ea06e65136ac682241e9e6"
+}
