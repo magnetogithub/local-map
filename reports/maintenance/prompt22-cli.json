@@ -1,0 +1,3663 @@
+{
+  "schemaVersion": "prompt22-cli-demonstration-v1",
+  "task": {
+    "id": "22-08",
+    "status": "completed",
+    "countryId": null,
+    "completionBasis": "A/B/C were joined. The actual CLI executes trusted registry selection, production-shaped latest baseline, fresh source producer, incremental assembly, independent file verification, no-replace completion and Prompt21 geometry handoff. Actual adopted-country interpretation, bounded E2E, concurrent pair, stale/reconnection and failure atomicity passed. Prompt22-09/23/24 are not executed."
+  },
+  "observedAt": "2026-11-04T05:28:20.229Z",
+  "clientDate": "2026-11-04",
+  "timezone": "Asia/Seoul",
+  "prerequisites": {
+    "initialMainCommit": "11eb12c6a4aa6cc58c3be44cce1ea03f635fc612",
+    "reports": [
+      {
+        "path": "reports/maintenance/prompt22-baseline.json",
+        "sha256": "ffaecc4b016339a9a718ad45dda4718377c47fc825dc9b0cddbf8a3516670c24",
+        "byteLength": 104555
+      },
+      {
+        "path": "reports/maintenance/prompt22-contract.json",
+        "sha256": "eebe49d6dd4b4d4767ddd8f47af7ed81ea8132940c1e182838075251a33db2ce",
+        "byteLength": 20702
+      },
+      {
+        "path": "reports/maintenance/prompt22-registry.json",
+        "sha256": "edb79769cadd85ed92faa392d574017222b91e5b305934598e0b44fbdb8b9e47",
+        "byteLength": 23881
+      },
+      {
+        "path": "reports/maintenance/prompt22-producer.json",
+        "sha256": "de69aa0f427d581cdb2746f4fdd9c29d4f4dc9d4aa6067bc35a68dd2085b32b9",
+        "byteLength": 35100
+      },
+      {
+        "path": "reports/maintenance/prompt22-baseline-reader.json",
+        "sha256": "5d7b86c9a9b9f9782d44c826b036f95e594dd7f3076f712da5014b3b32bc3d5e",
+        "byteLength": 25133
+      },
+      {
+        "path": "reports/maintenance/prompt22-incremental.json",
+        "sha256": "4e0c148f0ef1f8fde8b02a8d9a7fc6a2ba08052728cba648536bd43a49e11763",
+        "byteLength": 16789
+      },
+      {
+        "path": "reports/maintenance/prompt22-verifier.json",
+        "sha256": "4cdc46c3255f2a42f2ac813861d3dba9f0e72dbb16ee2d63cb4afb79fe9d28a3",
+        "byteLength": 10569
+      }
+    ]
+  },
+  "commits": {
+    "incrementalTaskHead": "b998ab4a46b8553802aeb54ae05b58f5a2088fec",
+    "verifierTaskHead": "0309b01ac13e2c94730e3760221bc88f85c3dced",
+    "joinIncremental": "9e0c919669a50a5ce82ce8165e5ecb417098f8bb",
+    "joinVerifier": "1a644c86c8e8f601efcb57be8a58585d703ef753",
+    "implementation": "7f32e01bddaa5ed6fa05551c2512af5d1d30ad42",
+    "finalEvidenceCommit": "Reported in final response/local final-state record, not self-embedded."
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "093e1f5b43883c86d005c9db82df67c8cd2011ed0634cec67ef21ed514014e6b",
+      "byteLength": 12224
+    },
+    {
+      "path": "docs/development/country-candidate-cli-v1.md",
+      "sha256": "ed0384491f606854af1def9026a350ef38aef6d9016cb74fd509e11b707a71cf",
+      "byteLength": 7871
+    },
+    {
+      "path": "scripts/country-candidates/baseline.ts",
+      "sha256": "35db977be4191cd1082b2b8dc1183472e7964f3d95f8801b2444422833fa49a8",
+      "byteLength": 31528
+    },
+    {
+      "path": "scripts/country-candidates/handoff.ts",
+      "sha256": "067d584f68dfd22fe97ad8e1da22c3ef171998835b30403168cf2250bca2ba65",
+      "byteLength": 6202
+    },
+    {
+      "path": "scripts/country-candidates/incremental.ts",
+      "sha256": "72b453d14d5daa4aa76b94a05ee3f8f84cbdf29bd7c183c386fc1abde236eaa9",
+      "byteLength": 17619
+    },
+    {
+      "path": "scripts/country-candidates/verify.ts",
+      "sha256": "591b0e40a35637e5e1bb404bd67a69824c5598b4def065ef9e7cfd809c28b76d",
+      "byteLength": 27266
+    },
+    {
+      "path": "scripts/country-candidates/test-only/baseline-disk-fixture.ts",
+      "sha256": "085bdffef0b3d581196f6ce2739d87420af71ba48b47b72f52b0e7f89abfe9df",
+      "byteLength": 10525
+    },
+    {
+      "path": "scripts/country-candidates/test-only/cli-binding.ts",
+      "sha256": "7814ec451580da65027339a0529af278bea6b6e2d58796ac31a4f8e31acc1310",
+      "byteLength": 5594
+    },
+    {
+      "path": "scripts/country-candidates/cli.ts",
+      "sha256": "30d63d45d1940aae5f14868e9b4ef403cded9b51ca5cfc42734db256eebdfb14",
+      "byteLength": 14664
+    },
+    {
+      "path": "scripts/country-candidates/cli.test.ts",
+      "sha256": "391800ff211268c7ec0975783da161e4e93e84e2ebf9601960dca2a80737c38b",
+      "byteLength": 10056
+    },
+    {
+      "path": "scripts/country-candidates/storage.ts",
+      "sha256": "d67a90d1556ce6f62e69544ef814cb935c161e586113a40e51d12240c7dd70ba",
+      "byteLength": 7149
+    },
+    {
+      "path": "scripts/country-candidates/storage.test.ts",
+      "sha256": "ef639228c65ed585758b87e9b4f0e7bcba00ae131ee8211760c1030bd69a1492",
+      "byteLength": 4613
+    },
+    {
+      "path": "scripts/country-candidates/paths.cjs",
+      "sha256": "1fe473362f6d04cb05bbd4b7208c23e05c3ea2c363821ade14c0307d5aec63a9",
+      "byteLength": 1274
+    },
+    {
+      "path": "scripts/country-candidates/run.cjs",
+      "sha256": "5bdc1cfb0ba9cdaf5c7765ab3cc98eb8e0a7ea7841ddfb5fdb298fa2dd8f5868",
+      "byteLength": 4319
+    },
+    {
+      "path": "scripts/country-candidates/adapters/adopted.ts",
+      "sha256": "568ec331cd1cb0a41316b0eccc58168b1bdb6870a79de04557a2ffc282f6bd5a",
+      "byteLength": 1936
+    }
+  ],
+  "implementation": {
+    "entry": "scripts/country-candidates/run.cjs",
+    "coordinator": "scripts/country-candidates/cli.ts",
+    "storage": "scripts/country-candidates/storage.ts",
+    "documentation": "docs/development/country-candidate-cli-v1.md",
+    "commands": [
+      "node scripts/country-candidates/run.cjs interpret --country KOR --run-id <new-run-id>",
+      "node scripts/country-candidates/run.cjs generate --country <CountryId> --run-id <new-run-id> --binding scripts/country-candidates/adapters/<trusted-binding>.ts",
+      "node scripts/country-candidates/run.cjs verify --country <CountryId> --run-id <completed-run-id> --binding scripts/country-candidates/adapters/<trusted-binding>.ts"
+    ],
+    "registration": "Default adopted metadata registration is interpret-only. Custom trusted workspace bindings return explicitly registered source adapters/request/source facts. Test-only registration is separate and never present in the default registry; submitted JSON never supplies callback code.",
+    "runtime": "Fresh child Node receives country/run/process-local OS temp, compile cache and logs before importing TS/geometry/adapter code. Actual OS temp/cache are observed and checked. No hidden Python, install, network, historical receipt reuse or runtime publication.",
+    "staging": "Write and independently verify staged files; bind final references and move directory; independently reverify the actual final bytes. Preserve partial artifacts on failure. Completion still absent during workspace and geometry handoff acceptance.",
+    "completion": "Reexecute independent verification and Prompt21 capture/check, require executed code commits, recheck current base/all pins, fsync pending manifest and create no-replace hard link to completion.json last. Marker alone is never admission. Failed/missing/not-run checks cannot pass.",
+    "retry": "Same-run lease prevents concurrent writers. Reuse only fully pinned current-base completion after independent handoff revalidation. Conflicts/partial output remain preserved and require a new runId. A changed HEAD requiring Prompt21 impact review also requires a fresh run in the current CLI.",
+    "integrationFixes": [
+      "Carry explicit adapter/coordinator code dependencies through baseline and incremental rereads while rediscovering historical provenance code separately.",
+      "Permit pinned package.json in the execution inventory and independently count unique source features separately from original MultiPolygon components.",
+      "Share complete pre-marker geometry handoff checks with existing file-based acceptance; keep the historical Prompt21 stages unchanged.",
+      "Check old completion base before old input pins for a clear STALE_BASELINE refusal.",
+      "Use lstat with post-mkdir inspection to accept legitimate concurrently created directories and still reject dangling/ancestor junctions."
+    ]
+  },
+  "actualAdoptedInterpretation": [
+    {
+      "country": "KOR",
+      "runId": "cli-kor-20261104-final",
+      "command": "node scripts/country-candidates/run.cjs interpret --country KOR --run-id cli-kor-20261104-final",
+      "startedAt": "2026-11-04T05:23:10.878Z",
+      "finishedAt": "2026-11-04T05:24:07.699Z",
+      "exitCode": 0,
+      "stdout": {
+        "path": ".tmp/prompt22-08/real/KOR-final.stdout.json",
+        "sha256": "7d3cc493388e08bd1a5873566ede898ecd3a158d3621962a7662a7c56618c41d",
+        "byteLength": 729715
+      },
+      "stderr": {
+        "path": ".tmp/prompt22-08/real/KOR-final.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byteLength": 0
+      },
+      "status": "interpreted-source",
+      "originalFeatures": 228,
+      "components": 389,
+      "currentCells": 322,
+      "verifiedParentFeatures": 228,
+      "unassignedParentFeatures": 0,
+      "candidateGenerated": false,
+      "completionWritten": false,
+      "execution": {
+        "path": ".tmp/prompt22-08/real/KOR-final.execution.json",
+        "sha256": "656f9ae2c7784f0ffb8024134ac3bc50a9fc1e5728c2f635dfad1f9306c6fef3",
+        "byteLength": 625
+      },
+      "mode": "interpret",
+      "base": "879d3a5ecded7b1a00b075b56a1cdc2c8dddc8316e65e293533c1db33ef2a45a",
+      "catalogRef": {
+        "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+        "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+        "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+        "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+        "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+      },
+      "metadataRef": {
+        "schemaVersion": "geography-metadata-ref-v1",
+        "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf"
+      },
+      "canonicalBundle": {
+        "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+        "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+        "byteLength": 169441215
+      },
+      "preservation": {
+        "canonicalBundle": {
+          "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+          "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+          "byteLength": 169441215
+        },
+        "nonTargetCountryCount": 246,
+        "nonTargetCellCount": 7682,
+        "roots": {
+          "features": "afadb184eaa2c503c2fd51f9f2fc9db13ecc14e3728a073a66eb9d791e1daf1f",
+          "records": "caef89578ace1cef77373a96989dd2511532ffd52fa53060f340f81d5e07132b",
+          "parents": "0c2f86fb80faa688c4a099f75baebb4cdec2fbc999864ae32fa5b656753b2ff6",
+          "sources": "72d4e8c11abb65ac908bfbbd03fa50fdb914ca92c3013eea3e79b43d49c479b4",
+          "hierarchy": "0889c3a4a8ac6fcc1884d6a6d99fe41a601cfccecdf4f1a74fbf14282d52a7ff",
+          "names": "85e7f1c2ff0950e2288a8fe9a11463f3ced87def981853dca690141e3e784a05"
+        },
+        "fullIdInventory": {
+          "path": ".tmp/prompt22-08/real/KOR-final.stdout.json",
+          "sha256": "7d3cc493388e08bd1a5873566ede898ecd3a158d3621962a7662a7c56618c41d",
+          "byteLength": 729715
+        }
+      },
+      "fineCountryInputs": [
+        {
+          "countryId": "CHN",
+          "sourceLock": {
+            "path": "data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json",
+            "sha256": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13",
+            "byteLength": 2159
+          },
+          "hierarchy": {
+            "path": "data/source-locks/chn-2020/CHN-hierarchy.json",
+            "sha256": "072ddaf551d5aec7061d9f5301c213820d554f77daa5d489f654b123d15fcfc2",
+            "byteLength": 1142103
+          }
+        },
+        {
+          "countryId": "KOR",
+          "sourceLock": {
+            "path": "data/source-locks/prompt19/KOR-ADM2-2020.json",
+            "sha256": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12",
+            "byteLength": 3371
+          },
+          "hierarchy": {
+            "path": "data/source-locks/prompt19/KOR-macro-hierarchy.json",
+            "sha256": "afc73949fece273c09850a7b5612375f5e40ba8b3b4e04d129a5263b22f523f4",
+            "byteLength": 130991
+          }
+        },
+        {
+          "countryId": "PRK",
+          "sourceLock": {
+            "path": "data/source-locks/prompt19/PRK.json",
+            "sha256": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c",
+            "byteLength": 2504
+          },
+          "hierarchy": {
+            "path": "data/source-locks/prompt19/PRK-macro-hierarchy.json",
+            "sha256": "e8f3afeba4da1c58e13710c598fa09ca115be1d53c61e3ffdd6173ee339c6134",
+            "byteLength": 82983
+          }
+        }
+      ],
+      "limitations": [
+        "Interpretation of adopted raw components and existing metadata hierarchy only; no geometry candidate generation/replay/publication.",
+        "Country crosswalk: raw shapeGroup=KOR; source adminLevel=2.",
+        "Original CRS: OGC:CRS84 (longitude,latitude); equivalent 2D positions to EPSG:4326 under the contract axis order",
+        "Preprocessing and coordinates policy: data/source-locks/prompt19/KOR-ADM2-2020.json#preprocessing; source version is fixed by this lock.",
+        "Original source licensing and temporal caveats are retained from pinned local evidence; no new source adoption is implied.",
+        "Year 2020 is the source-represented year, not certification of exact boundaries on 2020-01-01. Metadata reports 229 units but the fixed published GeoJSON contains 228; no missing polygon or parent identity is guessed. Fixed game country/coast/island/shared-border envelopes remain authoritative. Source outside the envelope and uncovered baseline residuals require independent reporting."
+      ],
+      "observation": {
+        "countryId": "KOR",
+        "runId": "cli-kor-20261104-final",
+        "processKey": "p-22796-1793769790937",
+        "osTmpdir": ".tmp/country-prep/KOR/cli-kor-20261104-final/p-22796-1793769790937/os-temp",
+        "nodeCompileCache": ".tmp/country-prep/KOR/cli-kor-20261104-final/p-22796-1793769790937/cache",
+        "cacheRoot": ".tmp/country-prep/KOR/cli-kor-20261104-final/p-22796-1793769790937/cache",
+        "outputRoot": "data/derived/country-prep/KOR/cli-kor-20261104-final/candidate",
+        "pointers": [
+          {
+            "path": "data/runtime/operational-catalog/current.json",
+            "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609",
+            "byteLength": 251
+          },
+          {
+            "path": "data/runtime/geography/current.json",
+            "sha256": "c626f8dd1fab13bd23381b9e535509d724085c1141ac535c8281c1fd9af4cae8",
+            "byteLength": 1218
+          }
+        ],
+        "base": "879d3a5ecded7b1a00b075b56a1cdc2c8dddc8316e65e293533c1db33ef2a45a"
+      },
+      "observedPaths": {
+        "path": ".tmp/country-prep/KOR/cli-kor-20261104-final/p-22796-1793769790937/logs/observed-paths.json",
+        "sha256": "bb091d5a2e27b5b1366881496e5689124fb50e00be869b24413a8bd53f6c4820",
+        "byteLength": 1167
+      }
+    },
+    {
+      "country": "PRK",
+      "runId": "cli-prk-20261104-final",
+      "command": "node scripts/country-candidates/run.cjs interpret --country PRK --run-id cli-prk-20261104-final",
+      "startedAt": "2026-11-04T05:24:07.701Z",
+      "finishedAt": "2026-11-04T05:24:55.544Z",
+      "exitCode": 0,
+      "stdout": {
+        "path": ".tmp/prompt22-08/real/PRK-final.stdout.json",
+        "sha256": "25c3fde9a7610ed975ee6fd15815317f70fc0208fd0b30d93d91eafafff0f66f",
+        "byteLength": 740376
+      },
+      "stderr": {
+        "path": ".tmp/prompt22-08/real/PRK-final.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byteLength": 0
+      },
+      "status": "interpreted-source",
+      "originalFeatures": 179,
+      "components": 230,
+      "currentCells": 194,
+      "verifiedParentFeatures": 179,
+      "unassignedParentFeatures": 0,
+      "candidateGenerated": false,
+      "completionWritten": false,
+      "execution": {
+        "path": ".tmp/prompt22-08/real/PRK-final.execution.json",
+        "sha256": "a13398a7d0782a3eff7db4a1c11691880db55c7167347dff7cacbccaa00ed75c",
+        "byteLength": 625
+      },
+      "mode": "interpret",
+      "base": "879d3a5ecded7b1a00b075b56a1cdc2c8dddc8316e65e293533c1db33ef2a45a",
+      "catalogRef": {
+        "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+        "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+        "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+        "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+        "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+      },
+      "metadataRef": {
+        "schemaVersion": "geography-metadata-ref-v1",
+        "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf"
+      },
+      "canonicalBundle": {
+        "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+        "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+        "byteLength": 169441215
+      },
+      "preservation": {
+        "canonicalBundle": {
+          "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+          "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+          "byteLength": 169441215
+        },
+        "nonTargetCountryCount": 246,
+        "nonTargetCellCount": 7810,
+        "roots": {
+          "features": "6af78199dcbd473eeefb71d1bf5ab082ae8715cb0b75fb37b48432728af84da7",
+          "records": "f7ec2ec5d8fd7c9157a9fbb7dcf00ee1de2da5f9ec82c420311447c75c373365",
+          "parents": "aaf21b6f5d926237f15ae1f7b38bed444122dedfd914506cf3b4d6166db408c9",
+          "sources": "966a53d4a04e42f6c87e997b738e3a9a92aadde512c8a64f6a905da0bcaf364c",
+          "hierarchy": "d8ca23c1ee3e5f992278095b17104ad05f6676d2df7ad81c1295cd19a6185c98",
+          "names": "2d2dabcf3cdaeaa1c122e4294046dcc3e5f64dd769cd420fbca80d392db6c643"
+        },
+        "fullIdInventory": {
+          "path": ".tmp/prompt22-08/real/PRK-final.stdout.json",
+          "sha256": "25c3fde9a7610ed975ee6fd15815317f70fc0208fd0b30d93d91eafafff0f66f",
+          "byteLength": 740376
+        }
+      },
+      "fineCountryInputs": [
+        {
+          "countryId": "CHN",
+          "sourceLock": {
+            "path": "data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json",
+            "sha256": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13",
+            "byteLength": 2159
+          },
+          "hierarchy": {
+            "path": "data/source-locks/chn-2020/CHN-hierarchy.json",
+            "sha256": "072ddaf551d5aec7061d9f5301c213820d554f77daa5d489f654b123d15fcfc2",
+            "byteLength": 1142103
+          }
+        },
+        {
+          "countryId": "KOR",
+          "sourceLock": {
+            "path": "data/source-locks/prompt19/KOR-ADM2-2020.json",
+            "sha256": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12",
+            "byteLength": 3371
+          },
+          "hierarchy": {
+            "path": "data/source-locks/prompt19/KOR-macro-hierarchy.json",
+            "sha256": "afc73949fece273c09850a7b5612375f5e40ba8b3b4e04d129a5263b22f523f4",
+            "byteLength": 130991
+          }
+        },
+        {
+          "countryId": "PRK",
+          "sourceLock": {
+            "path": "data/source-locks/prompt19/PRK.json",
+            "sha256": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c",
+            "byteLength": 2504
+          },
+          "hierarchy": {
+            "path": "data/source-locks/prompt19/PRK-macro-hierarchy.json",
+            "sha256": "e8f3afeba4da1c58e13710c598fa09ca115be1d53c61e3ffdd6173ee339c6134",
+            "byteLength": 82983
+          }
+        }
+      ],
+      "limitations": [
+        "Interpretation of adopted raw components and existing metadata hierarchy only; no geometry candidate generation/replay/publication.",
+        "Country crosswalk: raw shapeGroup=PRK; source adminLevel=2.",
+        "Original CRS: OGC:CRS84 (WGS84 longitude,latitude); values unchanged for EPSG:4326 GeoJSON",
+        "Preprocessing and coordinates policy: data/source-locks/prompt19/PRK.json#preprocessing; source version is fixed by this lock.",
+        "Original source licensing and temporal caveats are retained from pinned local evidence; no new source adoption is implied.",
+        "Not an exact reconstruction or certification of 2020-01-01. Metadata years conflict (gbOpen 2019 vs gbHumanitarian 2013); build date 2023-12-12 is a distribution date, not boundary effective date."
+      ],
+      "observation": {
+        "countryId": "PRK",
+        "runId": "cli-prk-20261104-final",
+        "processKey": "p-33000-1793769847758",
+        "osTmpdir": ".tmp/country-prep/PRK/cli-prk-20261104-final/p-33000-1793769847758/os-temp",
+        "nodeCompileCache": ".tmp/country-prep/PRK/cli-prk-20261104-final/p-33000-1793769847758/cache",
+        "cacheRoot": ".tmp/country-prep/PRK/cli-prk-20261104-final/p-33000-1793769847758/cache",
+        "outputRoot": "data/derived/country-prep/PRK/cli-prk-20261104-final/candidate",
+        "pointers": [
+          {
+            "path": "data/runtime/operational-catalog/current.json",
+            "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609",
+            "byteLength": 251
+          },
+          {
+            "path": "data/runtime/geography/current.json",
+            "sha256": "c626f8dd1fab13bd23381b9e535509d724085c1141ac535c8281c1fd9af4cae8",
+            "byteLength": 1218
+          }
+        ],
+        "base": "879d3a5ecded7b1a00b075b56a1cdc2c8dddc8316e65e293533c1db33ef2a45a"
+      },
+      "observedPaths": {
+        "path": ".tmp/country-prep/PRK/cli-prk-20261104-final/p-33000-1793769847758/logs/observed-paths.json",
+        "sha256": "f5d98f89237396da503da4b1615d721fca4ec8563a30ceb25264a42dc2e48748",
+        "byteLength": 1167
+      }
+    },
+    {
+      "country": "CHN",
+      "runId": "cli-chn-20261104-final",
+      "command": "node scripts/country-candidates/run.cjs interpret --country CHN --run-id cli-chn-20261104-final",
+      "startedAt": "2026-11-04T05:24:55.545Z",
+      "finishedAt": "2026-11-04T05:26:33.778Z",
+      "exitCode": 0,
+      "stdout": {
+        "path": ".tmp/prompt22-08/real/CHN-final.stdout.json",
+        "sha256": "a671643cf5244c9107d0620b5582cb784a2006866ea1d5af267136a1a21a6454",
+        "byteLength": 474706
+      },
+      "stderr": {
+        "path": ".tmp/prompt22-08/real/CHN-final.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byteLength": 0
+      },
+      "status": "interpreted-source",
+      "originalFeatures": 2864,
+      "components": 3508,
+      "currentCells": 3319,
+      "verifiedParentFeatures": 1663,
+      "unassignedParentFeatures": 1201,
+      "candidateGenerated": false,
+      "completionWritten": false,
+      "execution": {
+        "path": ".tmp/prompt22-08/real/CHN-final.execution.json",
+        "sha256": "3f6b8ef7a62f73036c7cb143bcae44102f329241cf520a7f810b86d1857f71a9",
+        "byteLength": 632
+      },
+      "mode": "interpret",
+      "base": "879d3a5ecded7b1a00b075b56a1cdc2c8dddc8316e65e293533c1db33ef2a45a",
+      "catalogRef": {
+        "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+        "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+        "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+        "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+        "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+      },
+      "metadataRef": {
+        "schemaVersion": "geography-metadata-ref-v1",
+        "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf"
+      },
+      "canonicalBundle": {
+        "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+        "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+        "byteLength": 169441215
+      },
+      "preservation": {
+        "canonicalBundle": {
+          "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+          "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+          "byteLength": 169441215
+        },
+        "nonTargetCountryCount": 246,
+        "nonTargetCellCount": 4685,
+        "roots": {
+          "features": "b4a8c9ef85b5212ee52e02acef0396a04f05c6ebab3efc9fdb02cbdc1e529f0e",
+          "records": "56e5e4c63c7c25aabf34cc4861da66dd9b1b180a64992065ee115bc33d59dc51",
+          "parents": "d25bcafb618119f4ee06c9defe341bcc4a95bdffe04cc2077a970a3a0dd8d98e",
+          "sources": "f4ef4a82cb3dd64f4d2f49e9fb4e720c9e366e3647e7222559344ca1b3c66b3a",
+          "hierarchy": "8e24ae38efddf4c41809db8b02ef7fe8a6e0ede3ee1b6370f5f4105961585ebd",
+          "names": "0acfc18d88f03220071a85d6bc826acdac8b160c712c404e8d0d5916e43b03f3"
+        },
+        "fullIdInventory": {
+          "path": ".tmp/prompt22-08/real/CHN-final.stdout.json",
+          "sha256": "a671643cf5244c9107d0620b5582cb784a2006866ea1d5af267136a1a21a6454",
+          "byteLength": 474706
+        }
+      },
+      "fineCountryInputs": [
+        {
+          "countryId": "CHN",
+          "sourceLock": {
+            "path": "data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json",
+            "sha256": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13",
+            "byteLength": 2159
+          },
+          "hierarchy": {
+            "path": "data/source-locks/chn-2020/CHN-hierarchy.json",
+            "sha256": "072ddaf551d5aec7061d9f5301c213820d554f77daa5d489f654b123d15fcfc2",
+            "byteLength": 1142103
+          }
+        },
+        {
+          "countryId": "KOR",
+          "sourceLock": {
+            "path": "data/source-locks/prompt19/KOR-ADM2-2020.json",
+            "sha256": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12",
+            "byteLength": 3371
+          },
+          "hierarchy": {
+            "path": "data/source-locks/prompt19/KOR-macro-hierarchy.json",
+            "sha256": "afc73949fece273c09850a7b5612375f5e40ba8b3b4e04d129a5263b22f523f4",
+            "byteLength": 130991
+          }
+        },
+        {
+          "countryId": "PRK",
+          "sourceLock": {
+            "path": "data/source-locks/prompt19/PRK.json",
+            "sha256": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c",
+            "byteLength": 2504
+          },
+          "hierarchy": {
+            "path": "data/source-locks/prompt19/PRK-macro-hierarchy.json",
+            "sha256": "e8f3afeba4da1c58e13710c598fa09ca115be1d53c61e3ffdd6173ee339c6134",
+            "byteLength": 82983
+          }
+        }
+      ],
+      "limitations": [
+        "Interpretation of adopted raw components and existing metadata hierarchy only; no geometry candidate generation/replay/publication.",
+        "Country crosswalk: raw shapeGroup=CHN; source adminLevel=3.",
+        "Original CRS: OGC:CRS84 longitude,latitude; no datum/GCJ02/BD09 conversion",
+        "Preprocessing and coordinates policy: data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json#preprocessing; source version is fixed by this lock.",
+        "Original source licensing and temporal caveats are retained from pinned local evidence; no new source adoption is implied.",
+        "Experimental 2020-01-01 scenario only. Not certified exact 2020 or wholly 2017 administrative boundaries. No unverified historical edits."
+      ],
+      "observation": {
+        "countryId": "CHN",
+        "runId": "cli-chn-20261104-final",
+        "processKey": "p-37804-1793769895605",
+        "osTmpdir": ".tmp/country-prep/CHN/cli-chn-20261104-final/p-37804-1793769895605/os-temp",
+        "nodeCompileCache": ".tmp/country-prep/CHN/cli-chn-20261104-final/p-37804-1793769895605/cache",
+        "cacheRoot": ".tmp/country-prep/CHN/cli-chn-20261104-final/p-37804-1793769895605/cache",
+        "outputRoot": "data/derived/country-prep/CHN/cli-chn-20261104-final/candidate",
+        "pointers": [
+          {
+            "path": "data/runtime/operational-catalog/current.json",
+            "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609",
+            "byteLength": 251
+          },
+          {
+            "path": "data/runtime/geography/current.json",
+            "sha256": "c626f8dd1fab13bd23381b9e535509d724085c1141ac535c8281c1fd9af4cae8",
+            "byteLength": 1218
+          }
+        ],
+        "base": "879d3a5ecded7b1a00b075b56a1cdc2c8dddc8316e65e293533c1db33ef2a45a"
+      },
+      "observedPaths": {
+        "path": ".tmp/country-prep/CHN/cli-chn-20261104-final/p-37804-1793769895605/logs/observed-paths.json",
+        "sha256": "da2651967c7f21e8bc5d01489e3cba362270e3c8aff29bf43cc15ebe3eca4d59",
+        "byteLength": 1167
+      }
+    }
+  ],
+  "boundedDemonstration": {
+    "synthetic": true,
+    "workspaceAuthority": "Tiny on-disk canonical catalog, admitted metadata and independently committed fixture Git root; production reader and shared CLI/verifier are used.",
+    "freshReplacement": {
+      "exerciseRoot": ".tmp/prompt22-08/fixtures/case-qdQ0e5",
+      "manifest": {
+        "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/completion.json",
+        "sha256": "c9cf091d3a5f3892fcdaaeda529bae6c88381cd05cbbfd8dc3b36dabb69d3605",
+        "byteLength": 33793
+      },
+      "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+      "producerAdapter": {
+        "adapterId": "test-only-cli-source",
+        "adapterVersion": "1",
+        "profileId": "test-only-disjoint-source",
+        "profileVersion": "00baff30fabf9cfc0df7617fd92e59532a13fc103f4387e3f8a42f5664c5c1e6"
+      },
+      "integrationStatus": "integration-pending",
+      "currentCells": 3,
+      "currentPrecision": [
+        "coarse",
+        "fine",
+        "fine"
+      ],
+      "replacementCells": 4,
+      "multiplePredecessorCells": 1,
+      "nullParentCells": 3,
+      "areaAccounting": {
+        "policy": {
+          "policyId": "prompt14-canonical-p0-validity-jsts-v2",
+          "policyCode": {
+            "path": "scripts/prompt14-source-gate.mjs",
+            "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+            "byteLength": 38582
+          },
+          "areaUnit": "longitude-latitude-degrees-squared",
+          "absoluteAreaTolerance": 1e-9,
+          "relativeAreaTolerance": 1e-9,
+          "predecessorRule": "all-strictly-positive-area-intersections"
+        },
+        "envelopeArea": 5,
+        "sumCellArea": 5,
+        "unionArea": 5,
+        "missingArea": 0,
+        "overlapArea": 0,
+        "outsideArea": 0,
+        "sourceFreeArea": 3,
+        "ledger": [
+          {
+            "localId": "AAA:cell:faadb6d5d76523196a9725cd7b349f7ffcc11f29e01eb9cbaaddc32e987df709",
+            "area": 3,
+            "reason": "Current envelope land not covered by the adopted source; preserve exact land as source-free with official parent unconfirmed.",
+            "evidence": [
+              {
+                "artifact": {
+                  "path": "fixtures/current-canonical.json",
+                  "sha256": "637df4544116c539520dc6060aa083327074f945d5506fc0027074b732202f5a",
+                  "byteLength": 7736
+                },
+                "locator": "country:AAA",
+                "method": "exact-current-envelope-source-partition"
+              },
+              {
+                "artifact": {
+                  "path": "fixtures/cli/AAA/policy.json",
+                  "sha256": "bc64185147a89674a6757a015d26015b96a1eff1be96fde08578b44361c3b2bb",
+                  "byteLength": 105
+                },
+                "locator": "allowSourceFreeResiduals",
+                "method": "explicit-pinned-source-partition-policy"
+              }
+            ]
+          }
+        ]
+      },
+      "nonTargetCellCount": 2,
+      "runtimePublication": false,
+      "globalOrdinalsAssigned": false,
+      "artifacts": [
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/e2e/candidate/snapshot.json",
+            "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+            "byteLength": 35406
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/snapshot.json",
+            "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+            "byteLength": 35406
+          },
+          "matches": true
+        },
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/e2e/candidate/candidate.json",
+            "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+            "byteLength": 56117
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/candidate.json",
+            "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+            "byteLength": 56117
+          },
+          "matches": true
+        },
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/e2e/candidate/incremental.json",
+            "sha256": "90066602de2e9e7f941b42a0bf67ae8a37769e4a06e4e93267cb7d51493d317c",
+            "byteLength": 19902
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/incremental.json",
+            "sha256": "90066602de2e9e7f941b42a0bf67ae8a37769e4a06e4e93267cb7d51493d317c",
+            "byteLength": 19902
+          },
+          "matches": true
+        },
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/e2e/candidate/verification.json",
+            "sha256": "1bb1a97001a8f7c9ea3687288f214c2a109610fcd11d1046dead09496bfe3151",
+            "byteLength": 32888
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/verification.json",
+            "sha256": "1bb1a97001a8f7c9ea3687288f214c2a109610fcd11d1046dead09496bfe3151",
+            "byteLength": 32888
+          },
+          "matches": true
+        },
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/e2e/candidate/old-target-edges.json",
+            "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+            "byteLength": 1205
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/old-target-edges.json",
+            "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+            "byteLength": 1205
+          },
+          "matches": true
+        },
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/e2e/candidate/workspace-handoff.json",
+            "sha256": "6b2edd5a277b7832bfb970af32421e77d7814db76eb50a5f38f512cfce6f9751",
+            "byteLength": 40114
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/workspace-handoff.json",
+            "sha256": "6b2edd5a277b7832bfb970af32421e77d7814db76eb50a5f38f512cfce6f9751",
+            "byteLength": 40114
+          },
+          "matches": true
+        }
+      ]
+    },
+    "featureComponents": {
+      "exerciseRoot": ".tmp/prompt22-08/fixtures/case-sHavYY",
+      "manifest": {
+        "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/completion.json",
+        "sha256": "332b599ad739e84983cfcdc197174e37c43287629a787fb67afa6157125bdeea",
+        "byteLength": 33815
+      },
+      "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+      "producerAdapter": {
+        "adapterId": "test-only-cli-source",
+        "adapterVersion": "1",
+        "profileId": "test-only-disjoint-source",
+        "profileVersion": "ffb59b6f0eabfc64db4d9c637842198e355ad08704912b20b755e2daf8307bc1"
+      },
+      "integrationStatus": "integration-pending",
+      "currentCells": 3,
+      "currentPrecision": [
+        "coarse",
+        "fine",
+        "fine"
+      ],
+      "replacementCells": 3,
+      "multiplePredecessorCells": 0,
+      "nullParentCells": 1,
+      "areaAccounting": {
+        "policy": {
+          "policyId": "prompt14-canonical-p0-validity-jsts-v2",
+          "policyCode": {
+            "path": "scripts/prompt14-source-gate.mjs",
+            "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+            "byteLength": 38582
+          },
+          "areaUnit": "longitude-latitude-degrees-squared",
+          "absoluteAreaTolerance": 1e-9,
+          "relativeAreaTolerance": 1e-9,
+          "predecessorRule": "all-strictly-positive-area-intersections"
+        },
+        "envelopeArea": 5,
+        "sumCellArea": 5,
+        "unionArea": 5,
+        "missingArea": 0,
+        "overlapArea": 0,
+        "outsideArea": 0,
+        "sourceFreeArea": 3,
+        "ledger": [
+          {
+            "localId": "AAA:cell:faadb6d5d76523196a9725cd7b349f7ffcc11f29e01eb9cbaaddc32e987df709",
+            "area": 3,
+            "reason": "Current envelope land not covered by the adopted source; preserve exact land as source-free with official parent unconfirmed.",
+            "evidence": [
+              {
+                "artifact": {
+                  "path": "fixtures/current-canonical.json",
+                  "sha256": "637df4544116c539520dc6060aa083327074f945d5506fc0027074b732202f5a",
+                  "byteLength": 7736
+                },
+                "locator": "country:AAA",
+                "method": "exact-current-envelope-source-partition"
+              },
+              {
+                "artifact": {
+                  "path": "fixtures/cli/AAA/policy.json",
+                  "sha256": "bc64185147a89674a6757a015d26015b96a1eff1be96fde08578b44361c3b2bb",
+                  "byteLength": 105
+                },
+                "locator": "allowSourceFreeResiduals",
+                "method": "explicit-pinned-source-partition-policy"
+              }
+            ]
+          }
+        ]
+      },
+      "nonTargetCellCount": 2,
+      "runtimePublication": false,
+      "globalOrdinalsAssigned": false,
+      "artifacts": [
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/multi/candidate/snapshot.json",
+            "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+            "byteLength": 35406
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/snapshot.json",
+            "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+            "byteLength": 35406
+          },
+          "matches": true
+        },
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/multi/candidate/candidate.json",
+            "sha256": "a1eeab160325deaa207be770e2d85ae5983aae3cd430a677954c01267892061f",
+            "byteLength": 49339
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/candidate.json",
+            "sha256": "a1eeab160325deaa207be770e2d85ae5983aae3cd430a677954c01267892061f",
+            "byteLength": 49339
+          },
+          "matches": true
+        },
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/multi/candidate/incremental.json",
+            "sha256": "2ae92b156b2e954791272a71b14a71f2bad7798c06608f7ffec3dfe1b9a0b4f7",
+            "byteLength": 19908
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/incremental.json",
+            "sha256": "2ae92b156b2e954791272a71b14a71f2bad7798c06608f7ffec3dfe1b9a0b4f7",
+            "byteLength": 19908
+          },
+          "matches": true
+        },
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/multi/candidate/verification.json",
+            "sha256": "6d0e3234fcd7f3545ba7a020c1f644233c5f9fc8f441db6149b904bd7b238661",
+            "byteLength": 32896
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/verification.json",
+            "sha256": "6d0e3234fcd7f3545ba7a020c1f644233c5f9fc8f441db6149b904bd7b238661",
+            "byteLength": 32896
+          },
+          "matches": true
+        },
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/multi/candidate/old-target-edges.json",
+            "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+            "byteLength": 1205
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/old-target-edges.json",
+            "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+            "byteLength": 1205
+          },
+          "matches": true
+        },
+        {
+          "declared": {
+            "path": "data/derived/country-prep/AAA/multi/candidate/workspace-handoff.json",
+            "sha256": "27847a5bf72fe3e4913bc045cc5623dfd40dc334fa047e0c88e0194c85609843",
+            "byteLength": 40130
+          },
+          "actual": {
+            "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/workspace-handoff.json",
+            "sha256": "27847a5bf72fe3e4913bc045cc5623dfd40dc334fa047e0c88e0194c85609843",
+            "byteLength": 40130
+          },
+          "matches": true
+        }
+      ]
+    },
+    "scenarios": [
+      "fresh coarse-to-fine and fine-to-fine target replacement",
+      "multiple spatial predecessors and full prior seed union",
+      "official null parent/source-free residual",
+      "same-name independent source identities",
+      "original MultiPolygon component count",
+      "normal completion and independently verified same-run reuse",
+      "one overlapping pair with different runIds",
+      "same-run collision and partial-output preservation",
+      "tampered old output refusal",
+      "spatially unrelated same-country predecessor refusal",
+      "area accounting/verifier failure",
+      "base change during generation without marker",
+      "old candidate stale refusal and fresh latest-base generation with unchanged source bytes"
+    ],
+    "concurrentPair": {
+      "runs": [
+        "pair-a",
+        "pair-b"
+      ],
+      "overlapObserved": true,
+      "pathsIsolated": true,
+      "completedArtifactPinsPreserved": true,
+      "twoPointersAndCanonicalBasePreserved": true,
+      "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+      "observations": [
+        {
+          "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+          "osTmpdir": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-a/p-8936-1793769784098/os-temp",
+          "cache": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-a/p-8936-1793769784098/cache",
+          "outputRoot": "data/derived/country-prep/AAA/pair-a/candidate"
+        },
+        {
+          "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+          "osTmpdir": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-b/p-11104-1793769784102/os-temp",
+          "cache": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-b/p-11104-1793769784102/cache",
+          "outputRoot": "data/derived/country-prep/AAA/pair-b/candidate"
+        }
+      ]
+    },
+    "stale": {
+      "oldBase": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+      "newBase": "e7d97034f169eea73c1c9204f6d93b3d99a0fdc255afa51749b854557e0405d2",
+      "sourceBytesReused": true,
+      "oldCandidatePreserved": true,
+      "newCandidateAndHandoffRequired": true,
+      "productionPointersUsedForMutation": false,
+      "unchangedRawSource": {
+        "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/fixtures/cli/AAA/source.json",
+        "sha256": "c77f30c57e90e15a851f8443a6b7c91c6336b1260af79ec6c1fe95270144f0ef",
+        "byteLength": 365
+      }
+    },
+    "failureAtomicity": {
+      "verifierFailureNoMarker": true,
+      "unrelatedPredecessorNoMarker": true,
+      "midGenerationStaleNoMarker": true,
+      "partialNoMarker": true,
+      "failedOrPartialRunsNeverAcceptedAsCompleted": true,
+      "tamperedCompletionMarkerAloneRejected": true,
+      "preCompletionHandoffFailureCoveredByStorageTests": true
+    },
+    "cases": [
+      {
+        "exerciseRoot": ".tmp/prompt22-08/fixtures/case-cDBBmX",
+        "syntheticGitHead": "ecd56cf110e33903441d9af9e2e429352e05478f",
+        "runs": [
+          {
+            "runId": "verifier",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:23:11.353Z",
+                "finishedAt": "2026-11-04T05:23:17.073Z",
+                "exitCode": 4,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "verifier",
+                "processKey": "p-24748-1793769791348",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-cDBBmX/.tmp/country-prep/AAA/verifier/p-24748-1793769791348/logs/stdout.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-cDBBmX/.tmp/country-prep/AAA/verifier/p-24748-1793769791348/logs/stderr.log",
+                  "sha256": "4742ebfb53511a83169df125b294b8a8e2ee537c79c2155d64b888d37f4a840e",
+                  "byteLength": 968
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-cDBBmX/.tmp/country-prep/AAA/verifier/p-24748-1793769791348/logs/execution.json",
+                  "sha256": "8092b37a9fe8764241fb456cc7288c7bdca2b64a734672771624a4141d3f45a8",
+                  "byteLength": 218
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-cDBBmX/.tmp/country-prep/AAA/verifier/p-24748-1793769791348/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-cDBBmX/.tmp/country-prep/AAA/verifier/p-24748-1793769791348/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/verifier/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-cDBBmX/.tmp/country-prep/AAA/verifier/p-24748-1793769791348/logs/observed-paths.json",
+                  "sha256": "ace302655fdf30bb1634ff3570e827faf66bda8db5f4926a097f22d2300a2c4f",
+                  "byteLength": 1208
+                },
+                "stagedVerification": {
+                  "status": "failed",
+                  "failedChecks": [
+                    {
+                      "check": "area-accounting",
+                      "status": "failed",
+                      "diagnostics": [
+                        "AREA_ACCOUNTING:unionArea"
+                      ]
+                    }
+                  ],
+                  "evidence": {
+                    "path": ".tmp/prompt22-08/fixtures/case-cDBBmX/.tmp/country-prep/AAA/verifier/p-24748-1793769791348/logs/staged-verification.json",
+                    "sha256": "0aa79b4250614ed78bf1b7ad934fa2d19a1bc2fa1437d8e78ebb8d5ef5d52146",
+                    "byteLength": 32987
+                  }
+                }
+              }
+            ],
+            "completionWritten": false,
+            "completion": null
+          }
+        ]
+      },
+      {
+        "exerciseRoot": ".tmp/prompt22-08/fixtures/case-dbqoR3",
+        "syntheticGitHead": "bcfc2b8a981204db0a60085f48c955a698214b89",
+        "runs": [
+          {
+            "runId": "pair-a",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:23:04.104Z",
+                "finishedAt": "2026-11-04T05:23:09.326Z",
+                "exitCode": 0,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "pair-a",
+                "processKey": "p-8936-1793769784098",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-a/p-8936-1793769784098/logs/stdout.log",
+                  "sha256": "f6da843800967e03a2e12c4caf113867c9cef6c54818b869f617c5d4289c4b6c",
+                  "byteLength": 8341
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-a/p-8936-1793769784098/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-a/p-8936-1793769784098/logs/execution.json",
+                  "sha256": "837a7ea787df5f8772a8bb0c1a9fd57c9b3d04c62bb35cf12a140b8c1eeeaa4b",
+                  "byteLength": 215
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-a/p-8936-1793769784098/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-a/p-8936-1793769784098/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/pair-a/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-a/p-8936-1793769784098/logs/observed-paths.json",
+                  "sha256": "0136532c4755836e29a395fc4c1fa4ac7f9ec481784254ecc62fedb695042216",
+                  "byteLength": 1191
+                },
+                "stagedVerification": {
+                  "status": "passed",
+                  "failedChecks": [],
+                  "evidence": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-a/p-8936-1793769784098/logs/staged-verification.json",
+                    "sha256": "252ee91a04bd540ce77e52efa82745441c2c220419e7fea871906781371ae1d6",
+                    "byteLength": 32933
+                  }
+                }
+              }
+            ],
+            "completionWritten": true,
+            "completion": {
+              "manifest": {
+                "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-a/candidate/completion.json",
+                "sha256": "dd070cbe1c66e636eb347ba53df5b8817e606e682c8c5e4b90ba49bbaf893912",
+                "byteLength": 33826
+              },
+              "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+              "producerAdapter": {
+                "adapterId": "test-only-cli-source",
+                "adapterVersion": "1",
+                "profileId": "test-only-disjoint-source",
+                "profileVersion": "00baff30fabf9cfc0df7617fd92e59532a13fc103f4387e3f8a42f5664c5c1e6"
+              },
+              "integrationStatus": "integration-pending",
+              "currentCells": 3,
+              "currentPrecision": [
+                "coarse",
+                "fine",
+                "fine"
+              ],
+              "replacementCells": 4,
+              "multiplePredecessorCells": 1,
+              "nullParentCells": 3,
+              "areaAccounting": {
+                "policy": {
+                  "policyId": "prompt14-canonical-p0-validity-jsts-v2",
+                  "policyCode": {
+                    "path": "scripts/prompt14-source-gate.mjs",
+                    "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+                    "byteLength": 38582
+                  },
+                  "areaUnit": "longitude-latitude-degrees-squared",
+                  "absoluteAreaTolerance": 1e-9,
+                  "relativeAreaTolerance": 1e-9,
+                  "predecessorRule": "all-strictly-positive-area-intersections"
+                },
+                "envelopeArea": 5,
+                "sumCellArea": 5,
+                "unionArea": 5,
+                "missingArea": 0,
+                "overlapArea": 0,
+                "outsideArea": 0,
+                "sourceFreeArea": 3,
+                "ledger": [
+                  {
+                    "localId": "AAA:cell:faadb6d5d76523196a9725cd7b349f7ffcc11f29e01eb9cbaaddc32e987df709",
+                    "area": 3,
+                    "reason": "Current envelope land not covered by the adopted source; preserve exact land as source-free with official parent unconfirmed.",
+                    "evidence": [
+                      {
+                        "artifact": {
+                          "path": "fixtures/current-canonical.json",
+                          "sha256": "637df4544116c539520dc6060aa083327074f945d5506fc0027074b732202f5a",
+                          "byteLength": 7736
+                        },
+                        "locator": "country:AAA",
+                        "method": "exact-current-envelope-source-partition"
+                      },
+                      {
+                        "artifact": {
+                          "path": "fixtures/cli/AAA/policy.json",
+                          "sha256": "bc64185147a89674a6757a015d26015b96a1eff1be96fde08578b44361c3b2bb",
+                          "byteLength": 105
+                        },
+                        "locator": "allowSourceFreeResiduals",
+                        "method": "explicit-pinned-source-partition-policy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "nonTargetCellCount": 2,
+              "runtimePublication": false,
+              "globalOrdinalsAssigned": false,
+              "artifacts": [
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-a/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-a/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-a/candidate/candidate.json",
+                    "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+                    "byteLength": 56117
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-a/candidate/candidate.json",
+                    "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+                    "byteLength": 56117
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-a/candidate/incremental.json",
+                    "sha256": "f478a8332eead01ac9caa024baa3c87b187dfdd9cbdb0a57f27d62caa55b7acb",
+                    "byteLength": 19911
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-a/candidate/incremental.json",
+                    "sha256": "f478a8332eead01ac9caa024baa3c87b187dfdd9cbdb0a57f27d62caa55b7acb",
+                    "byteLength": 19911
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-a/candidate/verification.json",
+                    "sha256": "fead2e9afcd0cdda144de7dd1c769f467d369774c802e816729fbd3a3d9d08d7",
+                    "byteLength": 32900
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-a/candidate/verification.json",
+                    "sha256": "fead2e9afcd0cdda144de7dd1c769f467d369774c802e816729fbd3a3d9d08d7",
+                    "byteLength": 32900
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-a/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-a/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-a/candidate/workspace-handoff.json",
+                    "sha256": "86865df5b79091329f0d47413790c5eff697e5a0883be9039abce1c17742d6e7",
+                    "byteLength": 40138
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-a/candidate/workspace-handoff.json",
+                    "sha256": "86865df5b79091329f0d47413790c5eff697e5a0883be9039abce1c17742d6e7",
+                    "byteLength": 40138
+                  },
+                  "matches": true
+                }
+              ]
+            }
+          },
+          {
+            "runId": "pair-b",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:23:04.106Z",
+                "finishedAt": "2026-11-04T05:23:09.322Z",
+                "exitCode": 0,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "pair-b",
+                "processKey": "p-11104-1793769784102",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-b/p-11104-1793769784102/logs/stdout.log",
+                  "sha256": "b082a4aec4b98dde84d562345cdeb79fee8dfcf3f1fe8729a2f015f364acc689",
+                  "byteLength": 8346
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-b/p-11104-1793769784102/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-b/p-11104-1793769784102/logs/execution.json",
+                  "sha256": "502e35dd8c1c22c366f0f7b1931db811d577401eb3cacbd1ac69ae4227875640",
+                  "byteLength": 216
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-b/p-11104-1793769784102/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-b/p-11104-1793769784102/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/pair-b/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-b/p-11104-1793769784102/logs/observed-paths.json",
+                  "sha256": "80f6842e93fc3d97d6edf1835fff1ae48b23fd2b61cb05636bf930b5328a9d0b",
+                  "byteLength": 1196
+                },
+                "stagedVerification": {
+                  "status": "passed",
+                  "failedChecks": [],
+                  "evidence": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/.tmp/country-prep/AAA/pair-b/p-11104-1793769784102/logs/staged-verification.json",
+                    "sha256": "2ae1193d0d5acb4f63536a289fb71d40187e8c7f55601980e44dc29fc8b40220",
+                    "byteLength": 32936
+                  }
+                }
+              }
+            ],
+            "completionWritten": true,
+            "completion": {
+              "manifest": {
+                "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-b/candidate/completion.json",
+                "sha256": "08c4f4aa91d342950cdc2bcfb339983ccb2c110ab1db49d02a6d3692eaeb8372",
+                "byteLength": 33826
+              },
+              "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+              "producerAdapter": {
+                "adapterId": "test-only-cli-source",
+                "adapterVersion": "1",
+                "profileId": "test-only-disjoint-source",
+                "profileVersion": "00baff30fabf9cfc0df7617fd92e59532a13fc103f4387e3f8a42f5664c5c1e6"
+              },
+              "integrationStatus": "integration-pending",
+              "currentCells": 3,
+              "currentPrecision": [
+                "coarse",
+                "fine",
+                "fine"
+              ],
+              "replacementCells": 4,
+              "multiplePredecessorCells": 1,
+              "nullParentCells": 3,
+              "areaAccounting": {
+                "policy": {
+                  "policyId": "prompt14-canonical-p0-validity-jsts-v2",
+                  "policyCode": {
+                    "path": "scripts/prompt14-source-gate.mjs",
+                    "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+                    "byteLength": 38582
+                  },
+                  "areaUnit": "longitude-latitude-degrees-squared",
+                  "absoluteAreaTolerance": 1e-9,
+                  "relativeAreaTolerance": 1e-9,
+                  "predecessorRule": "all-strictly-positive-area-intersections"
+                },
+                "envelopeArea": 5,
+                "sumCellArea": 5,
+                "unionArea": 5,
+                "missingArea": 0,
+                "overlapArea": 0,
+                "outsideArea": 0,
+                "sourceFreeArea": 3,
+                "ledger": [
+                  {
+                    "localId": "AAA:cell:faadb6d5d76523196a9725cd7b349f7ffcc11f29e01eb9cbaaddc32e987df709",
+                    "area": 3,
+                    "reason": "Current envelope land not covered by the adopted source; preserve exact land as source-free with official parent unconfirmed.",
+                    "evidence": [
+                      {
+                        "artifact": {
+                          "path": "fixtures/current-canonical.json",
+                          "sha256": "637df4544116c539520dc6060aa083327074f945d5506fc0027074b732202f5a",
+                          "byteLength": 7736
+                        },
+                        "locator": "country:AAA",
+                        "method": "exact-current-envelope-source-partition"
+                      },
+                      {
+                        "artifact": {
+                          "path": "fixtures/cli/AAA/policy.json",
+                          "sha256": "bc64185147a89674a6757a015d26015b96a1eff1be96fde08578b44361c3b2bb",
+                          "byteLength": 105
+                        },
+                        "locator": "allowSourceFreeResiduals",
+                        "method": "explicit-pinned-source-partition-policy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "nonTargetCellCount": 2,
+              "runtimePublication": false,
+              "globalOrdinalsAssigned": false,
+              "artifacts": [
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-b/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-b/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-b/candidate/candidate.json",
+                    "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+                    "byteLength": 56117
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-b/candidate/candidate.json",
+                    "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+                    "byteLength": 56117
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-b/candidate/incremental.json",
+                    "sha256": "854ddb60459fef732f03a2210054fe010be73ff2f933aca06cb03fd72d94e1d4",
+                    "byteLength": 19911
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-b/candidate/incremental.json",
+                    "sha256": "854ddb60459fef732f03a2210054fe010be73ff2f933aca06cb03fd72d94e1d4",
+                    "byteLength": 19911
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-b/candidate/verification.json",
+                    "sha256": "1ce86ea4d2f7ab5f18f1b5952ca0e239102d5d3637bbd467bab536167e0ac7db",
+                    "byteLength": 32900
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-b/candidate/verification.json",
+                    "sha256": "1ce86ea4d2f7ab5f18f1b5952ca0e239102d5d3637bbd467bab536167e0ac7db",
+                    "byteLength": 32900
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-b/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-b/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/pair-b/candidate/workspace-handoff.json",
+                    "sha256": "e85ff9b6a2908c9b781fa2d16280969af62be4ddd4a90d88ffbed440c8510372",
+                    "byteLength": 40138
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-dbqoR3/data/derived/country-prep/AAA/pair-b/candidate/workspace-handoff.json",
+                    "sha256": "e85ff9b6a2908c9b781fa2d16280969af62be4ddd4a90d88ffbed440c8510372",
+                    "byteLength": 40138
+                  },
+                  "matches": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "exerciseRoot": ".tmp/prompt22-08/fixtures/case-iDjSyT",
+        "syntheticGitHead": "606d82df01c9db299a064d47c2a2f83147a367c4",
+        "runs": [
+          {
+            "runId": "unrelated",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:23:19.766Z",
+                "finishedAt": "2026-11-04T05:23:23.099Z",
+                "exitCode": 4,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "unrelated",
+                "processKey": "p-37344-1793769799762",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-iDjSyT/.tmp/country-prep/AAA/unrelated/p-37344-1793769799762/logs/stdout.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-iDjSyT/.tmp/country-prep/AAA/unrelated/p-37344-1793769799762/logs/stderr.log",
+                  "sha256": "1cf65ad694f76a5ed5fec7ed25610adb33907f0e06a1b7ae72263b78e90aaf90",
+                  "byteLength": 968
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-iDjSyT/.tmp/country-prep/AAA/unrelated/p-37344-1793769799762/logs/execution.json",
+                  "sha256": "1b65dc703e769e06aa27cf66c6a1bdbf05290c83a363e357f9e46cde53d63120",
+                  "byteLength": 219
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-iDjSyT/.tmp/country-prep/AAA/unrelated/p-37344-1793769799762/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-iDjSyT/.tmp/country-prep/AAA/unrelated/p-37344-1793769799762/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/unrelated/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-iDjSyT/.tmp/country-prep/AAA/unrelated/p-37344-1793769799762/logs/observed-paths.json",
+                  "sha256": "f3a362707571b76731c25c51280ea84808d35141638357bf155e28eaeb01efff",
+                  "byteLength": 1214
+                },
+                "stagedVerification": {
+                  "status": "failed",
+                  "failedChecks": [
+                    {
+                      "check": "predecessor-intersections",
+                      "status": "failed",
+                      "diagnostics": [
+                        "PREDECESSOR_AREA_MISMATCH"
+                      ]
+                    }
+                  ],
+                  "evidence": {
+                    "path": ".tmp/prompt22-08/fixtures/case-iDjSyT/.tmp/country-prep/AAA/unrelated/p-37344-1793769799762/logs/staged-verification.json",
+                    "sha256": "00e0f389da0f9fa4a8a4da50c92c179538ea620f58fac9ee1328142617a94ed1",
+                    "byteLength": 32991
+                  }
+                }
+              }
+            ],
+            "completionWritten": false,
+            "completion": null
+          }
+        ]
+      },
+      {
+        "exerciseRoot": ".tmp/prompt22-08/fixtures/case-mLmoJa",
+        "syntheticGitHead": "26da06af6fb6b9f0a3810a91e8c52bf947a6d46f",
+        "runs": [
+          {
+            "runId": "during",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:23:24.569Z",
+                "finishedAt": "2026-11-04T05:23:27.243Z",
+                "exitCode": 5,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "during",
+                "processKey": "p-22700-1793769804565",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-mLmoJa/.tmp/country-prep/AAA/during/p-22700-1793769804565/logs/stdout.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-mLmoJa/.tmp/country-prep/AAA/during/p-22700-1793769804565/logs/stderr.log",
+                  "sha256": "89f0272e7e93776ee0f7d6b8f3fc5cd3f459096e70f840469b0a46d1fd12d4e0",
+                  "byteLength": 167
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-mLmoJa/.tmp/country-prep/AAA/during/p-22700-1793769804565/logs/execution.json",
+                  "sha256": "f6b533fce3d5db6404f8334e5d009d749e2e90ef0544f85bababb428e785b7e9",
+                  "byteLength": 216
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-mLmoJa/.tmp/country-prep/AAA/during/p-22700-1793769804565/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-mLmoJa/.tmp/country-prep/AAA/during/p-22700-1793769804565/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/during/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-mLmoJa/.tmp/country-prep/AAA/during/p-22700-1793769804565/logs/observed-paths.json",
+                  "sha256": "7907caa6b65fc85e84b57158049027c61a5cc7a28904ca960e20598e58776bfd",
+                  "byteLength": 1196
+                },
+                "stagedVerification": null
+              }
+            ],
+            "completionWritten": false,
+            "completion": null
+          }
+        ]
+      },
+      {
+        "exerciseRoot": ".tmp/prompt22-08/fixtures/case-pZLlHl",
+        "syntheticGitHead": "96fb882924814e1085a8cdc84a1cdf48eeee5ba0",
+        "runs": [
+          {
+            "runId": "fresh",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:23:52.114Z",
+                "finishedAt": "2026-11-04T05:23:57.284Z",
+                "exitCode": 0,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "fresh",
+                "processKey": "p-37804-1793769832111",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/fresh/p-37804-1793769832111/logs/stdout.log",
+                  "sha256": "0f92e081ea54624c55f21600a704fd2092ca294c9d72aca6e52f7168feb5889e",
+                  "byteLength": 8339
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/fresh/p-37804-1793769832111/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/fresh/p-37804-1793769832111/logs/execution.json",
+                  "sha256": "efd2a1193684413e9386995b32ecc07f6ad6e518858a5070f4bb1661dac1d4d9",
+                  "byteLength": 215
+                },
+                "observation": {
+                  "base": "e7d97034f169eea73c1c9204f6d93b3d99a0fdc255afa51749b854557e0405d2",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/fresh/p-37804-1793769832111/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/fresh/p-37804-1793769832111/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/fresh/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/fresh/p-37804-1793769832111/logs/observed-paths.json",
+                  "sha256": "30c849515d99886712b575db60a0a01c520db48f11f81bd5f5454a1fd240253a",
+                  "byteLength": 1190
+                },
+                "stagedVerification": {
+                  "status": "passed",
+                  "failedChecks": [],
+                  "evidence": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/fresh/p-37804-1793769832111/logs/staged-verification.json",
+                    "sha256": "954a71cb25747d3b14e5181292ed8f0317556754fe6b1783e4510899016e3df6",
+                    "byteLength": 32932
+                  }
+                }
+              }
+            ],
+            "completionWritten": true,
+            "completion": {
+              "manifest": {
+                "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/fresh/candidate/completion.json",
+                "sha256": "58fc645bbae22764631ca539735a0cfd7f4c0b9ffc1974fe5851008622eba18c",
+                "byteLength": 33815
+              },
+              "base": "e7d97034f169eea73c1c9204f6d93b3d99a0fdc255afa51749b854557e0405d2",
+              "producerAdapter": {
+                "adapterId": "test-only-cli-source",
+                "adapterVersion": "1",
+                "profileId": "test-only-disjoint-source",
+                "profileVersion": "00baff30fabf9cfc0df7617fd92e59532a13fc103f4387e3f8a42f5664c5c1e6"
+              },
+              "integrationStatus": "integration-pending",
+              "currentCells": 3,
+              "currentPrecision": [
+                "coarse",
+                "fine",
+                "fine"
+              ],
+              "replacementCells": 4,
+              "multiplePredecessorCells": 1,
+              "nullParentCells": 3,
+              "areaAccounting": {
+                "policy": {
+                  "policyId": "prompt14-canonical-p0-validity-jsts-v2",
+                  "policyCode": {
+                    "path": "scripts/prompt14-source-gate.mjs",
+                    "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+                    "byteLength": 38582
+                  },
+                  "areaUnit": "longitude-latitude-degrees-squared",
+                  "absoluteAreaTolerance": 1e-9,
+                  "relativeAreaTolerance": 1e-9,
+                  "predecessorRule": "all-strictly-positive-area-intersections"
+                },
+                "envelopeArea": 5,
+                "sumCellArea": 5,
+                "unionArea": 5,
+                "missingArea": 0,
+                "overlapArea": 0,
+                "outsideArea": 0,
+                "sourceFreeArea": 3,
+                "ledger": [
+                  {
+                    "localId": "AAA:cell:faadb6d5d76523196a9725cd7b349f7ffcc11f29e01eb9cbaaddc32e987df709",
+                    "area": 3,
+                    "reason": "Current envelope land not covered by the adopted source; preserve exact land as source-free with official parent unconfirmed.",
+                    "evidence": [
+                      {
+                        "artifact": {
+                          "path": "fixtures/current-canonical.json",
+                          "sha256": "91e0edda08f8c52643c1d7bec734fac0d82f60cdf25818aa44a2ffbed60cb4e3",
+                          "byteLength": 7736
+                        },
+                        "locator": "country:AAA",
+                        "method": "exact-current-envelope-source-partition"
+                      },
+                      {
+                        "artifact": {
+                          "path": "fixtures/cli/AAA/policy.json",
+                          "sha256": "bc64185147a89674a6757a015d26015b96a1eff1be96fde08578b44361c3b2bb",
+                          "byteLength": 105
+                        },
+                        "locator": "allowSourceFreeResiduals",
+                        "method": "explicit-pinned-source-partition-policy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "nonTargetCellCount": 2,
+              "runtimePublication": false,
+              "globalOrdinalsAssigned": false,
+              "artifacts": [
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/fresh/candidate/snapshot.json",
+                    "sha256": "1b078f516b9ccc6cf29510e37308873598bc409ce382720c95e5838caefe7870",
+                    "byteLength": 35406
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/fresh/candidate/snapshot.json",
+                    "sha256": "1b078f516b9ccc6cf29510e37308873598bc409ce382720c95e5838caefe7870",
+                    "byteLength": 35406
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/fresh/candidate/candidate.json",
+                    "sha256": "90f75af53513c1013fb346a8a24e8d5f780c4cd007997668d1948b1403f4c8bd",
+                    "byteLength": 56117
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/fresh/candidate/candidate.json",
+                    "sha256": "90f75af53513c1013fb346a8a24e8d5f780c4cd007997668d1948b1403f4c8bd",
+                    "byteLength": 56117
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/fresh/candidate/incremental.json",
+                    "sha256": "6ea7eca4d3a24fa1f12d274140b96e3d45133af1ad005b390f5e11698fab59fa",
+                    "byteLength": 19908
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/fresh/candidate/incremental.json",
+                    "sha256": "6ea7eca4d3a24fa1f12d274140b96e3d45133af1ad005b390f5e11698fab59fa",
+                    "byteLength": 19908
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/fresh/candidate/verification.json",
+                    "sha256": "4ee3f7b4f061129efb93afbb7c2086e495c1a37f6e6b00692686965100ce9586",
+                    "byteLength": 32896
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/fresh/candidate/verification.json",
+                    "sha256": "4ee3f7b4f061129efb93afbb7c2086e495c1a37f6e6b00692686965100ce9586",
+                    "byteLength": 32896
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/fresh/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/fresh/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/fresh/candidate/workspace-handoff.json",
+                    "sha256": "1e9c8ef2379ae281d8fd0dbefcce96fe44542c788fbfd099921b1eb76f63e8d0",
+                    "byteLength": 40130
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/fresh/candidate/workspace-handoff.json",
+                    "sha256": "1e9c8ef2379ae281d8fd0dbefcce96fe44542c788fbfd099921b1eb76f63e8d0",
+                    "byteLength": 40130
+                  },
+                  "matches": true
+                }
+              ]
+            }
+          },
+          {
+            "runId": "old",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:23:43.011Z",
+                "finishedAt": "2026-11-04T05:23:48.690Z",
+                "exitCode": 0,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "old",
+                "processKey": "p-28444-1793769823005",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-28444-1793769823005/logs/stdout.log",
+                  "sha256": "a519559b8b879fe4967d33129afe5befd139b3836ed771073d360c5cab594aeb",
+                  "byteLength": 8325
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-28444-1793769823005/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-28444-1793769823005/logs/execution.json",
+                  "sha256": "ad12ea6c36224135d73aec99468310a974069b03429d7728bf089fdc800cdddb",
+                  "byteLength": 213
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-28444-1793769823005/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-28444-1793769823005/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/old/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-28444-1793769823005/logs/observed-paths.json",
+                  "sha256": "ce1ec4533595d901e75c787a737182937d3903eb4b02386f4e82e2c4d46ad110",
+                  "byteLength": 1178
+                },
+                "stagedVerification": {
+                  "status": "passed",
+                  "failedChecks": [],
+                  "evidence": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-28444-1793769823005/logs/staged-verification.json",
+                    "sha256": "ef5237cfec7cb9db2779de5be73b21bfac5cab49819f1ae1a43d39bb9d6caca1",
+                    "byteLength": 32924
+                  }
+                }
+              },
+              {
+                "startedAt": "2026-11-04T05:23:49.450Z",
+                "finishedAt": "2026-11-04T05:23:52.042Z",
+                "exitCode": 5,
+                "command": "verify",
+                "countryId": "AAA",
+                "runId": "old",
+                "processKey": "p-33388-1793769829447",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-33388-1793769829447/logs/stdout.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-33388-1793769829447/logs/stderr.log",
+                  "sha256": "8ab3b63a3b757a119283f777a53426ab42437a3976c458e81cc28da00d4c14ba",
+                  "byteLength": 148
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-33388-1793769829447/logs/execution.json",
+                  "sha256": "be8b3360182aee23abe4724ff8be154cac34224493f8428fb6a3473591104940",
+                  "byteLength": 211
+                },
+                "observation": {
+                  "base": "e7d97034f169eea73c1c9204f6d93b3d99a0fdc255afa51749b854557e0405d2",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-33388-1793769829447/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-33388-1793769829447/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/old/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/.tmp/country-prep/AAA/old/p-33388-1793769829447/logs/observed-paths.json",
+                  "sha256": "9908aca56c5e2d5d37add5551dde5ca75b54f943c14785f41f3ae05f5363caa3",
+                  "byteLength": 1178
+                },
+                "stagedVerification": null
+              }
+            ],
+            "completionWritten": true,
+            "completion": {
+              "manifest": {
+                "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/old/candidate/completion.json",
+                "sha256": "7a4a836b80299deb1d844c5a6d4f5ab320bc03a352ef581a30e667c713b2bb35",
+                "byteLength": 33793
+              },
+              "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+              "producerAdapter": {
+                "adapterId": "test-only-cli-source",
+                "adapterVersion": "1",
+                "profileId": "test-only-disjoint-source",
+                "profileVersion": "00baff30fabf9cfc0df7617fd92e59532a13fc103f4387e3f8a42f5664c5c1e6"
+              },
+              "integrationStatus": "integration-pending",
+              "currentCells": 3,
+              "currentPrecision": [
+                "coarse",
+                "fine",
+                "fine"
+              ],
+              "replacementCells": 4,
+              "multiplePredecessorCells": 1,
+              "nullParentCells": 3,
+              "areaAccounting": {
+                "policy": {
+                  "policyId": "prompt14-canonical-p0-validity-jsts-v2",
+                  "policyCode": {
+                    "path": "scripts/prompt14-source-gate.mjs",
+                    "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+                    "byteLength": 38582
+                  },
+                  "areaUnit": "longitude-latitude-degrees-squared",
+                  "absoluteAreaTolerance": 1e-9,
+                  "relativeAreaTolerance": 1e-9,
+                  "predecessorRule": "all-strictly-positive-area-intersections"
+                },
+                "envelopeArea": 5,
+                "sumCellArea": 5,
+                "unionArea": 5,
+                "missingArea": 0,
+                "overlapArea": 0,
+                "outsideArea": 0,
+                "sourceFreeArea": 3,
+                "ledger": [
+                  {
+                    "localId": "AAA:cell:faadb6d5d76523196a9725cd7b349f7ffcc11f29e01eb9cbaaddc32e987df709",
+                    "area": 3,
+                    "reason": "Current envelope land not covered by the adopted source; preserve exact land as source-free with official parent unconfirmed.",
+                    "evidence": [
+                      {
+                        "artifact": {
+                          "path": "fixtures/current-canonical.json",
+                          "sha256": "637df4544116c539520dc6060aa083327074f945d5506fc0027074b732202f5a",
+                          "byteLength": 7736
+                        },
+                        "locator": "country:AAA",
+                        "method": "exact-current-envelope-source-partition"
+                      },
+                      {
+                        "artifact": {
+                          "path": "fixtures/cli/AAA/policy.json",
+                          "sha256": "bc64185147a89674a6757a015d26015b96a1eff1be96fde08578b44361c3b2bb",
+                          "byteLength": 105
+                        },
+                        "locator": "allowSourceFreeResiduals",
+                        "method": "explicit-pinned-source-partition-policy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "nonTargetCellCount": 2,
+              "runtimePublication": false,
+              "globalOrdinalsAssigned": false,
+              "artifacts": [
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/old/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/old/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/old/candidate/candidate.json",
+                    "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+                    "byteLength": 56117
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/old/candidate/candidate.json",
+                    "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+                    "byteLength": 56117
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/old/candidate/incremental.json",
+                    "sha256": "b0883e210d29776b83d89f82f6afb23027fa634423795dcbffde32f5b9afe52b",
+                    "byteLength": 19902
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/old/candidate/incremental.json",
+                    "sha256": "b0883e210d29776b83d89f82f6afb23027fa634423795dcbffde32f5b9afe52b",
+                    "byteLength": 19902
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/old/candidate/verification.json",
+                    "sha256": "53afe634a5966df1d6ccca1be0c2406918e3007376240a99f920565295707de4",
+                    "byteLength": 32888
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/old/candidate/verification.json",
+                    "sha256": "53afe634a5966df1d6ccca1be0c2406918e3007376240a99f920565295707de4",
+                    "byteLength": 32888
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/old/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/old/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/old/candidate/workspace-handoff.json",
+                    "sha256": "8100c9f47097b4b60bd42950fee9e84690fdbb0d946d3acf701160d8a2f761d8",
+                    "byteLength": 40114
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-pZLlHl/data/derived/country-prep/AAA/old/candidate/workspace-handoff.json",
+                    "sha256": "8100c9f47097b4b60bd42950fee9e84690fdbb0d946d3acf701160d8a2f761d8",
+                    "byteLength": 40114
+                  },
+                  "matches": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "exerciseRoot": ".tmp/prompt22-08/fixtures/case-qdQ0e5",
+        "syntheticGitHead": "6b597cabe21246ed3c3650a9c5b67f40963ee96e",
+        "runs": [
+          {
+            "runId": "e2e",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:22:47.705Z",
+                "finishedAt": "2026-11-04T05:22:52.517Z",
+                "exitCode": 0,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "e2e",
+                "processKey": "p-30592-1793769767663",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-30592-1793769767663/logs/stdout.log",
+                  "sha256": "45c7e6b0e7367046c362964511f8a458a67a888a2d553354bc9121033d19245f",
+                  "byteLength": 8325
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-30592-1793769767663/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-30592-1793769767663/logs/execution.json",
+                  "sha256": "9e001c8bf45aaf4dfd0bf7688f12b90719783cac7aa429c5bfb54a285ba15ef9",
+                  "byteLength": 213
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-30592-1793769767663/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-30592-1793769767663/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/e2e/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-30592-1793769767663/logs/observed-paths.json",
+                  "sha256": "df8aed9fa5aa8694371eae959b75d0856ff5118aad4463eff9396cd013e05520",
+                  "byteLength": 1178
+                },
+                "stagedVerification": {
+                  "status": "passed",
+                  "failedChecks": [],
+                  "evidence": {
+                    "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-30592-1793769767663/logs/staged-verification.json",
+                    "sha256": "c24b0e1300a3a9f2df022d8242242a9fd072c8a973bd3b71395948b6d0d04354",
+                    "byteLength": 32924
+                  }
+                }
+              },
+              {
+                "startedAt": "2026-11-04T05:22:52.593Z",
+                "finishedAt": "2026-11-04T05:22:56.260Z",
+                "exitCode": 0,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "e2e",
+                "processKey": "p-31412-1793769772589",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-31412-1793769772589/logs/stdout.log",
+                  "sha256": "59f87ed49232b8cd97b0c351858937520c4713eedcf0b3f2071af179ebfc32d9",
+                  "byteLength": 1356
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-31412-1793769772589/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-31412-1793769772589/logs/execution.json",
+                  "sha256": "0fa3f0dee7368b96f723310e36309164a8c9ee5bcfc2116c9aad4441b678f4c3",
+                  "byteLength": 213
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-31412-1793769772589/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-31412-1793769772589/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/e2e/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/.tmp/country-prep/AAA/e2e/p-31412-1793769772589/logs/observed-paths.json",
+                  "sha256": "b7638dd6d82fd31534b43854cbbe55e9937e6f3dd64f0bfffd452e376416440b",
+                  "byteLength": 1178
+                },
+                "stagedVerification": null
+              }
+            ],
+            "completionWritten": true,
+            "completion": {
+              "manifest": {
+                "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/completion.json",
+                "sha256": "c9cf091d3a5f3892fcdaaeda529bae6c88381cd05cbbfd8dc3b36dabb69d3605",
+                "byteLength": 33793
+              },
+              "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+              "producerAdapter": {
+                "adapterId": "test-only-cli-source",
+                "adapterVersion": "1",
+                "profileId": "test-only-disjoint-source",
+                "profileVersion": "00baff30fabf9cfc0df7617fd92e59532a13fc103f4387e3f8a42f5664c5c1e6"
+              },
+              "integrationStatus": "integration-pending",
+              "currentCells": 3,
+              "currentPrecision": [
+                "coarse",
+                "fine",
+                "fine"
+              ],
+              "replacementCells": 4,
+              "multiplePredecessorCells": 1,
+              "nullParentCells": 3,
+              "areaAccounting": {
+                "policy": {
+                  "policyId": "prompt14-canonical-p0-validity-jsts-v2",
+                  "policyCode": {
+                    "path": "scripts/prompt14-source-gate.mjs",
+                    "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+                    "byteLength": 38582
+                  },
+                  "areaUnit": "longitude-latitude-degrees-squared",
+                  "absoluteAreaTolerance": 1e-9,
+                  "relativeAreaTolerance": 1e-9,
+                  "predecessorRule": "all-strictly-positive-area-intersections"
+                },
+                "envelopeArea": 5,
+                "sumCellArea": 5,
+                "unionArea": 5,
+                "missingArea": 0,
+                "overlapArea": 0,
+                "outsideArea": 0,
+                "sourceFreeArea": 3,
+                "ledger": [
+                  {
+                    "localId": "AAA:cell:faadb6d5d76523196a9725cd7b349f7ffcc11f29e01eb9cbaaddc32e987df709",
+                    "area": 3,
+                    "reason": "Current envelope land not covered by the adopted source; preserve exact land as source-free with official parent unconfirmed.",
+                    "evidence": [
+                      {
+                        "artifact": {
+                          "path": "fixtures/current-canonical.json",
+                          "sha256": "637df4544116c539520dc6060aa083327074f945d5506fc0027074b732202f5a",
+                          "byteLength": 7736
+                        },
+                        "locator": "country:AAA",
+                        "method": "exact-current-envelope-source-partition"
+                      },
+                      {
+                        "artifact": {
+                          "path": "fixtures/cli/AAA/policy.json",
+                          "sha256": "bc64185147a89674a6757a015d26015b96a1eff1be96fde08578b44361c3b2bb",
+                          "byteLength": 105
+                        },
+                        "locator": "allowSourceFreeResiduals",
+                        "method": "explicit-pinned-source-partition-policy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "nonTargetCellCount": 2,
+              "runtimePublication": false,
+              "globalOrdinalsAssigned": false,
+              "artifacts": [
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/e2e/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/e2e/candidate/candidate.json",
+                    "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+                    "byteLength": 56117
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/candidate.json",
+                    "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+                    "byteLength": 56117
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/e2e/candidate/incremental.json",
+                    "sha256": "90066602de2e9e7f941b42a0bf67ae8a37769e4a06e4e93267cb7d51493d317c",
+                    "byteLength": 19902
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/incremental.json",
+                    "sha256": "90066602de2e9e7f941b42a0bf67ae8a37769e4a06e4e93267cb7d51493d317c",
+                    "byteLength": 19902
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/e2e/candidate/verification.json",
+                    "sha256": "1bb1a97001a8f7c9ea3687288f214c2a109610fcd11d1046dead09496bfe3151",
+                    "byteLength": 32888
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/verification.json",
+                    "sha256": "1bb1a97001a8f7c9ea3687288f214c2a109610fcd11d1046dead09496bfe3151",
+                    "byteLength": 32888
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/e2e/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/e2e/candidate/workspace-handoff.json",
+                    "sha256": "6b2edd5a277b7832bfb970af32421e77d7814db76eb50a5f38f512cfce6f9751",
+                    "byteLength": 40114
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-qdQ0e5/data/derived/country-prep/AAA/e2e/candidate/workspace-handoff.json",
+                    "sha256": "6b2edd5a277b7832bfb970af32421e77d7814db76eb50a5f38f512cfce6f9751",
+                    "byteLength": 40114
+                  },
+                  "matches": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "exerciseRoot": ".tmp/prompt22-08/fixtures/case-sHavYY",
+        "syntheticGitHead": "f75d2117533816e9cd28c5b28660f0612a2c18d1",
+        "runs": [
+          {
+            "runId": "multi",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:22:57.765Z",
+                "finishedAt": "2026-11-04T05:23:02.755Z",
+                "exitCode": 0,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "multi",
+                "processKey": "p-21760-1793769777760",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-sHavYY/.tmp/country-prep/AAA/multi/p-21760-1793769777760/logs/stdout.log",
+                  "sha256": "b8ca43f53a4c5aa15c99429c724a376964e04b263e0eba28528b6bf6371a7766",
+                  "byteLength": 7589
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-sHavYY/.tmp/country-prep/AAA/multi/p-21760-1793769777760/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-sHavYY/.tmp/country-prep/AAA/multi/p-21760-1793769777760/logs/execution.json",
+                  "sha256": "f474dc56cc38e4a0bae4d5db2dfc81a6de76f0698d6bc478a2cb1e37c8f4d6a6",
+                  "byteLength": 215
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-sHavYY/.tmp/country-prep/AAA/multi/p-21760-1793769777760/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-sHavYY/.tmp/country-prep/AAA/multi/p-21760-1793769777760/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/multi/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-sHavYY/.tmp/country-prep/AAA/multi/p-21760-1793769777760/logs/observed-paths.json",
+                  "sha256": "05467b224a8adbe68ed2c3928db438f8481bbd02b56798c76f559d616660dbf4",
+                  "byteLength": 1190
+                },
+                "stagedVerification": {
+                  "status": "passed",
+                  "failedChecks": [],
+                  "evidence": {
+                    "path": ".tmp/prompt22-08/fixtures/case-sHavYY/.tmp/country-prep/AAA/multi/p-21760-1793769777760/logs/staged-verification.json",
+                    "sha256": "92d836974676461bdabd37ca47ff17a17cc8e36ddec9137880ecaccebbf2ab4f",
+                    "byteLength": 32932
+                  }
+                }
+              }
+            ],
+            "completionWritten": true,
+            "completion": {
+              "manifest": {
+                "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/completion.json",
+                "sha256": "332b599ad739e84983cfcdc197174e37c43287629a787fb67afa6157125bdeea",
+                "byteLength": 33815
+              },
+              "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+              "producerAdapter": {
+                "adapterId": "test-only-cli-source",
+                "adapterVersion": "1",
+                "profileId": "test-only-disjoint-source",
+                "profileVersion": "ffb59b6f0eabfc64db4d9c637842198e355ad08704912b20b755e2daf8307bc1"
+              },
+              "integrationStatus": "integration-pending",
+              "currentCells": 3,
+              "currentPrecision": [
+                "coarse",
+                "fine",
+                "fine"
+              ],
+              "replacementCells": 3,
+              "multiplePredecessorCells": 0,
+              "nullParentCells": 1,
+              "areaAccounting": {
+                "policy": {
+                  "policyId": "prompt14-canonical-p0-validity-jsts-v2",
+                  "policyCode": {
+                    "path": "scripts/prompt14-source-gate.mjs",
+                    "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+                    "byteLength": 38582
+                  },
+                  "areaUnit": "longitude-latitude-degrees-squared",
+                  "absoluteAreaTolerance": 1e-9,
+                  "relativeAreaTolerance": 1e-9,
+                  "predecessorRule": "all-strictly-positive-area-intersections"
+                },
+                "envelopeArea": 5,
+                "sumCellArea": 5,
+                "unionArea": 5,
+                "missingArea": 0,
+                "overlapArea": 0,
+                "outsideArea": 0,
+                "sourceFreeArea": 3,
+                "ledger": [
+                  {
+                    "localId": "AAA:cell:faadb6d5d76523196a9725cd7b349f7ffcc11f29e01eb9cbaaddc32e987df709",
+                    "area": 3,
+                    "reason": "Current envelope land not covered by the adopted source; preserve exact land as source-free with official parent unconfirmed.",
+                    "evidence": [
+                      {
+                        "artifact": {
+                          "path": "fixtures/current-canonical.json",
+                          "sha256": "637df4544116c539520dc6060aa083327074f945d5506fc0027074b732202f5a",
+                          "byteLength": 7736
+                        },
+                        "locator": "country:AAA",
+                        "method": "exact-current-envelope-source-partition"
+                      },
+                      {
+                        "artifact": {
+                          "path": "fixtures/cli/AAA/policy.json",
+                          "sha256": "bc64185147a89674a6757a015d26015b96a1eff1be96fde08578b44361c3b2bb",
+                          "byteLength": 105
+                        },
+                        "locator": "allowSourceFreeResiduals",
+                        "method": "explicit-pinned-source-partition-policy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "nonTargetCellCount": 2,
+              "runtimePublication": false,
+              "globalOrdinalsAssigned": false,
+              "artifacts": [
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/multi/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/multi/candidate/candidate.json",
+                    "sha256": "a1eeab160325deaa207be770e2d85ae5983aae3cd430a677954c01267892061f",
+                    "byteLength": 49339
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/candidate.json",
+                    "sha256": "a1eeab160325deaa207be770e2d85ae5983aae3cd430a677954c01267892061f",
+                    "byteLength": 49339
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/multi/candidate/incremental.json",
+                    "sha256": "2ae92b156b2e954791272a71b14a71f2bad7798c06608f7ffec3dfe1b9a0b4f7",
+                    "byteLength": 19908
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/incremental.json",
+                    "sha256": "2ae92b156b2e954791272a71b14a71f2bad7798c06608f7ffec3dfe1b9a0b4f7",
+                    "byteLength": 19908
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/multi/candidate/verification.json",
+                    "sha256": "6d0e3234fcd7f3545ba7a020c1f644233c5f9fc8f441db6149b904bd7b238661",
+                    "byteLength": 32896
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/verification.json",
+                    "sha256": "6d0e3234fcd7f3545ba7a020c1f644233c5f9fc8f441db6149b904bd7b238661",
+                    "byteLength": 32896
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/multi/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/multi/candidate/workspace-handoff.json",
+                    "sha256": "27847a5bf72fe3e4913bc045cc5623dfd40dc334fa047e0c88e0194c85609843",
+                    "byteLength": 40130
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-sHavYY/data/derived/country-prep/AAA/multi/candidate/workspace-handoff.json",
+                    "sha256": "27847a5bf72fe3e4913bc045cc5623dfd40dc334fa047e0c88e0194c85609843",
+                    "byteLength": 40130
+                  },
+                  "matches": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "exerciseRoot": ".tmp/prompt22-08/fixtures/case-wTaSxB",
+        "syntheticGitHead": "1f59d0855850d8542460c5ac51388b1f8df8d09b",
+        "runs": [
+          {
+            "runId": "partial",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:23:28.877Z",
+                "finishedAt": "2026-11-04T05:23:31.970Z",
+                "exitCode": 6,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "partial",
+                "processKey": "p-36776-1793769808873",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/partial/p-36776-1793769808873/logs/stdout.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/partial/p-36776-1793769808873/logs/stderr.log",
+                  "sha256": "b3b18af590ee39a87a6f33841bcd9100a7ae5020fe192f4f8e3f00792de08ef5",
+                  "byteLength": 138
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/partial/p-36776-1793769808873/logs/execution.json",
+                  "sha256": "74bc6d5260583b53ef862a5a1c57372854bea66bee09094aadaf6c3144209a54",
+                  "byteLength": 217
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/partial/p-36776-1793769808873/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/partial/p-36776-1793769808873/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/partial/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/partial/p-36776-1793769808873/logs/observed-paths.json",
+                  "sha256": "5407d6183a6ca5667cf2e387a6d915d9abb1cc821c6a9ce809ac28efcdc3201d",
+                  "byteLength": 1202
+                },
+                "stagedVerification": null
+              }
+            ],
+            "completionWritten": false,
+            "completion": null
+          },
+          {
+            "runId": "same",
+            "processes": [
+              {
+                "startedAt": "2026-11-04T05:23:32.101Z",
+                "finishedAt": "2026-11-04T05:23:35.093Z",
+                "exitCode": 6,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "same",
+                "processKey": "p-22804-1793769812096",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-22804-1793769812096/logs/stdout.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-22804-1793769812096/logs/stderr.log",
+                  "sha256": "9628fca02bdee90e2b294e6c92583cd336e3e4b30d393154f9ee5f53de50d9e0",
+                  "byteLength": 116
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-22804-1793769812096/logs/execution.json",
+                  "sha256": "77fb48645cc209218b5eaaccd86c93ed6714ff890b1788053fe46429c7149281",
+                  "byteLength": 214
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-22804-1793769812096/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-22804-1793769812096/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/same/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-22804-1793769812096/logs/observed-paths.json",
+                  "sha256": "9393037809d410772d1c0ceb8185bb25bd90d214f7e68d4e8741be5a42e83757",
+                  "byteLength": 1184
+                },
+                "stagedVerification": null
+              },
+              {
+                "startedAt": "2026-11-04T05:23:38.882Z",
+                "finishedAt": "2026-11-04T05:23:41.376Z",
+                "exitCode": 3,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "same",
+                "processKey": "p-27376-1793769818878",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-27376-1793769818878/logs/stdout.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-27376-1793769818878/logs/stderr.log",
+                  "sha256": "b7e666893e762b22b15bb90ffa5debfd8e7182d44aa54fa415580bd5029e33b0",
+                  "byteLength": 145
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-27376-1793769818878/logs/execution.json",
+                  "sha256": "f34c3988447ff0df8ff3bdd1571cd26299308d7dbf6e2d0982e1193c1980a582",
+                  "byteLength": 214
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-27376-1793769818878/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-27376-1793769818878/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/same/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-27376-1793769818878/logs/observed-paths.json",
+                  "sha256": "eee874d965a32f0e98b20bf2b2adcba1d946c597f951fc06f0a36a2210ff46f9",
+                  "byteLength": 1184
+                },
+                "stagedVerification": null
+              },
+              {
+                "startedAt": "2026-11-04T05:23:32.100Z",
+                "finishedAt": "2026-11-04T05:23:38.794Z",
+                "exitCode": 0,
+                "command": "generate",
+                "countryId": "AAA",
+                "runId": "same",
+                "processKey": "p-30688-1793769812094",
+                "stdout": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-30688-1793769812094/logs/stdout.log",
+                  "sha256": "76cc4f20f9e8d9a643b3c6023401fc4a76900fde720e04963d0a606ea261ca6b",
+                  "byteLength": 8332
+                },
+                "stderr": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-30688-1793769812094/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "byteLength": 0
+                },
+                "execution": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-30688-1793769812094/logs/execution.json",
+                  "sha256": "bb0c4e0efc95e9caacdf5521ef6a54143eedf1c729bdb46764a3af32696234c4",
+                  "byteLength": 214
+                },
+                "observation": {
+                  "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+                  "osTmpdir": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-30688-1793769812094/os-temp",
+                  "cache": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-30688-1793769812094/cache",
+                  "outputRoot": "data/derived/country-prep/AAA/same/candidate"
+                },
+                "observedPaths": {
+                  "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-30688-1793769812094/logs/observed-paths.json",
+                  "sha256": "077b3e143f1398b12dc91bde02831c588e52e92ec8638ce67a02b413fe2effb1",
+                  "byteLength": 1184
+                },
+                "stagedVerification": {
+                  "status": "passed",
+                  "failedChecks": [],
+                  "evidence": {
+                    "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/.tmp/country-prep/AAA/same/p-30688-1793769812094/logs/staged-verification.json",
+                    "sha256": "d0bfb84122f147d8368acd740617ade49c4a33688952d64d3e98dc7659af4bf2",
+                    "byteLength": 32928
+                  }
+                }
+              }
+            ],
+            "completionWritten": true,
+            "completion": {
+              "manifest": {
+                "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/data/derived/country-prep/AAA/same/candidate/completion.json",
+                "sha256": "c0ce0cfc0e538f2fbd960644e2bcca14c16072553fffa29a4e8ba5d652d24719",
+                "byteLength": 33804
+              },
+              "base": "ca56ce892681aa418613534653be93ad27ef18458e3c92e97dabc0825ea00f2f",
+              "producerAdapter": {
+                "adapterId": "test-only-cli-source",
+                "adapterVersion": "1",
+                "profileId": "test-only-disjoint-source",
+                "profileVersion": "00baff30fabf9cfc0df7617fd92e59532a13fc103f4387e3f8a42f5664c5c1e6"
+              },
+              "integrationStatus": "integration-pending",
+              "currentCells": 3,
+              "currentPrecision": [
+                "coarse",
+                "fine",
+                "fine"
+              ],
+              "replacementCells": 4,
+              "multiplePredecessorCells": 1,
+              "nullParentCells": 3,
+              "areaAccounting": {
+                "policy": {
+                  "policyId": "prompt14-canonical-p0-validity-jsts-v2",
+                  "policyCode": {
+                    "path": "scripts/prompt14-source-gate.mjs",
+                    "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+                    "byteLength": 38582
+                  },
+                  "areaUnit": "longitude-latitude-degrees-squared",
+                  "absoluteAreaTolerance": 1e-9,
+                  "relativeAreaTolerance": 1e-9,
+                  "predecessorRule": "all-strictly-positive-area-intersections"
+                },
+                "envelopeArea": 5,
+                "sumCellArea": 5,
+                "unionArea": 5,
+                "missingArea": 0,
+                "overlapArea": 0,
+                "outsideArea": 0,
+                "sourceFreeArea": 3,
+                "ledger": [
+                  {
+                    "localId": "AAA:cell:faadb6d5d76523196a9725cd7b349f7ffcc11f29e01eb9cbaaddc32e987df709",
+                    "area": 3,
+                    "reason": "Current envelope land not covered by the adopted source; preserve exact land as source-free with official parent unconfirmed.",
+                    "evidence": [
+                      {
+                        "artifact": {
+                          "path": "fixtures/current-canonical.json",
+                          "sha256": "637df4544116c539520dc6060aa083327074f945d5506fc0027074b732202f5a",
+                          "byteLength": 7736
+                        },
+                        "locator": "country:AAA",
+                        "method": "exact-current-envelope-source-partition"
+                      },
+                      {
+                        "artifact": {
+                          "path": "fixtures/cli/AAA/policy.json",
+                          "sha256": "bc64185147a89674a6757a015d26015b96a1eff1be96fde08578b44361c3b2bb",
+                          "byteLength": 105
+                        },
+                        "locator": "allowSourceFreeResiduals",
+                        "method": "explicit-pinned-source-partition-policy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "nonTargetCellCount": 2,
+              "runtimePublication": false,
+              "globalOrdinalsAssigned": false,
+              "artifacts": [
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/same/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/data/derived/country-prep/AAA/same/candidate/snapshot.json",
+                    "sha256": "9b1e6c2e18760dd2bbc97e413822746552378a782bb36468bc199b35cb3334ff",
+                    "byteLength": 35406
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/same/candidate/candidate.json",
+                    "sha256": "2cbcce214ea2ccb73a832657106f4a7d2cb4fd9d4216341ab7fd2b7760f63723",
+                    "byteLength": 56117
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/data/derived/country-prep/AAA/same/candidate/candidate.json",
+                    "sha256": "d64bf12526c179a16781accb31f3eec500eb97226c8b53f7c5fb02a95dc472ec",
+                    "byteLength": 56118
+                  },
+                  "matches": false
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/same/candidate/incremental.json",
+                    "sha256": "36517a993a67fbd32b7302239b31b621d0b907522e9e4288d4bd46edd1facb94",
+                    "byteLength": 19905
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/data/derived/country-prep/AAA/same/candidate/incremental.json",
+                    "sha256": "36517a993a67fbd32b7302239b31b621d0b907522e9e4288d4bd46edd1facb94",
+                    "byteLength": 19905
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/same/candidate/verification.json",
+                    "sha256": "4553f83377560888d5f127da6b2611598d72376a9ca95f7da14acbb28e13feb9",
+                    "byteLength": 32892
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/data/derived/country-prep/AAA/same/candidate/verification.json",
+                    "sha256": "4553f83377560888d5f127da6b2611598d72376a9ca95f7da14acbb28e13feb9",
+                    "byteLength": 32892
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/same/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/data/derived/country-prep/AAA/same/candidate/old-target-edges.json",
+                    "sha256": "306569b5d176cc5848b3bdff4c53fbf24911aadac957c0774b576fce0bd40bb4",
+                    "byteLength": 1205
+                  },
+                  "matches": true
+                },
+                {
+                  "declared": {
+                    "path": "data/derived/country-prep/AAA/same/candidate/workspace-handoff.json",
+                    "sha256": "62cdc3b2288c1a4e5dad527300561054d418111bdcf869d76e1918cf50ddadb3",
+                    "byteLength": 40122
+                  },
+                  "actual": {
+                    "path": ".tmp/prompt22-08/fixtures/case-wTaSxB/data/derived/country-prep/AAA/same/candidate/workspace-handoff.json",
+                    "sha256": "62cdc3b2288c1a4e5dad527300561054d418111bdcf869d76e1918cf50ddadb3",
+                    "byteLength": 40122
+                  },
+                  "matches": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "status": "passed",
+    "effectiveVitest": {
+      "total": 193,
+      "passed": 193,
+      "failed": 0,
+      "pending": 0,
+      "todo": 0,
+      "finalAffectedRun": {
+        "runId": "cli-atomic-final",
+        "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22-08 --run-id cli-atomic-final -- scripts/country-candidates/cli.test.ts scripts/country-candidates/storage.test.ts",
+        "startedAt": "2026-11-04T05:22:44.243Z",
+        "finishedAt": "2026-11-04T05:23:58.347Z",
+        "status": "passed",
+        "exitCode": 0,
+        "counts": {
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "pending": 0,
+          "todo": 0,
+          "files": 2
+        },
+        "unhandledErrors": 0,
+        "protectedPointersUnchanged": true,
+        "nextBuildExecuted": false,
+        "evidence": [
+          {
+            "path": ".tmp/prompt21/prompt22-08/cli-atomic-final/execution.json",
+            "sha256": "e0277bcd1990825b79b39972ca32d5e55792626dd897939d5d6ddbec99bf6d17",
+            "byteLength": 1188
+          },
+          {
+            "path": ".tmp/prompt21/prompt22-08/cli-atomic-final/results/observed-paths.json",
+            "sha256": "77190c37cbe318465253117fac2b1ddc63c2b10b7999fc6cbf019332981ba6b2",
+            "byteLength": 1904
+          },
+          {
+            "path": ".tmp/prompt21/prompt22-08/cli-atomic-final/results/vitest.json",
+            "sha256": "ec6a5406b9b19c977a199e77ebb8540fd56950fd6e71e0a2289f1581a5acb0c4",
+            "byteLength": 6168
+          }
+        ]
+      },
+      "unchangedScope": {
+        "tests": 180,
+        "files": [
+          {
+            "path": "scripts/country-candidates/baseline.test.ts",
+            "passed": 25,
+            "total": 25,
+            "status": "passed"
+          },
+          {
+            "path": "scripts/country-candidates/contracts.test.ts",
+            "passed": 11,
+            "total": 11,
+            "status": "passed"
+          },
+          {
+            "path": "scripts/country-candidates/incremental.test.ts",
+            "passed": 32,
+            "total": 32,
+            "status": "passed"
+          },
+          {
+            "path": "scripts/country-candidates/producer.test.ts",
+            "passed": 13,
+            "total": 13,
+            "status": "passed"
+          },
+          {
+            "path": "scripts/country-candidates/registry.test.ts",
+            "passed": 14,
+            "total": 14,
+            "status": "passed"
+          },
+          {
+            "path": "scripts/country-candidates/verify.test.ts",
+            "passed": 37,
+            "total": 37,
+            "status": "passed"
+          },
+          {
+            "path": "src/lib/geography/country-metadata-input.test.ts",
+            "passed": 28,
+            "total": 28,
+            "status": "passed"
+          },
+          {
+            "path": "src/lib/geography/state-province-contract.test.ts",
+            "passed": 20,
+            "total": 20,
+            "status": "passed"
+          }
+        ],
+        "evidenceRun": {
+          "runId": "cli-final",
+          "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22-08 --run-id cli-final -- scripts/country-candidates/cli.test.ts scripts/country-candidates/storage.test.ts scripts/country-candidates/incremental.test.ts scripts/country-candidates/verify.test.ts scripts/country-candidates/baseline.test.ts scripts/country-candidates/producer.test.ts scripts/country-candidates/registry.test.ts scripts/country-candidates/contracts.test.ts src/lib/geography/country-metadata-input.test.ts src/lib/geography/state-province-contract.test.ts",
+          "startedAt": "2026-11-04T05:16:51.218Z",
+          "finishedAt": "2026-11-04T05:18:59.332Z",
+          "status": "failed",
+          "exitCode": 1,
+          "counts": {
+            "total": 193,
+            "passed": 192,
+            "failed": 1,
+            "pending": 0,
+            "todo": 0,
+            "files": 10
+          },
+          "unhandledErrors": 0,
+          "protectedPointersUnchanged": true,
+          "nextBuildExecuted": false,
+          "evidence": [
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-final/execution.json",
+              "sha256": "cb425afde7f1031fc6ecdab91ddb202c63db7e34244b360fe1638af899b17398",
+              "byteLength": 1581
+            },
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-final/results/observed-paths.json",
+              "sha256": "92abef84093bac7a1ddba6a9e46fefc3b8af11bce66f07d511f0681369c48b20",
+              "byteLength": 3258
+            },
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-final/results/vitest.json",
+              "sha256": "f1c4486513907740020aa33fe67c1d9e6ec453553939102be406a6f3631df5c0",
+              "byteLength": 69135
+            }
+          ]
+        },
+        "reuseReason": "After this joined run, only the CLI exercise baseline-commit setup and paths.cjs concurrency handling changed. The eight other test files and their consumed production implementations stayed unchanged. CLI/storage were rerun together on final bytes."
+      }
+    },
+    "node": {
+      "name": "node-compatibility",
+      "command": "node --test --test-reporter=tap scripts/country-candidates/registry-import.node-test.cjs scripts/country-candidates/producer-compatibility.node-test.cjs scripts/prompt19-country-candidate.node-test.mjs scripts/prompt19-country-files.node-test.mjs scripts/chn-2020/package-gates.node-test.mjs scripts/workspaces/validate-country-handoff.node-test.cjs",
+      "startedAt": "2026-11-04T05:17:17.427Z",
+      "finishedAt": "2026-11-04T05:17:50.457Z",
+      "exitCode": 0,
+      "stdout": {
+        "path": ".tmp/prompt22-08/static/node-compatibility.stdout.log",
+        "sha256": "62f5bc01298acf0a6687c0a8922e032d9afd12e8501c89584566a94923a3db08",
+        "byteLength": 8436
+      },
+      "stderr": {
+        "path": ".tmp/prompt22-08/static/node-compatibility.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byteLength": 0
+      },
+      "counts": {
+        "total": 37,
+        "passed": 37,
+        "failed": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "static": [
+      {
+        "name": "typecheck",
+        "command": "node node_modules/typescript/bin/tsc --noEmit -p scripts/country-candidates/tsconfig.json --incremental false",
+        "startedAt": "2026-11-04T05:23:41.945Z",
+        "finishedAt": "2026-11-04T05:23:46.075Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22-08/static-final/typecheck.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22-08/static-final/typecheck.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      },
+      {
+        "name": "eslint",
+        "command": "node node_modules/eslint/bin/eslint.js --max-warnings 0 scripts/country-candidates/baseline.ts scripts/country-candidates/handoff.ts scripts/country-candidates/incremental.ts scripts/country-candidates/verify.ts scripts/country-candidates/cli.ts scripts/country-candidates/cli.test.ts scripts/country-candidates/storage.ts scripts/country-candidates/storage.test.ts scripts/country-candidates/run.cjs scripts/country-candidates/paths.cjs scripts/country-candidates/adapters/adopted.ts scripts/country-candidates/test-only/cli-binding.ts scripts/country-candidates/test-only/baseline-disk-fixture.ts",
+        "startedAt": "2026-11-04T05:23:46.075Z",
+        "finishedAt": "2026-11-04T05:23:48.894Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22-08/static-final/eslint.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22-08/static-final/eslint.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      },
+      {
+        "name": "diff-check",
+        "command": "git diff --check",
+        "startedAt": "2026-11-04T05:23:48.894Z",
+        "finishedAt": "2026-11-04T05:23:49.076Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22-08/static-final/diff-check.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22-08/static-final/diff-check.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      }
+    ],
+    "currentMetadata": {
+      "run": {
+        "runId": "current-metadata",
+        "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22-08 --run-id current-metadata --mode metadata",
+        "startedAt": "2026-11-04T05:18:19.727Z",
+        "finishedAt": "2026-11-04T05:18:33.789Z",
+        "status": "passed",
+        "exitCode": 0,
+        "protectedPointersUnchanged": true,
+        "nextBuildExecuted": false,
+        "evidence": [
+          {
+            "path": ".tmp/prompt21/prompt22-08/current-metadata/execution.json",
+            "sha256": "101cd59bed44694c3c014af6a90e53d8eb0894d1fb105b3026477866b02906e4",
+            "byteLength": 1091
+          },
+          {
+            "path": ".tmp/prompt21/prompt22-08/current-metadata/results/observed-paths.json",
+            "sha256": "e20ab0c1a4ff6b2a40b05247c56905c334350c304781c99cee9d57f612312a0d",
+            "byteLength": 653
+          },
+          {
+            "path": ".tmp/prompt21/prompt22-08/current-metadata/results/metadata.json",
+            "sha256": "a433e517cc00d4103113384fd5eaa2f8329b2602b72d45e8404cd0930e9ba2fb",
+            "byteLength": 1965
+          }
+        ]
+      },
+      "status": "validated-metadata-only",
+      "counts": {
+        "countries": 247,
+        "provinces": 8004,
+        "states": 4201,
+        "sourceRegions": 7399,
+        "fine": 3793,
+        "coarse": 4169,
+        "residual": 42,
+        "sourceLinked": 7935,
+        "sourceFree": 69,
+        "unassignedParents": 1436
+      }
+    },
+    "frontierAndSessionReuse": {
+      "schemaVersion": "prompt22-08-runtime-evidence-reuse-v1",
+      "observedAt": "2026-11-04T05:18:12.515Z",
+      "status": "reused-after-byte-verification",
+      "priorEvidence": {
+        "path": ".tmp/prompt21/21-05-20261104/frontiers-final.json",
+        "sha256": "bcea4970972e9e67b553f5c58eafbb37fbb5e44661d1e8be1e8d92379a010888",
+        "byteLength": 1346220
+      },
+      "pinsChecked": 5828,
+      "failures": [],
+      "dependencyVersions": {
+        "next": "16.3.0",
+        "typescript": "5.9.3",
+        "zod": "4.4.3",
+        "zustand": "5.0.14"
+      },
+      "summary": {
+        "required": 3,
+        "executed": 3,
+        "passed": 3,
+        "failed": 0,
+        "missingTargets": [],
+        "duplicateTargets": [],
+        "unexpected": []
+      },
+      "turns": [
+        {
+          "actor": "PRK",
+          "target": "KOR",
+          "executed": true,
+          "completed": true,
+          "passed": true,
+          "selectedCount": 1,
+          "changedCount": 1,
+          "undoRestoresWorld": true,
+          "redoRestoresWorld": true,
+          "simulationRestored": true,
+          "selectedAndOutsideObjectsPreservedInAllStages": true
+        },
+        {
+          "actor": "KOR",
+          "target": "PRK",
+          "executed": true,
+          "completed": true,
+          "passed": true,
+          "selectedCount": 1,
+          "changedCount": 1,
+          "undoRestoresWorld": true,
+          "redoRestoresWorld": true,
+          "simulationRestored": true,
+          "selectedAndOutsideObjectsPreservedInAllStages": true
+        },
+        {
+          "actor": "PRK",
+          "target": "CHN",
+          "executed": true,
+          "completed": true,
+          "passed": true,
+          "selectedCount": 1,
+          "changedCount": 1,
+          "undoRestoresWorld": true,
+          "redoRestoresWorld": true,
+          "simulationRestored": true,
+          "selectedAndOutsideObjectsPreservedInAllStages": true
+        }
+      ],
+      "catalogRef": {
+        "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+        "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+        "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+        "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+        "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+      },
+      "metadataRef": {
+        "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf",
+        "schemaVersion": "geography-metadata-ref-v1"
+      },
+      "sessionAndRuntimeRegression": {
+        "priorReport": "reports/maintenance/prompt21-integration-verification.json",
+        "sourceBase": "e75977b1db93c6a10c1c1c8a64fd9f2c487e891d",
+        "sourceScopes": [
+          "src",
+          "scripts/geography",
+          "scripts/workspaces/validate-country-handoff.cjs",
+          "scripts/workspaces/audit-current-frontiers.cjs",
+          "package.json",
+          "package-lock.json",
+          "vitest.config.ts",
+          "vitest.setup.ts"
+        ],
+        "gitDiffExitCode": 0,
+        "priorMergedVerification": {
+          "total": 239,
+          "passed": 239,
+          "failed": 0,
+          "pending": 0
+        },
+        "reportPin": {
+          "path": "reports/maintenance/prompt21-integration-verification.json",
+          "sha256": "aa6fb7847efdb9fe74d51d2165f0d763804022d89f5894419004f924f316efe7",
+          "byteLength": 46330
+        }
+      },
+      "newActualFrontierRun": false,
+      "evidence": {
+        "path": ".tmp/prompt22-08/reuse/runtime-reuse.json",
+        "sha256": "bb17d516a88eba42b0c11057f92712d671bbae1eed758fc48ec59dcb6742b916",
+        "byteLength": 3226
+      }
+    },
+    "resolvedIterations": [
+      {
+        "run": {
+          "runId": "cli-initial",
+          "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22-08 --run-id cli-initial -- scripts/country-candidates/cli.test.ts",
+          "startedAt": "2026-11-04T05:12:57.748Z",
+          "finishedAt": "2026-11-04T05:13:34.253Z",
+          "status": "failed",
+          "exitCode": 1,
+          "counts": {
+            "total": 8,
+            "passed": 3,
+            "failed": 5,
+            "pending": 0,
+            "todo": 0,
+            "files": 1
+          },
+          "unhandledErrors": 0,
+          "protectedPointersUnchanged": true,
+          "nextBuildExecuted": false,
+          "evidence": [
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-initial/execution.json",
+              "sha256": "3f6ee81d98b140a986b11947124e2c3ee0ab03e6ba9382b241c6f544f2083a5a",
+              "byteLength": 1118
+            },
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-initial/results/observed-paths.json",
+              "sha256": "cfef045233228d12d343a77a11bb9a8f112fcbad8fe75aedbe47d01c54d764d7",
+              "byteLength": 2116
+            },
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-initial/results/vitest.json",
+              "sha256": "69714444fcaa2ef7671ee964957e522a3b132bb6884d31df6d7b368310199206",
+              "byteLength": 8459
+            }
+          ]
+        },
+        "resolution": "Preserve historical fixture code pins through provenance instead of treating them as new adapter runtime paths."
+      },
+      {
+        "run": {
+          "runId": "cli-connected",
+          "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22-08 --run-id cli-connected -- scripts/country-candidates/cli.test.ts",
+          "startedAt": "2026-11-04T05:14:02.835Z",
+          "finishedAt": "2026-11-04T05:15:02.669Z",
+          "status": "failed",
+          "exitCode": 1,
+          "counts": {
+            "total": 8,
+            "passed": 7,
+            "failed": 1,
+            "pending": 0,
+            "todo": 0,
+            "files": 1
+          },
+          "unhandledErrors": 0,
+          "protectedPointersUnchanged": true,
+          "nextBuildExecuted": false,
+          "evidence": [
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-connected/execution.json",
+              "sha256": "c8c851d9e3bc5eeca9a0178294d8cf4f4babc5bc423a56a466e08d2fbde51cc4",
+              "byteLength": 1126
+            },
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-connected/results/observed-paths.json",
+              "sha256": "1c9991bb460239cf83efe5b660c5ede8dcf9978d9944495b766267fe39d9b145",
+              "byteLength": 2130
+            },
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-connected/results/vitest.json",
+              "sha256": "0c141a840bb270ddb6816c67f577f44a0057e32c5387080baab7612c394c5463",
+              "byteLength": 4948
+            }
+          ]
+        },
+        "resolution": "Detect a changed base before reading old completion input pins."
+      },
+      {
+        "run": {
+          "runId": "cli-final",
+          "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22-08 --run-id cli-final -- scripts/country-candidates/cli.test.ts scripts/country-candidates/storage.test.ts scripts/country-candidates/incremental.test.ts scripts/country-candidates/verify.test.ts scripts/country-candidates/baseline.test.ts scripts/country-candidates/producer.test.ts scripts/country-candidates/registry.test.ts scripts/country-candidates/contracts.test.ts src/lib/geography/country-metadata-input.test.ts src/lib/geography/state-province-contract.test.ts",
+          "startedAt": "2026-11-04T05:16:51.218Z",
+          "finishedAt": "2026-11-04T05:18:59.332Z",
+          "status": "failed",
+          "exitCode": 1,
+          "counts": {
+            "total": 193,
+            "passed": 192,
+            "failed": 1,
+            "pending": 0,
+            "todo": 0,
+            "files": 10
+          },
+          "unhandledErrors": 0,
+          "protectedPointersUnchanged": true,
+          "nextBuildExecuted": false,
+          "evidence": [
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-final/execution.json",
+              "sha256": "cb425afde7f1031fc6ecdab91ddb202c63db7e34244b360fe1638af899b17398",
+              "byteLength": 1581
+            },
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-final/results/observed-paths.json",
+              "sha256": "92abef84093bac7a1ddba6a9e46fefc3b8af11bce66f07d511f0681369c48b20",
+              "byteLength": 3258
+            },
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-final/results/vitest.json",
+              "sha256": "f1c4486513907740020aa33fe67c1d9e6ec453553939102be406a6f3631df5c0",
+              "byteLength": 69135
+            }
+          ]
+        },
+        "resolution": "Exercise the legitimate latest neighbor baseline as a committed authority, as required by Prompt21 capture/check; unchanged 180 tests reused."
+      },
+      {
+        "run": {
+          "runId": "cli-stale-final",
+          "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22-08 --run-id cli-stale-final -- scripts/country-candidates/cli.test.ts",
+          "startedAt": "2026-11-04T05:20:28.710Z",
+          "finishedAt": "2026-11-04T05:21:32.590Z",
+          "status": "failed",
+          "exitCode": 1,
+          "counts": {
+            "total": 8,
+            "passed": 7,
+            "failed": 1,
+            "pending": 0,
+            "todo": 0,
+            "files": 1
+          },
+          "unhandledErrors": 0,
+          "protectedPointersUnchanged": true,
+          "nextBuildExecuted": false,
+          "evidence": [
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-stale-final/execution.json",
+              "sha256": "e2855d09d1962ca5c7a421a0597b18931d9f9a33a71727ea057ad26117e709b2",
+              "byteLength": 1134
+            },
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-stale-final/results/observed-paths.json",
+              "sha256": "524ee6e761e8329fe747e9038123c90ad7f82aad70c72c8c23dc8ab1eaeaef01",
+              "byteLength": 2068
+            },
+            {
+              "path": ".tmp/prompt21/prompt22-08/cli-stale-final/results/vitest.json",
+              "sha256": "fe4e4d8a265fd8612b878c3c061e91bbc588cdeed5bcbeb91e8a106af2a441d2",
+              "byteLength": 5151
+            }
+          ]
+        },
+        "resolution": "Fix real concurrent parent-directory creation race; affected CLI/storage final run passed 13/13."
+      }
+    ],
+    "noSkipTodoOrMissingRequiredChecks": true,
+    "dependenciesInstalledOrRepaired": false,
+    "nextBuildOrBrowserExecuted": false
+  },
+  "preservation": {
+    "status": "passed",
+    "protectedPinCount": 55,
+    "protectedPins": [
+      {
+        "path": "data/runtime/operational-catalog/current.json",
+        "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609",
+        "byteLength": 251
+      },
+      {
+        "path": "data/runtime/geography/current.json",
+        "sha256": "c626f8dd1fab13bd23381b9e535509d724085c1141ac535c8281c1fd9af4cae8",
+        "byteLength": 1218
+      },
+      {
+        "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+        "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+        "byteLength": 169441215
+      },
+      {
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/manifest.json",
+        "sha256": "211411c3194037103b1a175d298701be57329e868aaf62a752572384322b4910",
+        "byteLength": 1115
+      },
+      {
+        "byteLength": 3357737,
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/metadata.json.gz",
+        "sha256": "98926b07e58a3a345af92c3334a0ac81d58ec86560b9312c1b1a417246d99823"
+      },
+      {
+        "byteLength": 434595,
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/admission.json.gz",
+        "sha256": "5f412fa4256ef22f3aa91b25e6ea721cdd0f8349789b1332caa6a122cc3b456b"
+      },
+      {
+        "path": "scripts/geography/current-input.ts",
+        "sha256": "44b959fc1ee5fcc3895b7723bfa281c3f7e294f31c5fb26cbe28a3650dfe04ff",
+        "byteLength": 20147
+      },
+      {
+        "path": "scripts/geography/country-adapters.ts",
+        "sha256": "64d2ddee9a5eaec10a0277bff5c97d724636b379289d7aaba2305761940a6261",
+        "byteLength": 7305
+      },
+      {
+        "path": "scripts/geography/metadata-builder.ts",
+        "sha256": "cf84b42dc8c4a36803e46693b6f0e300abbbf703ff429639726259292bcf3f18",
+        "byteLength": 10482
+      },
+      {
+        "path": "scripts/geography/verify-metadata.ts",
+        "sha256": "8a80c2e8e966a18b2078b0594af1f3346596365f6d9dbc288e03b6e85fca98ac",
+        "byteLength": 10374
+      },
+      {
+        "path": "scripts/prepare-prompt19-country.mjs",
+        "sha256": "5ef969073334d8407ae105ba8dba3e642bd7961671d95837013cdb3bf3bc5303",
+        "byteLength": 5347
+      },
+      {
+        "path": "scripts/prompt19-country-core.mjs",
+        "sha256": "99eefbd814ccd37716fa2178e880480d1a95a33ccc320b869e14a2e1376ca8b9",
+        "byteLength": 11234
+      },
+      {
+        "path": "scripts/prompt19-country-files.mjs",
+        "sha256": "694326ae6acb6f90af4fc4801b27da93a894fd33ec7ef4bffe809863f9f9d2f9",
+        "byteLength": 2200
+      },
+      {
+        "path": "scripts/prompt14-catalog-core.mjs",
+        "sha256": "39d397229635cfa0fd0166dd6858ef4275b8bde86447b9c444d56e76539ce63c",
+        "byteLength": 12241
+      },
+      {
+        "path": "scripts/prompt14-catalog-topology.mjs",
+        "sha256": "b499dec261c08e75f41afee419e0a844d01b659de68fb12cb25265507cb848b9",
+        "byteLength": 10659
+      },
+      {
+        "path": "scripts/prompt14-source-gate.mjs",
+        "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+        "byteLength": 38582
+      },
+      {
+        "path": "scripts/prompt14-exact-ring.mjs",
+        "sha256": "c21476d3da4de7867811e578df3ca2c17755ae740bb0dcdff29e11ba1bb9fe70",
+        "byteLength": 4898
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "22908144c69e75dc1ae90633b58fe933c7b6d6629ec2e8a775156c32fb004d14",
+        "byteLength": 337285
+      },
+      {
+        "path": "scripts/prepare-prompt19-joined-candidates.mjs",
+        "sha256": "ae4c70b235e0caecf6d3f7520f2b917aa52b8029bc6175ba4f93a89a935c8c3f",
+        "byteLength": 8522
+      },
+      {
+        "path": "scripts/prompt19-source-arrangement.mjs",
+        "sha256": "e24f3a0e50c071009ef1722c6e93ee6372e12cf458c0b60cf551d9e815d3a472",
+        "byteLength": 17519
+      },
+      {
+        "path": "scripts/prompt19-joined-topology.mjs",
+        "sha256": "59547b84268203e6ec91a5dc86f18482ba5ffc3c740c4a0265ebbe86d398c0fe",
+        "byteLength": 4977
+      },
+      {
+        "path": "scripts/chn-2020/incremental-coordinator.mjs",
+        "sha256": "30ebb5141af16e9c4d11679b88eff6a230e57bcce11db5484c4f1aaa8ab70985",
+        "byteLength": 11292
+      },
+      {
+        "path": "scripts/chn-2020/prepare-china.py",
+        "sha256": "20e7b9fbe91dc043a83834480fba02d17373398dcfb0bd10eb1bc93038b9c824",
+        "byteLength": 63063
+      },
+      {
+        "path": "scripts/chn-2020/requirements.txt",
+        "sha256": "09a92982dac522481e80a20e5a02556a0db882fa6e76ba79790e536d22cd8b82",
+        "byteLength": 42
+      },
+      {
+        "path": "scripts/chn-2020/package-gates.node-test.mjs",
+        "sha256": "bccb9a7aff2f4def98af84fd1bfc7ce45cd059b4a5fb24d62b345667d098aa1e",
+        "byteLength": 11180
+      },
+      {
+        "path": "scripts/prepare-prompt19-mixed-world.mjs",
+        "sha256": "88ecba38649ec1673208235f9abf4e053f52ce355bc1271f1cda62b0f153a619",
+        "byteLength": 33219
+      },
+      {
+        "path": "scripts/catalog-cell-merge-gate.mjs",
+        "sha256": "94d30ec60c1e8612547e912afeb7f034ebd586aa13643b7bc40551b2ed2354ff",
+        "byteLength": 2527
+      },
+      {
+        "path": "scripts/workspaces/run-verification.mjs",
+        "sha256": "f39f112a1113c836d764f07fabb4ede1e029eab8c9ba3ab2b1d89bab12c9569e",
+        "byteLength": 9825
+      },
+      {
+        "path": "scripts/workspaces/validate-country-handoff.cjs",
+        "sha256": "2fa412fe677ab012bac1170557f5db90bbae5ed2bb7cc2e78572e21fa6f589bb",
+        "byteLength": 18855
+      },
+      {
+        "path": "scripts/workspaces/audit-current-frontiers.cjs",
+        "sha256": "4ea11fd7855b99d75aacc0204f34a4bc56a715c75ce1580d711719d7217319d1",
+        "byteLength": 16257
+      },
+      {
+        "path": "src/lib/geography/country-metadata-input.ts",
+        "sha256": "864429f272bb579f32995ebf9c17df4ea5ec184580b0ddbd49a9ec098936a9f0",
+        "byteLength": 3222
+      },
+      {
+        "path": "src/lib/geography/state-province-validation.ts",
+        "sha256": "bef4d1013481236755ccf2b8a668a6d163409d363126cc995fbc4528fa2f7863",
+        "byteLength": 17426
+      },
+      {
+        "path": "src/lib/world/operational-catalog.server.ts",
+        "sha256": "f60600c11d5677f9b818aeb7bfb35221c566f8b3cd82b48a091f6b86eac95f7f",
+        "byteLength": 15907
+      },
+      {
+        "path": "src/lib/world/operational-game.server.ts",
+        "sha256": "be76fcbde3c2e8f69958a9306d2c34fae82d9bca4de0130165a150f623f3fa9e",
+        "byteLength": 3492
+      },
+      {
+        "path": "src/lib/simulation/server/operational-game.server.ts",
+        "sha256": "885ab825417505644457954e2a5628b2449cf73b57d11b994b09077e477526dc",
+        "byteLength": 8482
+      },
+      {
+        "path": "scripts/prompt19-country-candidate.node-test.mjs",
+        "sha256": "7cc95df7f49f33412e9a179836266f0a2b35bd0427d2c654bdb9903b4e934d52",
+        "byteLength": 7046
+      },
+      {
+        "path": "scripts/prompt19-country-files.node-test.mjs",
+        "sha256": "b18e2929cb43662b0df25efbbcca9db678d12351ed8f2dcea2b9adb804b951a8",
+        "byteLength": 2116
+      },
+      {
+        "path": "scripts/prompt19-baseline.node-test.mjs",
+        "sha256": "8179c1968a19e7a552c7636c2517ff06d3d9809a7db99879b303dc1cf6667a7b",
+        "byteLength": 2644
+      },
+      {
+        "path": "scripts/prompt19/KOR/adm2-source.node-test.mjs",
+        "sha256": "68712d758c812a61b9a8d10f9862e3778fe0e6a5b2542baf588aa93a42231b42",
+        "byteLength": 3153
+      },
+      {
+        "path": "scripts/prompt19/KOR/source.node-test.mjs",
+        "sha256": "997e156102ccf524d80b152e7c17d5c8f00e1877b6773ea1716835575f18cbb1",
+        "byteLength": 27866
+      },
+      {
+        "path": "scripts/prompt19/PRK/macro-hierarchy.node-test.mjs",
+        "sha256": "98e614f3c7505ed2a4da5f92c13d5c964ed9b13d8443be9893382f67306cec0b",
+        "byteLength": 2325
+      },
+      {
+        "path": "docs/development/workspace-ownership-v1.md",
+        "sha256": "d868ba448aae67f2b9540be5f2e1b4f9183416ee99f9c95f18a210d7b3e06a2e",
+        "byteLength": 12765
+      },
+      {
+        "path": "docs/development/workspace-layout-v1.md",
+        "sha256": "d17498c90a55946cdcd97dd37d7e4f62a07fe80a003b66b0d35e252938065b2e",
+        "byteLength": 24799
+      },
+      {
+        "path": "docs/development/verification-baseline-v1.md",
+        "sha256": "66d0c9608844d9c6109e1502a6282b9556fdf98535e0d85b5a66f2f7d6234967",
+        "byteLength": 21793
+      },
+      {
+        "path": "docs/development/country-workspace-handoff-v1.md",
+        "sha256": "ec135d57ea36283d43971256df92a0296390e8557bf75d5219b634ffefdaef74",
+        "byteLength": 16122
+      },
+      {
+        "path": "docs/geography/state-province-contract-v1.md",
+        "sha256": "b4a1288c8184d426f6717b09b26a49d6bccc0d567ec1886546e8da90e8ddc158",
+        "byteLength": 23649
+      },
+      {
+        "path": "docs/geography/country-metadata-handoff-v1.md",
+        "sha256": "e5a9148f410e226ce918f9dbbcdba3148dea307b2a253061abe4fb1e6ad71f34",
+        "byteLength": 15836
+      },
+      {
+        "path": "prompts/COUNTRY_MICRO_BOUNDARY_GUIDE.txt",
+        "sha256": "3d3356af4cb0e32cc77765130c90527e408b29d28f6094a45ec955c2292c82ff",
+        "byteLength": 24655
+      },
+      {
+        "path": "prompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt",
+        "sha256": "e1f925e5089fe28157610bd2acba58adcca71ed4a1a0139806cb50010c24cb0f",
+        "byteLength": 37784
+      },
+      {
+        "byteLength": 2159,
+        "countryId": "CHN",
+        "path": "data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json",
+        "sha256": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13"
+      },
+      {
+        "byteLength": 1142103,
+        "countryId": "CHN",
+        "path": "data/source-locks/chn-2020/CHN-hierarchy.json",
+        "sha256": "072ddaf551d5aec7061d9f5301c213820d554f77daa5d489f654b123d15fcfc2"
+      },
+      {
+        "byteLength": 3371,
+        "countryId": "KOR",
+        "path": "data/source-locks/prompt19/KOR-ADM2-2020.json",
+        "sha256": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12"
+      },
+      {
+        "byteLength": 130991,
+        "countryId": "KOR",
+        "path": "data/source-locks/prompt19/KOR-macro-hierarchy.json",
+        "sha256": "afc73949fece273c09850a7b5612375f5e40ba8b3b4e04d129a5263b22f523f4"
+      },
+      {
+        "byteLength": 2504,
+        "countryId": "PRK",
+        "path": "data/source-locks/prompt19/PRK.json",
+        "sha256": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c"
+      },
+      {
+        "byteLength": 82983,
+        "countryId": "PRK",
+        "path": "data/source-locks/prompt19/PRK-macro-hierarchy.json",
+        "sha256": "e8f3afeba4da1c58e13710c598fa09ca115be1d53c61e3ffdd6173ee339c6134"
+      }
+    ],
+    "worktrees": [
+      "local-map",
+      "local-map-worktrees/country-prep-20261104t011700z"
+    ],
+    "implementationFilesByteIdenticalInPreparation": true,
+    "primaryPreparationHead": "7f32e01bddaa5ed6fa05551c2512af5d1d30ad42",
+    "catalogRef": {
+      "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+      "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+      "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+      "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+      "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+    },
+    "metadataRef": {
+      "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf",
+      "schemaVersion": "geography-metadata-ref-v1"
+    },
+    "canonicalBundle": {
+      "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+      "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+      "byteLength": 169441215
+    },
+    "activePointersChanged": false,
+    "realCountryGenerated": false,
+    "verifiedReplayExecuted": false,
+    "runtimePublication": false,
+    "liveGamesOrCheckpointsAccessed": false,
+    "historicalSourceLockProofOrReportExpectationsRewritten": false,
+    "isolatedTaskWorktreesChanged": false
+  },
+  "remainingLimits": [
+    "KOR/PRK/CHN support actual source interpretation only through the default registry; no nationwide regeneration, new source adoption or verified replay was performed.",
+    "Generic source generation requires a trusted registered profile and valid finite nonoverlapping source partition. Synthetic results prove bounded behavior, not real-country data quality.",
+    "The independent result and completion remain integration-pending; Prompt23 owns shared borders/global topology/final IDs and ordinals/tiles/CHN display/whole metadata/game compatibility/activation.",
+    "Prompt22-09 completion documentation and downstream Prompt23/24 execution were not automatically started."
+  ]
+}
