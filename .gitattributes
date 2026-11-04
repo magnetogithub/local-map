@@ -205,3 +205,4 @@ prompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt text eol=lf
 reports/maintenance/prompt22*.json -text
 scripts/country-candidates/** text eol=lf
 docs/development/country-candidate-contract-v1.md text eol=lf
+docs/development/country-geometry-adapters-v1.md text eol=lf

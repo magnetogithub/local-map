@@ -2,6 +2,8 @@
 
 이 문서는 Prompt 22-02의 공통 구현 계약이다. [22-01 조사](../../reports/maintenance/prompt22-baseline.json)와 [Prompt 22의 3·5절](../../prompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt)을 따른다. 실제 공통 기준 commit은 [실행 기록](../../reports/maintenance/prompt22-contract.json)과 최종 답변에 연결한다. 문서·schema가 존재한다는 사실은 registry·생성기·최신 reader·독립 verifier·CLI가 완성됐다는 뜻이 아니다.
 
+22-03에서 공통 registry와 채택 자료의 interpret 전용 metadata bridge를 구현했다. 현재 API·지원 범위는 [adapter 등록과 국가 선택](country-geometry-adapters-v1.md)을 참조한다. 선택/입력 해석은 base·등록 국가·target identity만 필요한 `CandidateRegistryContext`를 받고, producer는 계속 전체 geometry snapshot을 요구한다. 기존 full snapshot을 전달하는 호출은 호환된다.
+
 현재 구현된 파일은 다음과 같다.
 
 | 파일 | 책임 |
@@ -128,7 +130,7 @@ fixture는 실제 데이터 파일을 만들지 않고 메모리에서만 pin/by
 | C / 22-07 | 후속 `verify.ts`, `handoff.ts`와 전용 tests, `docs/development/country-candidate-integration-handoff-v1.md` | workspace helper 변경은 공통 담당자와 단일 작성자로 합류. producer 없이 pinned fixture 파일을 검증 |
 | 통합 / 23 | 공유 국경·전역 topology/ordinal/tiles·최종 geography·활성 전환 | Prompt22 후보 산출물만으로 통합 완료를 선언하지 않음 |
 
-예약 파일은 아직 구현되지 않았다. A/B/C는 이 계약·fixture가 고정된 공통 commit에서 출발하고 공통 파일을 각각 수정하지 않는다. 정상 로컬 Git으로 공통 기준을 국가 준비 작업트리에 반영하며 기존 변경을 보존한다.
+이 표는 22-02의 예약 경로다. 현재 구현 여부는 각 태스크 실행 기록으로 확인한다. A/B/C는 이 계약·fixture가 고정된 공통 commit에서 출발하고 공통 파일을 각각 수정하지 않는다. 정상 로컬 Git으로 공통 기준을 국가 준비 작업트리에 반영하며 기존 변경을 보존한다.
 
 ## 이번 단계의 검증
 

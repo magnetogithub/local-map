@@ -9,10 +9,15 @@ import type {CountryId} from '../../src/lib/world/country-id';
 /** Bytes supplied by the coordinator after physical path, country and byte-pin validation. */
 export type PinnedBytes = ReadonlyMap<string, Readonly<{pin: GeographyArtifact; bytes: Uint8Array}>>;
 export type {InterpretedCountrySource} from './contracts';
-export type InterpretationInput = Readonly<{
-  request: CandidateRequest; snapshot: CandidateBaselineSnapshot; inputs: PinnedBytes;
+/** Selection/interpretation needs identity and registered countries, not B's polygon snapshot. */
+export type CandidateRegistryContext = Readonly<Pick<CandidateBaselineSnapshot, 'base' | 'countryIds'> & {
+  target: Readonly<Pick<CandidateBaselineSnapshot['target'], 'countryId'>>;
 }>;
-export type ProducerInput = InterpretationInput & Readonly<{
+export type InterpretationInput = Readonly<{
+  request: CandidateRequest; snapshot: CandidateRegistryContext; inputs: PinnedBytes;
+}>;
+export type ProducerInput = Omit<InterpretationInput, 'snapshot'> & Readonly<{
+  snapshot: CandidateBaselineSnapshot;
   interpreted: InterpretedCountrySource;
   // Replay still requires an exact current-base match and independent verification.
   replay: CountryGeometryCandidate | null;
@@ -25,12 +30,12 @@ export type CountryGeometryAdapter = Readonly<{
   produce: CandidateProducer;
 }>;
 
-/** Implementation belongs to 22-03; there is no built-in/synthetic production registry here. */
+/** In-memory implementation is in registry.ts; synthetic adapters stay in tests. */
 export interface CountryGeometryRegistry {
   /** Reject duplicate country OR adapterId, duplicate profile ID, malformed descriptor. No execution. */
   register(adapter: CountryGeometryAdapter): void;
   /** Reject unregistered country, wrong adapter/version/profile/mode/date or source-lock. No execution. */
-  select(request: CandidateRequest, snapshot: CandidateBaselineSnapshot): CountryGeometryAdapter;
+  select(request: CandidateRequest, snapshot: CandidateRegistryContext): CountryGeometryAdapter;
 }
 
 /** Implementation belongs to 22-05. Reads canonical geometry, never live user game state. */
