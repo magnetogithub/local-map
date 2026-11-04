@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "chn-state-integration-code-checks-v1",
+  "executedCodeCommit": "7a6b592b01601def92671f05332165526ad3dcdb",
+  "code": [
+    {
+      "path": "scripts/chn-2020/activate-state-integration.mjs",
+      "sha256": "0c5d58b5432ea27c49231c667c3eac76ef22ce1cbc8b8c12f478daef3c3d8d8a",
+      "byteLength": 4681
+    },
+    {
+      "path": "scripts/chn-2020/package-state-delivery.mjs",
+      "sha256": "bf858bb25279519d29c499407faad81aed197d93c1a2e19a92d6bfdcfdcc5996",
+      "byteLength": 1786
+    },
+    {
+      "path": "scripts/chn-2020/rollback-state-integration.mjs",
+      "sha256": "8cffc5f1bc6bcf17aa097b25451932e62017ebbc7fd54dc695b5fb9d45956a97",
+      "byteLength": 1545
+    },
+    {
+      "path": "scripts/chn-2020/state-delivery-candidate.test.ts",
+      "sha256": "1b5b0dd46710c153091590ca67d113cd302a496399978e79e8d09f82a2db79b6",
+      "byteLength": 2046
+    },
+    {
+      "path": "scripts/chn-2020/state-integration-gate.mjs",
+      "sha256": "1ba4e80c48b2541284cf97a6d2ab369f9c9ffb337a7ddd8d17fe6360b001a56a",
+      "byteLength": 3009
+    },
+    {
+      "path": "scripts/chn-2020/state-integration-gate.node-test.mjs",
+      "sha256": "a60e213548d24a7fb034bb09ff8d08b843eb83c4f9eb936345667545d3d3a69d",
+      "byteLength": 3618
+    },
+    {
+      "path": "scripts/chn-2020/verify-state-browser.mjs",
+      "sha256": "aec49988f59120821c96e175d9f9d6cb2b09ef96ccf25b34a342409801d4ec6c",
+      "byteLength": 10895
+    },
+    {
+      "path": "scripts/chn-2020/verify-state-delivery.mjs",
+      "sha256": "7097d5fe2bede96ca01b77ad4f6e0b28047b57894c89790f8a4e20ecc025cd6c",
+      "byteLength": 6976
+    },
+    {
+      "path": "scripts/country-candidates/baseline.ts",
+      "sha256": "01e586848d429fe13946c3bcfb36ce0f009c291ff3c7cfb76d7974026df02661",
+      "byteLength": 32302
+    },
+    {
+      "path": "scripts/country-candidates/contracts.ts",
+      "sha256": "d3c2d98c310e0cfeff24239dba3a610c1035e582b410b9d6a94c8f37e3316dc6",
+      "byteLength": 22253
+    },
+    {
+      "path": "scripts/geography/build-current-metadata.cjs",
+      "sha256": "11a2b258dd5567879b50cf0c0a58ec5a81f3971767a0c6bba8b69f8c504221b3",
+      "byteLength": 1716
+    },
+    {
+      "path": "scripts/geography/country-adapters.ts",
+      "sha256": "b3fb0b046ae910e16ed830b552e042a8b6fd9e1ffbe1d35cab8322ad645cac37",
+      "byteLength": 7859
+    },
+    {
+      "path": "scripts/geography/current-input.ts",
+      "sha256": "97b6d3299f43cb119ade04b6496a508aa20763cffc2a2e1701b306b538f065ef",
+      "byteLength": 22354
+    },
+    {
+      "path": "scripts/geography/metadata-builder.test.ts",
+      "sha256": "9bf6795bd2ffb866e446bb479ce7c836e784bde9b53da2df84e56609abbbb1d5",
+      "byteLength": 12478
+    },
+    {
+      "path": "scripts/geography/metadata-builder.ts",
+      "sha256": "604fa3de51261f8581bf8e55b3e8f7a6d85de043a1f457088d89941eb07c83db",
+      "byteLength": 10575
+    },
+    {
+      "path": "scripts/geography/verify-metadata.ts",
+      "sha256": "489e65a5bfa9c6b537d31b0cd47845bb15ce36dc58d1a389b7a8b460a32323a8",
+      "byteLength": 10641
+    },
+    {
+      "path": "scripts/prepare-prompt19-mixed-world.mjs",
+      "sha256": "145e87b347ae440f1fc8437b05c34ecec7fb9661e5f7d745017939c611511cc6",
+      "byteLength": 34624
+    },
+    {
+      "path": "src/components/map/OperationalWorldMap.tsx",
+      "sha256": "952e483bf57b773575bf8fc63ddf6f3f004fbca5d9db3d0f08e456ec14b9a025",
+      "byteLength": 22783
+    },
+    {
+      "path": "src/lib/geography/chn-state-integration.test.ts",
+      "sha256": "8c093e2a101401ff9ae37cac62870fd353f1b80104cd9627ab512a2d6c5aab32",
+      "byteLength": 3816
+    },
+    {
+      "path": "src/lib/geography/production-geography.integration.test.ts",
+      "sha256": "ace7435b4d79c0f918ff13b37e61b1631dd54928b204666bddcc51b89cc83459",
+      "byteLength": 21854
+    },
+    {
+      "path": "src/lib/geography/state-province-contract.test.ts",
+      "sha256": "fd06e9b91628f440617c3be1db9c18ccf8dac73f778172f1bafcc27c153d912c",
+      "byteLength": 13228
+    },
+    {
+      "path": "src/lib/geography/state-province-contract.ts",
+      "sha256": "e81c3971900c2c62ad2e9eb02e6a189c7c4a0cdccee7c2b066822e3fbc0b1af5",
+      "byteLength": 9228
+    },
+    {
+      "path": "src/lib/geography/state-province-index.server.ts",
+      "sha256": "2d087ddd10b2e724872267217dd46f04b613c0f06e61ebcc69ecf6dc74f23029",
+      "byteLength": 12886
+    },
+    {
+      "path": "src/lib/geography/state-province-io.ts",
+      "sha256": "7f70a20f11d8605e2c117febe644556c7ddead7680e11eb75ef83e1304d37073",
+      "byteLength": 9462
+    },
+    {
+      "path": "src/lib/geography/state-province-validation.ts",
+      "sha256": "dee2b86f55833d1b30e86ab95aadc028e66bba1c438fddfd5d781e3cecebda3c",
+      "byteLength": 17426
+    },
+    {
+      "path": "src/lib/map/chn-boundary-display-lod.server.ts",
+      "sha256": "152039396ef4842fce305a971a10d783c37727f44af6ec9545a406ee219a577d",
+      "byteLength": 4332
+    },
+    {
+      "path": "src/lib/map/chn-province-presentation.server.ts",
+      "sha256": "1c21aee371eb91ae84e3fbc74a2f7fca2e73001c929f15059238cca6db62cf19",
+      "byteLength": 2432
+    },
+    {
+      "path": "src/lib/map/integrated-state-delivery.server.ts",
+      "sha256": "7fb63c0a0e1958cfdfd42f7574a3c9180f96edc426ccd309ec725dba85312309",
+      "byteLength": 1648
+    },
+    {
+      "path": "src/lib/map/operational-delivery.server.ts",
+      "sha256": "5a0d9befb5d42df4e739b2e0c68ccb2c5c3cc4e281210d8ff555854b1e5d4e55",
+      "byteLength": 4747
+    },
+    {
+      "path": "src/lib/map/operational-delivery.test.ts",
+      "sha256": "3eaa761528e6a34bb3781d351ade9ec163e370970a11cb1478c4ccd5e6d2da92",
+      "byteLength": 33086
+    },
+    {
+      "path": "src/lib/map/province-presentation.test.ts",
+      "sha256": "3d1e3217eed7fa15fcef135f7e9c36d3648dcc652b7aafb1115d1fe7353b2268",
+      "byteLength": 10315
+    },
+    {
+      "path": "src/lib/test-only/current-geography-expectations.ts",
+      "sha256": "3c8aaa6875713dd112f0766e9227c071fb756088888a360cea9c80335596e715",
+      "byteLength": 5332
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "scripts/chn-2020/activate-state-integration.mjs",
+        "scripts/chn-2020/package-state-delivery.mjs",
+        "scripts/chn-2020/rollback-state-integration.mjs",
+        "scripts/chn-2020/state-delivery-candidate.test.ts",
+        "scripts/chn-2020/state-integration-gate.mjs",
+        "scripts/chn-2020/state-integration-gate.node-test.mjs",
+        "scripts/chn-2020/verify-state-browser.mjs",
+        "scripts/chn-2020/verify-state-delivery.mjs",
+        "scripts/country-candidates/baseline.ts",
+        "scripts/country-candidates/contracts.ts",
+        "scripts/geography/build-current-metadata.cjs",
+        "scripts/geography/country-adapters.ts",
+        "scripts/geography/current-input.ts",
+        "scripts/geography/metadata-builder.test.ts",
+        "scripts/geography/metadata-builder.ts",
+        "scripts/geography/verify-metadata.ts",
+        "scripts/prepare-prompt19-mixed-world.mjs",
+        "src/components/map/OperationalWorldMap.tsx",
+        "src/lib/geography/chn-state-integration.test.ts",
+        "src/lib/geography/production-geography.integration.test.ts",
+        "src/lib/geography/state-province-contract.test.ts",
+        "src/lib/geography/state-province-contract.ts",
+        "src/lib/geography/state-province-index.server.ts",
+        "src/lib/geography/state-province-io.ts",
+        "src/lib/geography/state-province-validation.ts",
+        "src/lib/map/chn-boundary-display-lod.server.ts",
+        "src/lib/map/chn-province-presentation.server.ts",
+        "src/lib/map/integrated-state-delivery.server.ts",
+        "src/lib/map/operational-delivery.server.ts",
+        "src/lib/map/operational-delivery.test.ts",
+        "src/lib/map/province-presentation.test.ts",
+        "src/lib/test-only/current-geography-expectations.ts"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "scripts/chn-2020/state-integration-gate.node-test.mjs",
+        "scripts/chn-2020/package-gates.node-test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# Subtest: a valid incremental proof passes without publishing or changing current\nok 1 - a valid incremental proof passes without publishing or changing current\n  ---\n  duration_ms: 273.0636\n  type: 'test'\n  ...\n# Subtest: incremental publication requires a bound independent proof\nok 2 - incremental publication requires a bound independent proof\n  ---\n  duration_ms: 257.4732\n  type: 'test'\n  ...\n# Subtest: proof after digest and all acceptance gates are mandatory\nok 3 - proof after digest and all acceptance gates are mandatory\n  ---\n  duration_ms: 1098.7241\n  type: 'test'\n  ...\n# Subtest: baseline input and indexed provenance pins cannot be substituted\nok 4 - baseline input and indexed provenance pins cannot be substituted\n  ---\n  duration_ms: 540.3047\n  type: 'test'\n  ...\n# Subtest: actual raw source bytes and preprocessing code pins are checked\nok 5 - actual raw source bytes and preprocessing code pins are checked\n  ---\n  duration_ms: 543.8189\n  type: 'test'\n  ...\n# Subtest: unsupported fine country scope and missing inherited source locks are rejected\nok 6 - unsupported fine country scope and missing inherited source locks are rejected\n  ---\n  duration_ms: 551.5309\n  type: 'test'\n  ...\n# Subtest: public access without explicit redistribution authorization is rejected\nok 7 - public access without explicit redistribution authorization is rejected\n  ---\n  duration_ms: 272.2353\n  type: 'test'\n  ...\n# Subtest: conflicting activation flags are rejected before any publication\nok 8 - conflicting activation flags are rejected before any publication\n  ---\n  duration_ms: 288.5506\n  type: 'test'\n  ...\n# Subtest: legacy publication cannot drop an indexed active CHN fine country\nok 9 - legacy publication cannot drop an indexed active CHN fine country\n  ---\n  duration_ms: 265.9824\n  type: 'test'\n  ...\n# Subtest: historical no-activate input validation remains allowed with an explicit input-only result\nok 10 - historical no-activate input validation remains allowed with an explicit input-only result\n  ---\n  duration_ms: 286.1684\n  type: 'test'\n  ...\n# Subtest: a preserving incremental candidate passes the independently indexed active-country guard\nok 11 - a preserving incremental candidate passes the independently indexed active-country guard\n  ---\n  duration_ms: 304.7421\n  type: 'test'\n  ...\n# Subtest: active provenance must match its immutable artifact-index hash before publication\nok 12 - active provenance must match its immutable artifact-index hash before publication\n  ---\n  duration_ms: 322.1217\n  type: 'test'\n  ...\n# Subtest: admits a proof-bound membership upgrade\nok 13 - admits a proof-bound membership upgrade\n  ---\n  duration_ms: 2.8097\n  type: 'test'\n  ...\n# Subtest: rejects a missing, failed or unexecuted required check\nok 14 - rejects a missing, failed or unexecuted required check\n  ---\n  duration_ms: 1.8245\n  type: 'test'\n  ...\n# Subtest: rejects a proof for different exact candidate bytes\nok 15 - rejects a proof for different exact candidate bytes\n  ---\n  duration_ms: 1.2771\n  type: 'test'\n  ...\n# Subtest: rejects an absent or wrong-country State\nok 16 - rejects an absent or wrong-country State\n  ---\n  duration_ms: 0.7667\n  type: 'test'\n  ...\n# Subtest: rejects promoting a game allocation into an official truth claim\nok 17 - rejects promoting a game allocation into an official truth claim\n  ---\n  duration_ms: 0.468\n  type: 'test'\n  ...\n# Subtest: rejects a changed original baseline\nok 18 - rejects a changed original baseline\n  ---\n  duration_ms: 0.3926\n  type: 'test'\n  ...\n1..18\n# tests 18\n# suites 0\n# pass 18\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 5095.7512\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,2040 @@
+{
+  "schemaVersion": "chn-state-integration-test-summary-v1",
+  "executedCodeCommit": "7a6b592b01601def92671f05332165526ad3dcdb",
+  "runs": [
+    {
+      "path": ".tmp/chn-state-integration/active-regression-final-tests.json",
+      "passed": 177,
+      "failed": 0,
+      "pending": 0,
+      "success": true
+    },
+    {
+      "path": ".tmp/chn-state-integration/country-candidates-final-tests.json",
+      "passed": 147,
+      "failed": 0,
+      "pending": 8,
+      "success": false
+    },
+    {
+      "path": ".tmp/chn-state-integration/cli-clean-final-tests.json",
+      "passed": 8,
+      "failed": 0,
+      "pending": 0,
+      "success": true
+    },
+    {
+      "path": ".tmp/chn-state-integration/map-candidate-tests.json",
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "success": true
+    }
+  ],
+  "counts": {
+    "total": 333,
+    "passed": 333,
+    "failed": 0,
+    "unexecuted": 0
+  },
+  "tests": [
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer uses admitted game membership without rewriting the original unresolved source parent",
+      "status": "passed",
+      "durationMs": 46.45839999999998
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer projects annotated source inventory pins to the exact shared artifact shape",
+      "status": "passed",
+      "durationMs": 5.763400000000047
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer covers every ID once, preserving fine/coarse/residual, null parents and many cells per original",
+      "status": "passed",
+      "durationMs": 19.676799999999957
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer is deterministic for identical pinned input and does not mutate the input or catalog",
+      "status": "passed",
+      "durationMs": 195.2817
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer keeps duplicate names separate and does not certify English fallback as Korean",
+      "status": "passed",
+      "durationMs": 10.653400000000033
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer rejects changed fine source input rather than guessing",
+      "status": "passed",
+      "durationMs": 5.264599999999973
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer rejects changed fine parent input rather than guessing",
+      "status": "passed",
+      "durationMs": 3.808400000000006
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer rejects changed fine version input rather than guessing",
+      "status": "passed",
+      "durationMs": 3.3068000000000666
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer rejects missing original coarse names/source identity instead of inventing a source",
+      "status": "passed",
+      "durationMs": 3.767500000000041
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer independently catches falsified source groups, parent assignments and resealed coverage flags",
+      "status": "passed",
+      "durationMs": 10.530899999999974
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer rejects a correct spelling attributed to an unrelated pinned input",
+      "status": "passed",
+      "durationMs": 9.058099999999968
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer pins real input bytes, detects replacement during generation and refuses path traversal",
+      "status": "passed",
+      "durationMs": 5.35570000000007
+    },
+    {
+      "file": "scripts/geography/metadata-builder.test.ts",
+      "test": "offline current catalog metadata producer reuses identical immutable bytes and never overwrites existing output",
+      "status": "passed",
+      "durationMs": 3.935899999999947
+    },
+    {
+      "file": "scripts/geography/name-enrichment.test.ts",
+      "test": "offline evidence-backed place names adds reviewed Korean/English spellings to one original identity without changing sourceName",
+      "status": "passed",
+      "durationMs": 32.18810000000002
+    },
+    {
+      "file": "scripts/geography/name-enrichment.test.ts",
+      "test": "offline evidence-backed place names merges proof for normalized alias duplicates and preserves punctuation distinctions",
+      "status": "passed",
+      "durationMs": 7.138599999999997
+    },
+    {
+      "file": "scripts/geography/name-enrichment.test.ts",
+      "test": "offline evidence-backed place names rejects unsupported spellings, duplicate target tuples and spatial intent aliases",
+      "status": "passed",
+      "durationMs": 8.202800000000025
+    },
+    {
+      "file": "scripts/geography/name-enrichment.test.ts",
+      "test": "offline evidence-backed place names fails closed when a curated source target has a different original name",
+      "status": "passed",
+      "durationMs": 6.537899999999979
+    },
+    {
+      "file": "scripts/geography/name-enrichment.test.ts",
+      "test": "offline evidence-backed place names uses an evidenced publisher child ID for localized labels without inferring a new parent",
+      "status": "passed",
+      "durationMs": 5.502199999999959
+    },
+    {
+      "file": "scripts/geography/name-enrichment.test.ts",
+      "test": "offline evidence-backed place names extracts actual source aliases and does not label an English fallback as Korean",
+      "status": "passed",
+      "durationMs": 4.75449999999995
+    },
+    {
+      "file": "scripts/geography/name-enrichment.test.ts",
+      "test": "offline evidence-backed place names returns all namesake source identities and one full group for a fragmented source",
+      "status": "passed",
+      "durationMs": 6.100999999999999
+    },
+    {
+      "file": "src/lib/geography/chn-state-integration.test.ts",
+      "test": "uses the exact current China province set and the same State for search, inspect, map and selection",
+      "status": "passed",
+      "durationMs": 144.3829999999998
+    },
+    {
+      "file": "src/lib/geography/chn-state-integration.test.ts",
+      "test": "retains residual precision and the explicit game claim on every source-free China polygon",
+      "status": "passed",
+      "durationMs": 2.4403000000002066
+    },
+    {
+      "file": "src/lib/geography/chn-state-integration.test.ts",
+      "test": "keeps real same-name counties as independently inspectable source IDs with their own State",
+      "status": "passed",
+      "durationMs": 3.565500000000611
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff reuses the common contract for fictional AAA without a fine-country allowlist",
+      "status": "passed",
+      "durationMs": 29.393100000000004
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff reuses the common contract for fictional BBB without a fine-country allowlist",
+      "status": "passed",
+      "durationMs": 8.56660000000005
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff retains global parent ordinals and coarse/residual/null support in the second country",
+      "status": "passed",
+      "durationMs": 8.070100000000025
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects unregistered or malformed country CCC",
+      "status": "passed",
+      "durationMs": 9.674199999999985
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects unregistered or malformed country KOR",
+      "status": "passed",
+      "durationMs": 9.692899999999952
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects unregistered or malformed country Korea",
+      "status": "passed",
+      "durationMs": 9.112300000000005
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects unregistered or malformed country aaa",
+      "status": "passed",
+      "durationMs": 10.13639999999998
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects unregistered or malformed country  AAA",
+      "status": "passed",
+      "durationMs": 8.777500000000032
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects unregistered or malformed country null",
+      "status": "passed",
+      "durationMs": 7.11669999999998
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff requires the full existing country set, not an unrelated or mixed-country submission",
+      "status": "passed",
+      "durationMs": 14.738099999999974
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects a stale geometryRoot against the pinned global catalog",
+      "status": "passed",
+      "durationMs": 9.721900000000005
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects a stale topologyRoot against the pinned global catalog",
+      "status": "passed",
+      "durationMs": 10.802800000000047
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects a stale renderArtifactRoot against the pinned global catalog",
+      "status": "passed",
+      "durationMs": 9.069299999999998
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects a stale catalogVersion against the pinned global catalog",
+      "status": "passed",
+      "durationMs": 10.458600000000047
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects a stale manifestPath against the pinned global catalog",
+      "status": "passed",
+      "durationMs": 11.09209999999996
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects country relabeling even when its summary was recomputed and sealed",
+      "status": "passed",
+      "durationMs": 8.592700000000036
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects omit province membership",
+      "status": "passed",
+      "durationMs": 8.510099999999966
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects duplicate province membership",
+      "status": "passed",
+      "durationMs": 9.543100000000095
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects foreign-cell province membership",
+      "status": "passed",
+      "durationMs": 8.533700000000067
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects a foreign verified parent reference",
+      "status": "passed",
+      "durationMs": 11.093399999999974
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects a missing verified parent reference",
+      "status": "passed",
+      "durationMs": 10.830000000000041
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff compares raw parent identities against independent crosswalk evidence",
+      "status": "passed",
+      "durationMs": 9.023800000000051
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects an invented source identity and an incomplete group of an admitted source",
+      "status": "passed",
+      "durationMs": 14.63029999999992
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects a raw source mapped to another catalog country",
+      "status": "passed",
+      "durationMs": 10.005699999999933
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff keeps omitted source evidence in scope instead of trusting the submitted group list",
+      "status": "passed",
+      "durationMs": 8.839399999999955
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects forged complete coverage and uses only independently supplied witnesses",
+      "status": "passed",
+      "durationMs": 10.93470000000002
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff rejects unsealed edits and extra mutable state through the shared validator",
+      "status": "passed",
+      "durationMs": 14.416600000000017
+    },
+    {
+      "file": "src/lib/geography/country-metadata-input.test.ts",
+      "test": "country metadata producer handoff leaves global assembly to the integrator and validates that assembly with the same contract",
+      "status": "passed",
+      "durationMs": 12.263599999999997
+    },
+    {
+      "file": "src/lib/geography/current-geography-expectations.test.ts",
+      "test": "independent current-catalog expectation derivation accepts a changing fine/coarse partition from source profiles and keeps exact IDs and source groups",
+      "status": "passed",
+      "durationMs": 28.242500000000007
+    },
+    {
+      "file": "src/lib/geography/current-geography-expectations.test.ts",
+      "test": "independent current-catalog expectation derivation rejects duplicate IDs, missing cell links and incorrect country classification in the independent input",
+      "status": "passed",
+      "durationMs": 6.430299999999988
+    },
+    {
+      "file": "src/lib/geography/current-geography-expectations.test.ts",
+      "test": "independent current-catalog expectation derivation keeps an adopted fine country in the fine partition when all its current cells are residual",
+      "status": "passed",
+      "durationMs": 5.180499999999995
+    },
+    {
+      "file": "src/lib/geography/production-geography.integration.test.ts",
+      "test": "20-08 production metadata, consumer and country handoff integration matches every post-merge catalog ID and reads pinned metadata without source polygons",
+      "status": "passed",
+      "durationMs": 419.1983
+    },
+    {
+      "file": "src/lib/geography/production-geography.integration.test.ts",
+      "test": "20-08 production metadata, consumer and country handoff integration lists and explicitly inspects every province ID independently of canonical name candidate grouping",
+      "status": "passed",
+      "durationMs": 177.92189999999755
+    },
+    {
+      "file": "src/lib/geography/production-geography.integration.test.ts",
+      "test": "20-08 production metadata, consumer and country handoff integration resolves supported Korean and English aliases to the same real identity with normalized names",
+      "status": "passed",
+      "durationMs": 12.755600000000413
+    },
+    {
+      "file": "src/lib/geography/production-geography.integration.test.ts",
+      "test": "20-08 production metadata, consumer and country handoff integration returns one canonical unfiltered candidate for Chongjin and Taean while preserving actual Jung-gu ambiguity",
+      "status": "passed",
+      "durationMs": 6.2304000000003725
+    },
+    {
+      "file": "src/lib/geography/production-geography.integration.test.ts",
+      "test": "20-08 production metadata, consumer and country handoff integration distinguishes real same-name candidates, multiple cells per source, limits and incomplete coverage",
+      "status": "passed",
+      "durationMs": 11.65190000000075
+    },
+    {
+      "file": "src/lib/geography/production-geography.integration.test.ts",
+      "test": "20-08 production metadata, consumer and country handoff integration rejects missing targets, wrong countries, stale full catalog/metadata and invalid registries",
+      "status": "passed",
+      "durationMs": 5.6916999999994005
+    },
+    {
+      "file": "src/lib/geography/production-geography.integration.test.ts",
+      "test": "20-08 production metadata, consumer and country handoff integration validates real fine countries and all current coarse countries with the independent country helper",
+      "status": "passed",
+      "durationMs": 10250.517000000003
+    },
+    {
+      "file": "src/lib/geography/production-geography.integration.test.ts",
+      "test": "20-08 production metadata, consumer and country handoff integration returns the same compact quality facts through the actual default API and scripted model with no state/history mutation",
+      "status": "passed",
+      "durationMs": 11628.138500000001
+    },
+    {
+      "file": "src/lib/geography/prompt20-name-release.snapshot.test.ts",
+      "test": "preserves identity across the pinned 20-03/20-04 name releases and their post-merge fixture",
+      "status": "passed",
+      "durationMs": 951.6439999999999
+    },
+    {
+      "file": "src/lib/geography/state-province-consumer.test.ts",
+      "test": "20-06 canonical geography API and model consumers returns identical canonical names, ambiguity, pagination and evidence through API and AI tools",
+      "status": "passed",
+      "durationMs": 55.91579999999999
+    },
+    {
+      "file": "src/lib/geography/state-province-consumer.test.ts",
+      "test": "20-06 canonical geography API and model consumers shares canonical unfiltered place search between HTTP and the model tool without hiding real ambiguity",
+      "status": "passed",
+      "durationMs": 12.264099999999985
+    },
+    {
+      "file": "src/lib/geography/state-province-consumer.test.ts",
+      "test": "20-06 canonical geography API and model consumers keeps complete known membership distinct from incomplete geographic coverage and source ownership",
+      "status": "passed",
+      "durationMs": 13.972300000000018
+    },
+    {
+      "file": "src/lib/geography/state-province-consumer.test.ts",
+      "test": "20-06 canonical geography API and model consumers rejects stale versions, malformed/oversized reads and foreign production catalogs without legacy fallback",
+      "status": "passed",
+      "durationMs": 38.564700000000016
+    },
+    {
+      "file": "src/lib/geography/state-province-consumer.test.ts",
+      "test": "20-06 canonical geography API and model consumers converts legacy states only with an explicit exact-membership crosswalk and retains metadata in compact responses",
+      "status": "passed",
+      "durationMs": 15.317600000000084
+    },
+    {
+      "file": "src/lib/geography/state-province-consumer.test.ts",
+      "test": "20-06 canonical geography API and model consumers keeps the function manifest strict and nullable fields required, including current-frontier arguments",
+      "status": "passed",
+      "durationMs": 21.635099999999966
+    },
+    {
+      "file": "src/lib/geography/state-province-consumer.test.ts",
+      "test": "20-06 canonical geography API and model consumers uses one pinned snapshot across a scripted provider turn while the selected release changes",
+      "status": "passed",
+      "durationMs": 22.009400000000028
+    },
+    {
+      "file": "src/lib/geography/state-province-consumer.test.ts",
+      "test": "20-06 canonical geography API and model consumers pins prepared context, host objects and cache identity across release changes without world mutations",
+      "status": "passed",
+      "durationMs": 28.693899999999985
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract retains game-assigned quality and still rejects foreign or missing State membership",
+      "status": "passed",
+      "durationMs": 38.22679999999997
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract admits fictional states, source groups, known and null parents without inventing coverage",
+      "status": "passed",
+      "durationMs": 8.941599999999994
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract keeps duplicate names as distinct identities and all cells of one source together",
+      "status": "passed",
+      "durationMs": 7.777899999999988
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract normalizes whitespace, NFKC and case without merging punctuation or different scripts",
+      "status": "passed",
+      "durationMs": 0.4001999999999839
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract changes metadata identity for name/alias edits while preserving state, province and source identity",
+      "status": "passed",
+      "durationMs": 10.212499999999977
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract reads changed owner/controller from the supplied world while metadata remains static",
+      "status": "passed",
+      "durationMs": 56.46560000000005
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects a different geometryRoot even with the same catalogVersion",
+      "status": "passed",
+      "durationMs": 5.298800000000028
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects a different topologyRoot even with the same catalogVersion",
+      "status": "passed",
+      "durationMs": 4.8052000000000135
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects a different renderArtifactRoot even with the same catalogVersion",
+      "status": "passed",
+      "durationMs": 3.7326000000000477
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects a different manifestPath even with the same catalogVersion",
+      "status": "passed",
+      "durationMs": 4.595199999999977
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects changed bytes, unsealed content, stale metadata and fixture production use",
+      "status": "passed",
+      "durationMs": 7.036899999999946
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract produces deterministic independent in-memory artifacts for A, B and C",
+      "status": "passed",
+      "durationMs": 6.009500000000003
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract separates snapshot keys by all geometry fields and metadata content",
+      "status": "passed",
+      "durationMs": 3.1896000000000413
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects omit catalog province membership",
+      "status": "passed",
+      "durationMs": 5.155700000000024
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects duplicate catalog province membership",
+      "status": "passed",
+      "durationMs": 5.9524000000000115
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects wrong-country catalog province membership",
+      "status": "passed",
+      "durationMs": 5.839500000000044
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects reassignment to a different or residual state",
+      "status": "passed",
+      "durationMs": 8.278400000000033
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects a fabricated source identity, split source groups and dropped source attribution",
+      "status": "passed",
+      "durationMs": 8.97569999999996
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract rejects complete coverage without the independently admitted target or with missing target members",
+      "status": "passed",
+      "durationMs": 9.16229999999996
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract does not convert unknown totals to zero or English fallback to a verified Korean fact",
+      "status": "passed",
+      "durationMs": 16.165100000000052
+    },
+    {
+      "file": "src/lib/geography/state-province-contract.test.ts",
+      "test": "state/province geography v1 common contract bounds read pages independently of the existing 512-cell action cap",
+      "status": "passed",
+      "durationMs": 3.6586999999999534
+    },
+    {
+      "file": "src/lib/geography/state-province-identity.test.ts",
+      "test": "State and Province identity independent of names and search grouping keeps same-name objects, shared parents and every explicit province reachable after canonical candidate grouping",
+      "status": "passed",
+      "durationMs": 44.81139999999999
+    },
+    {
+      "file": "src/lib/geography/state-province-identity.test.ts",
+      "test": "State and Province identity independent of names and search grouping occupies and undoes/redoes exactly one same-name, same-State province through validated frontier and atomic history",
+      "status": "passed",
+      "durationMs": 122.08100000000002
+    },
+    {
+      "file": "src/lib/geography/state-province-identity.test.ts",
+      "test": "State and Province identity independent of names and search grouping rejects an unauthorized ID, a substituted frontier cell, a stale revision and a raised cap before commit",
+      "status": "passed",
+      "durationMs": 12.013000000000034
+    },
+    {
+      "file": "src/lib/geography/state-province-identity.test.ts",
+      "test": "State and Province identity independent of names and search grouping rejects duplicate states IDs while permitting duplicated display names",
+      "status": "passed",
+      "durationMs": 9.537400000000048
+    },
+    {
+      "file": "src/lib/geography/state-province-identity.test.ts",
+      "test": "State and Province identity independent of names and search grouping rejects duplicate provinces IDs while permitting duplicated display names",
+      "status": "passed",
+      "durationMs": 9.467499999999973
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index admits pinned gzip artifacts, rejects damaged bytes before decoding and malformed gzip after hashing",
+      "status": "passed",
+      "durationMs": 36.7912
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index loads independent pinned artifacts and a metadata-only catalog exactly once per cached release",
+      "status": "passed",
+      "durationMs": 9.292300000000012
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index rejects fixture use by production defaults while allowing injected production manifests",
+      "status": "passed",
+      "durationMs": 8.853400000000022
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index checks manifest byte identity before admission",
+      "status": "passed",
+      "durationMs": 3.0486000000000217
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index checks metadata byte identity before admission",
+      "status": "passed",
+      "durationMs": 4.156399999999962
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index checks admission byte identity before admission",
+      "status": "passed",
+      "durationMs": 4.887200000000007
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index rejects a different geometryRoot without falling back to latest",
+      "status": "passed",
+      "durationMs": 4.4325000000000045
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index rejects a different topologyRoot without falling back to latest",
+      "status": "passed",
+      "durationMs": 2.810099999999977
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index rejects a different renderArtifactRoot without falling back to latest",
+      "status": "passed",
+      "durationMs": 2.783499999999947
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index rejects a different manifestPath without falling back to latest",
+      "status": "passed",
+      "durationMs": 2.53449999999998
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index rejects requested stale metadata, mixed admission and mismatched catalog views",
+      "status": "passed",
+      "durationMs": 6.8980999999999995
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index runs semantic validation rather than trusting hashes or a warm cache with new admission",
+      "status": "passed",
+      "durationMs": 16.740700000000004
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index returns unavailable for missing or malformed artifacts, invalid requests and dependency errors",
+      "status": "passed",
+      "durationMs": 3.3782999999999674
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index preserves explicit stale locator results",
+      "status": "passed",
+      "durationMs": 3.5978999999999814
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index preserves explicit unavailable locator results",
+      "status": "passed",
+      "durationMs": 3.386799999999994
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index looks up IDs, source countries, names and aliases while preserving ambiguity across pages",
+      "status": "passed",
+      "durationMs": 10.599100000000021
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index groups unfiltered place representations before pagination while retaining distinct source identities",
+      "status": "passed",
+      "durationMs": 6.659199999999942
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index prefers an equivalent state while leaving explicit kinds and source-free cells readable",
+      "status": "passed",
+      "durationMs": 7.041600000000017
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index retains a cell-specific alias when its broader source group did not match the query",
+      "status": "passed",
+      "durationMs": 7.603099999999927
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index separates page completeness from partial/unsupported geography and never slices silently",
+      "status": "passed",
+      "durationMs": 5.196100000000001
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index rejects stale/unknown references and invalid pagination or country filters",
+      "status": "passed",
+      "durationMs": 7.1667999999999665
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index keeps prepared snapshots stable through alias updates and reads current ownership only from the supplied world",
+      "status": "passed",
+      "durationMs": 60.02999999999997
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index copies load requests before awaiting a changing registry and shares concurrent admission",
+      "status": "passed",
+      "durationMs": 5.326099999999997
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "version-pinned state/province loader and read index expires and bounds release caches without invalidating retained snapshots or crossing dependency scopes",
+      "status": "passed",
+      "durationMs": 41.50310000000002
+    },
+    {
+      "file": "src/lib/geography/state-province-loader.server.test.ts",
+      "test": "paginates all 600 known members for host reads, beyond the unchanged 512-cell action limit",
+      "status": "passed",
+      "durationMs": 283.9266
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport advertises bounded hover inspection only for countries with cell shards, without loading fallback geometry",
+      "status": "passed",
+      "durationMs": 1.4950999999998658
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport classifies original ADM1 contacts while excluding fine, foreign, coast and residual contacts",
+      "status": "passed",
+      "durationMs": 5.20699999999988
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport rejects malformed legacy edge ordinals and defaults older bootstraps to no legacy contacts",
+      "status": "passed",
+      "durationMs": 77.37940000000003
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport keeps presentation grouping separate from administrative references and rejects malformed display ordinals",
+      "status": "passed",
+      "durationMs": 27.13889999999992
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport matches exact coarse lineage without sending country metadata or polygon payloads to the browser",
+      "status": "passed",
+      "durationMs": 493.76020000000017
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport boots the admitted v3 without fetching world geometry or country metadata",
+      "status": "passed",
+      "durationMs": 17.054999999999836
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport advertises separate catalog-bound province and micro LODs without requesting either on boot",
+      "status": "passed",
+      "durationMs": 78.79379999999992
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport rejects a same-length tampered bundled boundary LOD before trusting its payload or descriptors",
+      "status": "passed",
+      "durationMs": 40.768299999999726
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport does not serve unknown-hash display assets or accepted display bytes through another catalog version",
+      "status": "passed",
+      "durationMs": 0.7071999999998297
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport accepts an older bootstrap without either optional line LOD and never fetches unavailable data",
+      "status": "passed",
+      "durationMs": 43.76189999999997
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport rejects malformed micro ordinals and hash-addressed LOD paths before loading geometry",
+      "status": "passed",
+      "durationMs": 37.68029999999999
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport serves the real province gzip bytes with the advertised digest and sorted original edge IDs",
+      "status": "passed",
+      "durationMs": 27.992099999999937
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport serves the real micro gzip bytes with the advertised digest and sorted original edge IDs",
+      "status": "passed",
+      "durationMs": 257.22710000000006
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport loads each line layer once on demand and protects cached collections from caller mutations",
+      "status": "passed",
+      "durationMs": 3144.7016000000003
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport rejects corrupted province bytes before decompression and retries an uncached failure",
+      "status": "passed",
+      "durationMs": 178.98849999999948
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport rejects corrupted micro bytes before decompression and retries an uncached failure",
+      "status": "passed",
+      "durationMs": 1137.094
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport rejects a validly hashed province collection whose IDs no longer match the sorted descriptor",
+      "status": "passed",
+      "durationMs": 236.03200000000015
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport rejects a validly hashed micro collection whose IDs no longer match the sorted descriptor",
+      "status": "passed",
+      "durationMs": 1680.973
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport serves approved bytes as gzip payloads and denies build artifacts, traversal and other versions",
+      "status": "passed",
+      "durationMs": 4.417600000000675
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport registers the actual MapLibre protocol, verifies gzip then returns decoded PBF with numeric IDs",
+      "status": "passed",
+      "durationMs": 45.32179999999971
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport rejects corrupt compressed bytes before decompression and does not cache the failed tile",
+      "status": "passed",
+      "durationMs": 82.1288999999997
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport does not memoize PBF indexing until observer publication succeeds",
+      "status": "passed",
+      "durationMs": 87.98010000000068
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport maps original cell IDs, administrative and previous parents lazily for PRK and SVN",
+      "status": "passed",
+      "durationMs": 17.939500000000407
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport loads original exact coarse geometry and reuses cached country bytes",
+      "status": "passed",
+      "durationMs": 7.41150000000016
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport preserves coarse source parent mappings and exact edge geometry",
+      "status": "passed",
+      "durationMs": 45.081599999999526
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport uses explicit metadata membership when parent interval hints overlap or have different counts",
+      "status": "passed",
+      "durationMs": 110.32650000000103
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport loads only the requested exact topology shard and retains numeric incidence and coast",
+      "status": "passed",
+      "durationMs": 92.52430000000095
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport mounts stable vector/exact sources and writes requested cell detail to the map source",
+      "status": "passed",
+      "durationMs": 13.141599999999016
+    },
+    {
+      "file": "src/lib/map/operational-delivery.test.ts",
+      "test": "16-04 operational map transport prepares the local asset service without enumerating polygon or topology payloads",
+      "status": "passed",
+      "durationMs": 78.89320000000043
+    },
+    {
+      "file": "src/lib/map/province-presentation.test.ts",
+      "test": "province presentation is independent of authoritative administrative membership accepts only the independently verified immutable projection, blocking source identity/name/province spoofing before use",
+      "status": "passed",
+      "durationMs": 44.4862
+    },
+    {
+      "file": "src/lib/map/province-presentation.test.ts",
+      "test": "province presentation is independent of authoritative administrative membership keeps mainland Binhai in Tianjin and merges the enclosed fragment into the Hebei recipient",
+      "status": "passed",
+      "durationMs": 363.3388
+    },
+    {
+      "file": "src/lib/map/province-presentation.test.ts",
+      "test": "province presentation is independent of authoritative administrative membership connects the Myanmar-side provincial border and Hubei/Hunan boundary south of Wuhan",
+      "status": "passed",
+      "durationMs": 4.411100000000033
+    },
+    {
+      "file": "src/lib/map/province-presentation.test.ts",
+      "test": "province presentation is independent of authoritative administrative membership creates one playable merged cell with positive symmetric land adjacency and no removed fragment",
+      "status": "passed",
+      "durationMs": 1241.4524999999999
+    },
+    {
+      "file": "src/lib/map/province-presentation.test.ts",
+      "test": "province presentation is independent of authoritative administrative membership keeps verified parents and all cells, and rejects stale identity, missing/duplicate cells and invented province groups",
+      "status": "passed",
+      "durationMs": 27.359600000000228
+    },
+    {
+      "file": "src/lib/map/province-presentation.test.ts",
+      "test": "province presentation is independent of authoritative administrative membership never splits a whole source family or assigns source-free land to a province",
+      "status": "passed",
+      "durationMs": 4.804000000000087
+    },
+    {
+      "file": "src/lib/map/province-presentation.test.ts",
+      "test": "province presentation is independent of authoritative administrative membership promotes only two non-null distinct CHN groups, never coast, foreign, unresolved or within-province contacts",
+      "status": "passed",
+      "durationMs": 0.33779999999978827
+    },
+    {
+      "file": "src/lib/world/operational-mixed-membership.test.ts",
+      "test": "mixed operational catalog membership and seed lineage resolves interleaved administrative and previous members independently of interval hints",
+      "status": "passed",
+      "durationMs": 6.621600000000001
+    },
+    {
+      "file": "src/lib/world/operational-mixed-membership.test.ts",
+      "test": "mixed operational catalog membership and seed lineage inherits owner/controller through the coarse previous parent while keeping each new ID",
+      "status": "passed",
+      "durationMs": 2.400100000000009
+    },
+    {
+      "file": "src/lib/world/operational-mixed-membership.test.ts",
+      "test": "mixed operational catalog membership and seed lineage rejects missing or wrong-country coarse seed lineage before creating a game",
+      "status": "passed",
+      "durationMs": 1.9142999999999688
+    },
+    {
+      "file": "src/lib/world/operational-mixed-membership.test.ts",
+      "test": "mixed operational catalog membership and seed lineage merges old coarse seed pieces only when their authoritative ownership and control agree",
+      "status": "passed",
+      "durationMs": 1.6883000000000266
+    },
+    {
+      "file": "src/lib/world/operational-mixed-membership.test.ts",
+      "test": "mixed operational catalog membership and seed lineage rejects empty, duplicated, unordered or anchor-free consensus lineage",
+      "status": "passed",
+      "durationMs": 3.5849000000000046
+    },
+    {
+      "file": "src/lib/world/operational-mixed-membership.test.ts",
+      "test": "mixed operational catalog membership and seed lineage rejects duplicate parent identities rather than silently replacing their memberships",
+      "status": "passed",
+      "durationMs": 1.5989999999999895
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-checkpoint.test.ts",
+      "test": "lossless private original-catalog preservation roundtrips current, initial, two full plans/history pointer, shared references and nonempty Sets",
+      "status": "passed",
+      "durationMs": 3260.0820000000003
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-checkpoint.test.ts",
+      "test": "lossless private original-catalog preservation rejects a changed private artifact before decoding and invalid history pointers before writing",
+      "status": "passed",
+      "durationMs": 1344.0658000000003
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-checkpoint.test.ts",
+      "test": "lossless private original-catalog preservation recognizes a frozen cross-HMR/minified readonly Set without constructor-name reliance",
+      "status": "passed",
+      "durationMs": 1814.0594999999994
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-checkpoint.test.ts",
+      "test": "lossless private original-catalog preservation fails closed for busy sessions and a filesystem write failure without changing live state",
+      "status": "passed",
+      "durationMs": 512.5727999999999
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-version.test.ts",
+      "test": "operational game catalog version isolation with preservation reuses the same active sessions and objects across module reloads without checkpointing or clearing them",
+      "status": "passed",
+      "durationMs": 190.86989999999997
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-version.test.ts",
+      "test": "operational game catalog version isolation with preservation checkpoints supported old sessions before activation, retains their original catalog, and never resolves them in the new pool",
+      "status": "passed",
+      "durationMs": 23.72489999999999
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-version.test.ts",
+      "test": "operational game catalog version isolation with preservation refuses activation on busy and keeps every original reference",
+      "status": "passed",
+      "durationMs": 20.617999999999995
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-version.test.ts",
+      "test": "operational game catalog version isolation with preservation refuses activation on missing-original-pointer and keeps every original reference",
+      "status": "passed",
+      "durationMs": 24.2423
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-version.test.ts",
+      "test": "operational game catalog version isolation with preservation refuses activation on checkpoint-failure and keeps every original reference",
+      "status": "passed",
+      "durationMs": 24.52660000000003
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-version.test.ts",
+      "test": "operational game catalog version isolation with preservation explicitly rejects unsupported v19 input without deleting either original pool",
+      "status": "passed",
+      "durationMs": 17.684099999999944
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-version.test.ts",
+      "test": "operational game catalog version isolation with preservation explicitly rejects unsupported unversioned input without deleting either original pool",
+      "status": "passed",
+      "durationMs": 27.800700000000006
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-version.test.ts",
+      "test": "operational game catalog version isolation with preservation refuses standalone unsupported v19 games before creating any replacement pool",
+      "status": "passed",
+      "durationMs": 15.986899999999991
+    },
+    {
+      "file": "src/lib/simulation/server/operational-game-version.test.ts",
+      "test": "operational game catalog version isolation with preservation refuses standalone unsupported unversioned games before creating any replacement pool",
+      "status": "passed",
+      "durationMs": 15.139299999999935
+    },
+    {
+      "file": "scripts/country-candidates/baseline.active.test.ts",
+      "test": "offline active canonical input regression reads every currently adopted fine country without mutating either pointer",
+      "status": "passed",
+      "durationMs": 120482.6975
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader physically pins explicit adapter code dependencies without changing target geometry and rechecks them for staleness",
+      "status": "passed",
+      "durationMs": 390.43950000000007
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader pins the complete local runtime import graph, including reused geometry operations",
+      "status": "passed",
+      "durationMs": 118.80229999999995
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader finds the unique canonical input by hash and preserves exact geometry, holes, detached land and transitive seeds",
+      "status": "passed",
+      "durationMs": 339.5546999999999
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects seed without historical fallback",
+      "status": "passed",
+      "durationMs": 252.19259999999986
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects aggregate-seed without historical fallback",
+      "status": "passed",
+      "durationMs": 291.6432
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects duplicate-record without historical fallback",
+      "status": "passed",
+      "durationMs": 254.53649999999993
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects duplicate-parent without historical fallback",
+      "status": "passed",
+      "durationMs": 241.39679999999998
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects lock-country without historical fallback",
+      "status": "passed",
+      "durationMs": 246.61130000000003
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects stage without historical fallback",
+      "status": "passed",
+      "durationMs": 260.76279999999997
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects ambiguous without historical fallback",
+      "status": "passed",
+      "durationMs": 231.75080000000025
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects missing-bundle without historical fallback",
+      "status": "passed",
+      "durationMs": 273.59040000000005
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects missing-file without historical fallback",
+      "status": "passed",
+      "durationMs": 234.51299999999992
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects geometry-root without historical fallback",
+      "status": "passed",
+      "durationMs": 212.4952000000003
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects metadata-ref without historical fallback",
+      "status": "passed",
+      "durationMs": 249.4355000000005
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects raw-pin without historical fallback",
+      "status": "passed",
+      "durationMs": 239.33590000000004
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects lfs without historical fallback",
+      "status": "passed",
+      "durationMs": 246.6243000000004
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects an unregistered country even when a valid input exists",
+      "status": "passed",
+      "durationMs": 237.59099999999944
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects stale pointer bytes after capture",
+      "status": "passed",
+      "durationMs": 288.2973000000002
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects stale input bytes after capture",
+      "status": "passed",
+      "durationMs": 312.21569999999974
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects stale code bytes after capture",
+      "status": "passed",
+      "durationMs": 333.8263999999999
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects stale missing bytes after capture",
+      "status": "passed",
+      "durationMs": 258.45730000000003
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects a physical junction outside the workspace",
+      "status": "passed",
+      "durationMs": 319.2687999999998
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader captures a new latest catalog and changed non-target bytes instead of retaining old snapshot state",
+      "status": "passed",
+      "durationMs": 540.5565999999999
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader rejects a pointer changed during capture, including changes with the same parsed JSON",
+      "status": "passed",
+      "durationMs": 249.40589999999975
+    },
+    {
+      "file": "scripts/country-candidates/baseline.test.ts",
+      "test": "latest canonical country baseline reader pins consumed reader code before capture and rejects code edited during the read",
+      "status": "passed",
+      "durationMs": 248.1903999999995
+    },
+    {
+      "file": "scripts/country-candidates/cli.test.ts",
+      "test": "shared CLI from source to independent geometry handoff replaces mixed coarse/fine cells with fresh multiple-predecessor/null/residual candidates and reuses only independently verified completion",
+      "status": "passed",
+      "durationMs": 9150.2014
+    },
+    {
+      "file": "scripts/country-candidates/cli.test.ts",
+      "test": "shared CLI from source to independent geometry handoff verifies original feature counts independently of MultiPolygon component counts",
+      "status": "passed",
+      "durationMs": 8709.092899999998
+    },
+    {
+      "file": "scripts/country-candidates/cli.test.ts",
+      "test": "shared CLI from source to independent geometry handoff runs one pair concurrently with different runIds and observes isolated OS temp/cache and complete relative artifacts",
+      "status": "passed",
+      "durationMs": 7440.851200000001
+    },
+    {
+      "file": "scripts/country-candidates/cli.test.ts",
+      "test": "shared CLI from source to independent geometry handoff rejects verifier injection without completion or successful workspace handoff",
+      "status": "passed",
+      "durationMs": 4359.233
+    },
+    {
+      "file": "scripts/country-candidates/cli.test.ts",
+      "test": "shared CLI from source to independent geometry handoff rejects unrelated injection without completion or successful workspace handoff",
+      "status": "passed",
+      "durationMs": 4063.8793000000005
+    },
+    {
+      "file": "scripts/country-candidates/cli.test.ts",
+      "test": "shared CLI from source to independent geometry handoff rejects during injection without completion or successful workspace handoff",
+      "status": "passed",
+      "durationMs": 3624.994899999998
+    },
+    {
+      "file": "scripts/country-candidates/cli.test.ts",
+      "test": "shared CLI from source to independent geometry handoff preserves partial output, rejects collisions and tampered completion instead of silently retrying",
+      "status": "passed",
+      "durationMs": 10739.115699999995
+    },
+    {
+      "file": "scripts/country-candidates/cli.test.ts",
+      "test": "shared CLI from source to independent geometry handoff rejects an old candidate after a valid neighbor update and reconnects unchanged source bytes to the latest baseline",
+      "status": "passed",
+      "durationMs": 13108.886899999998
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract represents coarse-to-fine, fine-to-fine, split source families and detached source-free land",
+      "status": "passed",
+      "durationMs": 29.409899999999993
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract preserves every previous parent and transitive seed in a multi-predecessor candidate",
+      "status": "passed",
+      "durationMs": 10.815799999999996
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract freezes spatially unrelated and line-only predecessor attacks without treating schema success as geometric verification",
+      "status": "passed",
+      "durationMs": 11.434299999999979
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract binds pointer bytes and all full base references even when the catalog version is unchanged",
+      "status": "passed",
+      "durationMs": 9.322999999999979
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract keeps future local IDs, official parents and baseline splitting/seed fields separate",
+      "status": "passed",
+      "durationMs": 8.888800000000003
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract defines geometry IDs from actual source/component/shape and excludes display names, ordinals and seed selection",
+      "status": "passed",
+      "durationMs": 10.28449999999998
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract fixes duplicate/profile/mode and unregistered-country cases without a production registry",
+      "status": "passed",
+      "durationMs": 7.19969999999995
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract prevents malformed target sets and cross-country/run paths before future physical IO checks",
+      "status": "passed",
+      "durationMs": 6.391300000000001
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract reserves integration-pending inputs and every required global check without a completed-world topology flag",
+      "status": "passed",
+      "durationMs": 9.713399999999979
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract requires actual execution of every independent check before a report may declare passed",
+      "status": "passed",
+      "durationMs": 7.1422000000000025
+    },
+    {
+      "file": "scripts/country-candidates/contracts.test.ts",
+      "test": "country candidate shared wire contract requires a full output inventory and independent proof in a country/run completion marker",
+      "status": "passed",
+      "durationMs": 8.267299999999977
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly accepts the shared candidate fixture without rebuilding any other country",
+      "status": "passed",
+      "durationMs": 53.47269999999992
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly accepts the shared multiPredecessor fixture without rebuilding any other country",
+      "status": "passed",
+      "durationMs": 16.09699999999998
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly replaces AAA through the same physical latest-base path while preserving the other fine country",
+      "status": "passed",
+      "durationMs": 818.2118999999999
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly replaces BBB through the same physical latest-base path while preserving the other fine country",
+      "status": "passed",
+      "durationMs": 707.0156
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly retains every predecessor and transitive seed for a multi-cell replacement, plus detached land and a hole",
+      "status": "passed",
+      "durationMs": 514.8035
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly records actual fine/residual, source-free and unknown-parent status without claiming independent geometry success",
+      "status": "passed",
+      "durationMs": 475.7177999999999
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly compares IDs across cell/province/fine array order, while preserving exact coordinate and record content",
+      "status": "passed",
+      "durationMs": 745.4591999999998
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged non-target features root",
+      "status": "passed",
+      "durationMs": 437.90179999999964
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged non-target records root",
+      "status": "passed",
+      "durationMs": 411.5535
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged non-target parents root",
+      "status": "passed",
+      "durationMs": 614.8353999999999
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged non-target sources root",
+      "status": "passed",
+      "durationMs": 485.40390000000025
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged non-target hierarchy root",
+      "status": "passed",
+      "durationMs": 519.4012000000002
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged non-target names root",
+      "status": "passed",
+      "durationMs": 415.4850000000006
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged incremental root",
+      "status": "passed",
+      "durationMs": 627.5819000000001
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged incremental fine-omitted",
+      "status": "passed",
+      "durationMs": 612.3633000000009
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged incremental fine-lock",
+      "status": "passed",
+      "durationMs": 629.3720000000012
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged incremental wrong-role",
+      "status": "passed",
+      "durationMs": 627.6759000000002
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects a forged incremental future-publication",
+      "status": "passed",
+      "durationMs": 502.28950000000077
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects changed source inputs",
+      "status": "passed",
+      "durationMs": 401.71170000000166
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects changed producer-code inputs",
+      "status": "passed",
+      "durationMs": 419.9408000000003
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects changed candidate-pin inputs",
+      "status": "passed",
+      "durationMs": 362.34609999999884
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects changed predecessor inputs",
+      "status": "passed",
+      "durationMs": 517.6625000000004
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects changed seed inputs",
+      "status": "passed",
+      "durationMs": 476.41049999999996
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "target-only incremental assembly rejects changed country inputs",
+      "status": "passed",
+      "durationMs": 488.34890000000087
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "boundary impact and stale reattachment hands off every old internal/coast/shared edge and separate proposals without editing neighbors",
+      "status": "passed",
+      "durationMs": 589.246799999999
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "boundary impact and stale reattachment rejects missing-edge boundary evidence",
+      "status": "passed",
+      "durationMs": 457.66779999999926
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "boundary impact and stale reattachment rejects changed-edge boundary evidence",
+      "status": "passed",
+      "durationMs": 454.42449999999917
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "boundary impact and stale reattachment rejects wrong-neighbor boundary evidence",
+      "status": "passed",
+      "durationMs": 564.2075000000004
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "boundary impact and stale reattachment rejects stale-proposal boundary evidence",
+      "status": "passed",
+      "durationMs": 441.3251999999993
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "boundary impact and stale reattachment rejects a pointer change during preparation without producing a completion marker",
+      "status": "passed",
+      "durationMs": 457.2019999999993
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "boundary impact and stale reattachment rejects missing and physically escaped candidate source inputs",
+      "status": "passed",
+      "durationMs": 484.71360000000095
+    },
+    {
+      "file": "scripts/country-candidates/incremental.test.ts",
+      "test": "boundary impact and stale reattachment reuses unchanged source bytes on a newer neighbor baseline, then rebuilds candidate and preservation evidence",
+      "status": "passed",
+      "durationMs": 932.2785000000022
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry generates coarse-to-fine and fine-to-fine replacements from actual source bytes, with local topology and explicit residual",
+      "status": "passed",
+      "durationMs": 97.58410000000003
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry preserves multiple spatial predecessors, all previous parents/seeds and official null independently",
+      "status": "passed",
+      "durationMs": 31.712999999999965
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry keeps disconnected original components, original holes and source-group identity instead of inventing source parents",
+      "status": "passed",
+      "durationMs": 27.610300000000052
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry clips one source component into disconnected candidate parts while retaining its original component identity",
+      "status": "passed",
+      "durationMs": 21.284400000000005
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry preserves holes of the current envelope even where the new raw source covers them",
+      "status": "passed",
+      "durationMs": 24.38549999999998
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry does not remove a tiny positive predecessor or add an adjacent line-contact predecessor",
+      "status": "passed",
+      "durationMs": 44.054899999999975
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry is deterministic under source enumeration and keeps same-name source families as independent IDs",
+      "status": "passed",
+      "durationMs": 46.69079999999997
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry rejects source overlap and entirely outside components without filling by feature order or nearest owner",
+      "status": "passed",
+      "durationMs": 46.56940000000009
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry rejects invalid source geometry and missing/tampered source bytes",
+      "status": "passed",
+      "durationMs": 38.19500000000005
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry requires explicit runtime/code dependencies and refuses a replay capability without verified replay binding",
+      "status": "passed",
+      "durationMs": 24.859100000000012
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry uses the explicit country/run context and aborts on the final current-input recheck",
+      "status": "passed",
+      "durationMs": 21.421600000000012
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry isolates caller-owned request/snapshot/bytes and rejects a mutating interpreter",
+      "status": "passed",
+      "durationMs": 15.97829999999999
+    },
+    {
+      "file": "scripts/country-candidates/producer.test.ts",
+      "test": "common source producer via the registry independently matches the exact target envelope union and never outputs an incomplete publication object",
+      "status": "passed",
+      "durationMs": 24.566599999999994
+    },
+    {
+      "file": "scripts/country-candidates/registry.integration.test.ts",
+      "test": "adopted metadata profile registration registers real KOR/PRK/CHN profiles from checked provenance and selects interpretation without running a generator",
+      "status": "passed",
+      "durationMs": 43.78679999999986
+    },
+    {
+      "file": "scripts/country-candidates/registry.integration.test.ts",
+      "test": "adopted metadata profile registration explicitly interprets KOR raw components/names and admitted State parents through metadata helpers",
+      "status": "passed",
+      "durationMs": 1250.4400000000005
+    },
+    {
+      "file": "scripts/country-candidates/registry.integration.test.ts",
+      "test": "adopted metadata profile registration explicitly interprets PRK raw components/names and admitted State parents through metadata helpers",
+      "status": "passed",
+      "durationMs": 1314.6406000000006
+    },
+    {
+      "file": "scripts/country-candidates/registry.integration.test.ts",
+      "test": "adopted metadata profile registration explicitly interprets CHN raw components/names and admitted State parents through metadata helpers",
+      "status": "passed",
+      "durationMs": 21957.465399999997
+    },
+    {
+      "file": "scripts/country-candidates/registry.integration.test.ts",
+      "test": "adopted metadata profile registration rejects another country inside a newly pinned lock instead of accepting a matching filename",
+      "status": "passed",
+      "durationMs": 5.4887000000017
+    },
+    {
+      "file": "scripts/country-candidates/registry.integration.test.ts",
+      "test": "adopted metadata profile registration connects the actual current KOR geometry snapshot and producer code inventory to explicit preparation",
+      "status": "passed",
+      "durationMs": 32166.641800000005
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry registers and selects a test-only new adapter without any country branch or execution",
+      "status": "passed",
+      "durationMs": 29.1678
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry keeps independent registries and supports another country through the same selection path",
+      "status": "passed",
+      "durationMs": 9.172600000000045
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry rejects unregistered baseline countries, missing adapters and a different target",
+      "status": "passed",
+      "durationMs": 7.044800000000009
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry rejects duplicate country, duplicate adapter ID and duplicate profile without replacing a valid registration",
+      "status": "passed",
+      "durationMs": 7.256799999999998
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry rejects unsupported adapterId",
+      "status": "passed",
+      "durationMs": 5.699999999999989
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry rejects unsupported adapterVersion",
+      "status": "passed",
+      "durationMs": 5.817700000000002
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry rejects unsupported profileId",
+      "status": "passed",
+      "durationMs": 3.9944999999999595
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry rejects unsupported profileVersion",
+      "status": "passed",
+      "durationMs": 3.8489999999999895
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry rejects other modes, dates, wrong-country locks, missing and tampered pins",
+      "status": "passed",
+      "durationMs": 6.7928
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry compares required runtime capabilities to the injected inventory without probing or installing",
+      "status": "passed",
+      "durationMs": 5.595199999999977
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry refuses conflicting/unlisted evidence and code omitted from the baseline dependency inventory",
+      "status": "passed",
+      "durationMs": 5.774900000000002
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry requires a declared source partition policy to be pinned as profile input",
+      "status": "passed",
+      "durationMs": 4.320600000000013
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry protects registrations against later descriptor and callback replacement",
+      "status": "passed",
+      "durationMs": 6.720000000000027
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry checks bytes and the original base/request again only when an adapter is explicitly called",
+      "status": "passed",
+      "durationMs": 8.662199999999984
+    },
+    {
+      "file": "scripts/country-candidates/registry.test.ts",
+      "test": "country geometry adapter registry rejects a callback returning the wrong country and prevents interpret-only production",
+      "status": "passed",
+      "durationMs": 8.100799999999992
+    },
+    {
+      "file": "scripts/country-candidates/storage.test.ts",
+      "test": "candidate run storage atomic completion does not publish a marker when pre-completion handoff or final current-base verification fails",
+      "status": "passed",
+      "durationMs": 64.82010000000002
+    },
+    {
+      "file": "scripts/country-candidates/storage.test.ts",
+      "test": "candidate run storage atomic completion checks all artifact pins after acceptance and before publishing the marker",
+      "status": "passed",
+      "durationMs": 44.135400000000004
+    },
+    {
+      "file": "scripts/country-candidates/storage.test.ts",
+      "test": "candidate run storage atomic completion writes a no-replace marker and never overwrites a previous completion",
+      "status": "passed",
+      "durationMs": 68.65729999999996
+    },
+    {
+      "file": "scripts/country-candidates/storage.test.ts",
+      "test": "candidate run storage atomic completion refuses a second lease, a changed context and staged traversal",
+      "status": "passed",
+      "durationMs": 41.007999999999925
+    },
+    {
+      "file": "scripts/country-candidates/storage.test.ts",
+      "test": "candidate run storage atomic completion rejects ancestor junctions and preserves the external directory",
+      "status": "passed",
+      "durationMs": 38.08699999999999
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification checks the admitted source-free policy when residuals are allowed=true",
+      "status": "passed",
+      "durationMs": 299.7971
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification checks the admitted source-free policy when residuals are allowed=false",
+      "status": "passed",
+      "durationMs": 189.80259999999998
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification accepts candidate after recalculation, retaining null parent/source-free and pending global checks",
+      "status": "passed",
+      "durationMs": 206.9310999999998
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification accepts multiPredecessor after recalculation, retaining null parent/source-free and pending global checks",
+      "status": "passed",
+      "durationMs": 199.47069999999985
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects structurally plausible spatiallyUnrelated predecessor",
+      "status": "passed",
+      "durationMs": 204.53740000000016
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects structurally plausible lineContactOnly predecessor",
+      "status": "passed",
+      "durationMs": 213.56870000000026
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects an omitted positive-area predecessor even when declared seed closure is consistent",
+      "status": "passed",
+      "durationMs": 267.7683000000002
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects forged identity",
+      "status": "passed",
+      "durationMs": 229.38920000000007
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects forged seed",
+      "status": "passed",
+      "durationMs": 280.0603000000001
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects forged state",
+      "status": "passed",
+      "durationMs": 265.1716000000001
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects forged source",
+      "status": "passed",
+      "durationMs": 267.8633
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects forged adjacency",
+      "status": "passed",
+      "durationMs": 272.4752000000003
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects forged edge",
+      "status": "passed",
+      "durationMs": 196.20859999999993
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects forged length",
+      "status": "passed",
+      "durationMs": 204.20200000000023
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects forged accounting",
+      "status": "passed",
+      "durationMs": 197.70679999999993
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects forged policy",
+      "status": "passed",
+      "durationMs": 200.10539999999946
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects forged ledger",
+      "status": "passed",
+      "durationMs": 198.9958999999999
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects pin input",
+      "status": "passed",
+      "durationMs": 126.29010000000017
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects missing input",
+      "status": "passed",
+      "durationMs": 137.33939999999984
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects wrong-country input",
+      "status": "passed",
+      "durationMs": 114.77180000000044
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects adapter input",
+      "status": "passed",
+      "durationMs": 207.0616999999993
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects stale input",
+      "status": "passed",
+      "durationMs": 161.64550000000054
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects during input",
+      "status": "passed",
+      "durationMs": 212.48750000000018
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects non-target input",
+      "status": "passed",
+      "durationMs": 160.57579999999962
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects fine input",
+      "status": "passed",
+      "durationMs": 294.83889999999974
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects boundary input",
+      "status": "passed",
+      "durationMs": 282.2556999999997
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects invalid winding, self intersection, gaps, overlap and extra land",
+      "status": "passed",
+      "durationMs": 1110.4849999999997
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification rejects missing or unparseable pinned snapshot without issuing an identity-bearing success report",
+      "status": "passed",
+      "durationMs": 107.66029999999955
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "independent pinned candidate verification checks real paths and refuses a junction escaping the input root",
+      "status": "passed",
+      "durationMs": 108.75650000000132
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "Prompt21 geometry handoff sub-contract reuses actual capture/check and independently replays a complete report",
+      "status": "passed",
+      "durationMs": 2226.694300000001
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "Prompt21 geometry handoff sub-contract rejects country handoff",
+      "status": "passed",
+      "durationMs": 1599.548999999999
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "Prompt21 geometry handoff sub-contract rejects missing-marker handoff",
+      "status": "passed",
+      "durationMs": 1603.8649000000005
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "Prompt21 geometry handoff sub-contract rejects forged-report handoff",
+      "status": "passed",
+      "durationMs": 1699.8356999999996
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "Prompt21 geometry handoff sub-contract rejects not-run handoff",
+      "status": "passed",
+      "durationMs": 3110.299500000001
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "Prompt21 geometry handoff sub-contract rejects missing-envelope handoff",
+      "status": "passed",
+      "durationMs": 3323.799500000001
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "Prompt21 geometry handoff sub-contract rejects promotion handoff",
+      "status": "passed",
+      "durationMs": 2055.340799999998
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "Prompt21 geometry handoff sub-contract rejects code-pin handoff",
+      "status": "passed",
+      "durationMs": 1671.8222999999998
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "Prompt21 geometry handoff sub-contract rejects code-commit handoff",
+      "status": "passed",
+      "durationMs": 1875.861499999999
+    },
+    {
+      "file": "scripts/country-candidates/verify.test.ts",
+      "test": "Prompt21 geometry handoff sub-contract rejects stale handoff",
+      "status": "passed",
+      "durationMs": 1493.6885000000002
+    },
+    {
+      "file": "scripts/chn-2020/state-delivery-candidate.test.ts",
+      "test": "admits the actual candidate map bootstrap before activation, with exact public descriptor fields",
+      "status": "passed",
+      "durationMs": 928.5086
+    }
+  ]
+}

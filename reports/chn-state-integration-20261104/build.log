@@ -1,0 +1,288 @@
+▲ Next.js 16.3.0 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 27ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 15.1s
+  Running TypeScript ...
+  Finished TypeScript in 4.8s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/12) ...
+  Generating static pages using 15 workers (3/12) 
+  Generating static pages using 15 workers (6/12) 
+  Generating static pages using 15 workers (9/12) 
+✓ Generating static pages using 15 workers (12/12) in 466ms
+node : Turbopack build encountered 8 warnings:
+위치 줄:2 문자:141
++ ... PI_KEY=' '; node node_modules/next/dist/bin/next build *> '.tmp/chn-s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Turbopack build encountered 8 warnings::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+./src/lib/geography/production-geography.server.ts:45:32
+Warning: The file pattern (<dynamic> '/' <dynamic> | '/ROOT//' <dynamic> | <dynamic> | '/ROOT/' <dynamic>) matches 1857
+90 files in [project]/
+  [90m43 |[0m     [36masync[0m readArtifact(artifact) {
+  [90m44 |[0m       [36mif[0m (!artifactPath.test(artifact.path)) [36mthrow[0m [33mError[0m([32m'UNSAFE_GEOGRA
+PHY_PATH'[0m);
+[33m[1m>[0m [90m45 |[0m       [36mconst[0m bytes = [36mawait[0m read(path.join(root, artifact.path));
+  [90m   |[0m                                [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m46 |[0m       [36mif[0m (artifact.path.endsWith([32m'/manifest.json'[0m)) {
+  [90m47 |[0m         [36mconst[0m manifest = [33mJSON[0m.parse([36mnew[0m [33mTextDecoder[0m([32m'utf-8'[0
+m, {fatal: [36mtrue[0m}).decode(bytes));
+  [90m48 |[0m         [36mconst[0m directory = artifact.path.slice([35m0[0m, artifact.path.lastIndexOf([32m'/'[
+0m));
+
+Overly broad patterns can lead to build performance issues and over bundling.
+
+Import trace:
+  App Route:
+    ./src/lib/geography/production-geography.server.ts
+    ./src/lib/geography/state-province-region.server.ts
+    ./src/app/api/simulation/game/route.ts
+
+
+./src/lib/geography/production-geography.server.ts:45:27
+Warning: The file pattern (<dynamic> '/' <dynamic> | '/ROOT//' <dynamic> | <dynamic> | '/ROOT/' <dynamic>) matches 7432
+4 files in [project]/
+  [90m43 |[0m     [36masync[0m readArtifact(artifact) {
+  [90m44 |[0m       [36mif[0m (!artifactPath.test(artifact.path)) [36mthrow[0m [33mError[0m([32m'UNSAFE_GEOGRA
+PHY_PATH'[0m);
+[33m[1m>[0m [90m45 |[0m       [36mconst[0m bytes = [36mawait[0m read(path.join(root, artifact.path));
+  [90m   |[0m                           [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m46 |[0m       [36mif[0m (artifact.path.endsWith([32m'/manifest.json'[0m)) {
+  [90m47 |[0m         [36mconst[0m manifest = [33mJSON[0m.parse([36mnew[0m [33mTextDecoder[0m([32m'utf-8'[0
+m, {fatal: [36mtrue[0m}).decode(bytes));
+  [90m48 |[0m         [36mconst[0m directory = artifact.path.slice([35m0[0m, artifact.path.lastIndexOf([32m'/'[
+0m));
+
+Overly broad patterns can lead to build performance issues and over bundling.
+
+Import trace:
+  App Route:
+    ./src/lib/geography/production-geography.server.ts
+    ./src/lib/geography/state-province-region.server.ts
+    ./src/app/api/simulation/game/route.ts
+
+
+./src/lib/simulation/server/operational-game-checkpoint.ts:108:33
+Warning: The file pattern (<dynamic> '/data/runtime/operational-game-checkpoints' | <dynamic> 'data/runtime/operational
+-game-checkpoints' | <dynamic>) matches 37162 files in [project]/
+  [90m106 |[0m   validate(data);[36mconst[0m graph = encode(data), payloadHash = sha([33mJSON[0m.stringify(graph)
+), by...
+  [90m107 |[0m   [36mconst[0m folder = path.resolve(workspace, [32m'data/runtime/operational-game-checkpoints'[0m
+), pa...
+[33m[1m>[0m [90m108 |[0m   [36mlet[0m ancestor = folder;[36mwhile[0m (!fs.existsSync(ancestor)) ancestor = pat
+h.dirname(ancestor);
+  [90m    |[0m                                 [33m[1m^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m109 |[0m   [36mconst[0m ancestorRelative = path.relative(fs.realpathSync(parent), fs.realpathSync(ancesto...
+  [90m110 |[0m   fs.mkdirSync(folder, {recursive: [36mtrue[0m, mode: [35m0o700[0m});[36mconst[0m relative = pat
+h.relative(fs....
+  [90m111 |[0m   [36mconst[0m file = path.join(folder, [32m`[0m${payloadHash[32m}.json.gz`[0m), temporary = [3
+2m`[0m${file[32m}.[0m${random...
+
+Overly broad patterns can lead to build performance issues and over bundling.
+
+Import traces:
+  #1 [App Route]:
+    ./src/lib/simulation/server/operational-game-checkpoint.ts
+    ./src/lib/simulation/server/operational-game.server.ts
+    ./src/app/api/simulation/turn/route.ts
+
+  #2 [App Route]:
+    ./src/lib/simulation/server/operational-game-checkpoint.ts
+    ./src/lib/geography/production-geography.server.ts
+    ./src/lib/geography/state-province-region.server.ts
+    ./src/app/api/simulation/game/route.ts
+
+
+./src/lib/simulation/server/operational-game-checkpoint.ts:109:67
+Warning: The file pattern (<dynamic> '/data/runtime/operational-game-checkpoints' | <dynamic> 'data/runtime/operational
+-game-checkpoints' | <dynamic>) matches 37162 files in [project]/
+  [90m107 |[0m ...pace, [32m'data/runtime/operational-game-checkpoints'[0m), parent = path.resolve(workspace);
+  [90m108 |[0m ...existsSync(ancestor)) ancestor = path.dirname(ancestor);
+[33m[1m>[0m [90m109 |[0m ...ative(fs.realpathSync(parent), fs.realpathSync(ancestor));invalid(!ancestorRelative.st
+...
+  [90m    |[0m                                   [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m110 |[0m ...[36mtrue[0m, mode: [35m0o700[0m});[36mconst[0m relative = path.relative(fs.realpathSync(paren
+t), fs.realpat...
+  [90m111 |[0m ...{payloadHash[32m}.json.gz`[0m), temporary = [32m`[0m${file[32m}.[0m${randomUUID()[32m}.tmp`
+[0m;
+  [90m112 |[0m ...scriptor: number | [36mundefined[0m;[36mtry[0m {descriptor = fs.openSync(temporary, [32m'wx'[
+0m, [35m0o600[0m);fs....
+
+Overly broad patterns can lead to build performance issues and over bundling.
+
+Import traces:
+  #1 [App Route]:
+    ./src/lib/simulation/server/operational-game-checkpoint.ts
+    ./src/lib/simulation/server/operational-game.server.ts
+    ./src/app/api/simulation/turn/route.ts
+
+  #2 [App Route]:
+    ./src/lib/simulation/server/operational-game-checkpoint.ts
+    ./src/lib/geography/production-geography.server.ts
+    ./src/lib/geography/state-province-region.server.ts
+    ./src/app/api/simulation/game/route.ts
+
+
+./src/lib/geography/production-geography.server.ts:45:27
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m43 |[0m     [36masync[0m readArtifact(artifact) {
+  [90m44 |[0m       [36mif[0m (!artifactPath.test(artifact.path)) [36mthrow[0m [33mError[0m([32m'UNSAFE_GEOGRA
+PHY_PATH'[0m);
+[33m[1m>[0m [90m45 |[0m       [36mconst[0m bytes = [36mawait[0m read(path.join(root, artifact.path));
+  [90m   |[0m                           [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m46 |[0m       [36mif[0m (artifact.path.endsWith([32m'/manifest.json'[0m)) {
+  [90m47 |[0m         [36mconst[0m manifest = [33mJSON[0m.parse([36mnew[0m [33mTextDecoder[0m([32m'utf-8'[0
+m, {fatal: [36mtrue[0m}).decode(bytes));
+  [90m48 |[0m         [36mconst[0m directory = artifact.path.slice([35m0[0m, artifact.path.lastIndexOf([32m'/'[
+0m));
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output
+.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the
+ server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.readFile(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import trace:
+  App Route:
+    ./src/lib/geography/production-geography.server.ts
+    ./src/lib/geography/state-province-region.server.ts
+    ./src/app/api/simulation/game/route.ts
+
+
+./src/lib/geography/production-geography.server.ts:45:32
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m43 |[0m     [36masync[0m readArtifact(artifact) {
+  [90m44 |[0m       [36mif[0m (!artifactPath.test(artifact.path)) [36mthrow[0m [33mError[0m([32m'UNSAFE_GEOGRA
+PHY_PATH'[0m);
+[33m[1m>[0m [90m45 |[0m       [36mconst[0m bytes = [36mawait[0m read(path.join(root, artifact.path));
+  [90m   |[0m                                [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m46 |[0m       [36mif[0m (artifact.path.endsWith([32m'/manifest.json'[0m)) {
+  [90m47 |[0m         [36mconst[0m manifest = [33mJSON[0m.parse([36mnew[0m [33mTextDecoder[0m([32m'utf-8'[0
+m, {fatal: [36mtrue[0m}).decode(bytes));
+  [90m48 |[0m         [36mconst[0m directory = artifact.path.slice([35m0[0m, artifact.path.lastIndexOf([32m'/'[
+0m));
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output
+.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the
+ server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /api/local-maintenance/operational-games/checkpoint
+├ ƒ /api/simulation/game
+├ ƒ /api/simulation/turn
+├ ƒ /api/world/catalog
+├ ƒ /api/world/catalog/operational
+├ ƒ /api/world/catalog/operational/cells
+├ ƒ /api/world/catalog/operational/map
+├ ƒ /api/world/labels
+├ ƒ /api/world/regions
+├ ƒ /data/territory-catalog/[version]/[...asset]
+└ ƒ /game
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import trace:
+  App Route:
+    ./src/lib/geography/production-geography.server.ts
+    ./src/lib/geography/state-province-region.server.ts
+    ./src/app/api/simulation/game/route.ts
+
+
+./src/lib/simulation/server/operational-game-checkpoint.ts:108:33
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m106 |[0m   validate(data);[36mconst[0m graph = encode(data), payloadHash = sha([33mJSON[0m.stringify(graph)
+), by...
+  [90m107 |[0m   [36mconst[0m folder = path.resolve(workspace, [32m'data/runtime/operational-game-checkpoints'[0m
+), pa...
+[33m[1m>[0m [90m108 |[0m   [36mlet[0m ancestor = folder;[36mwhile[0m (!fs.existsSync(ancestor)) ancestor = pat
+h.dirname(ancestor);
+  [90m    |[0m                                 [33m[1m^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m109 |[0m   [36mconst[0m ancestorRelative = path.relative(fs.realpathSync(parent), fs.realpathSync(ancesto...
+  [90m110 |[0m   fs.mkdirSync(folder, {recursive: [36mtrue[0m, mode: [35m0o700[0m});[36mconst[0m relative = pat
+h.relative(fs....
+  [90m111 |[0m   [36mconst[0m file = path.join(folder, [32m`[0m${payloadHash[32m}.json.gz`[0m), temporary = [3
+2m`[0m${file[32m}.[0m${random...
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output
+.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the
+ server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.existsSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./src/lib/simulation/server/operational-game-checkpoint.ts
+    ./src/lib/simulation/server/operational-game.server.ts
+    ./src/app/api/simulation/turn/route.ts
+
+  #2 [App Route]:
+    ./src/lib/simulation/server/operational-game-checkpoint.ts
+    ./src/lib/geography/production-geography.server.ts
+    ./src/lib/geography/state-province-region.server.ts
+    ./src/app/api/simulation/game/route.ts
+
+
+./src/lib/simulation/server/operational-game-checkpoint.ts:109:67
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m107 |[0m ...pace, [32m'data/runtime/operational-game-checkpoints'[0m), parent = path.resolve(workspace);
+  [90m108 |[0m ...existsSync(ancestor)) ancestor = path.dirname(ancestor);
+[33m[1m>[0m [90m109 |[0m ...ative(fs.realpathSync(parent), fs.realpathSync(ancestor));invalid(!ancestorRelative.st
+...
+  [90m    |[0m                                   [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m110 |[0m ...[36mtrue[0m, mode: [35m0o700[0m});[36mconst[0m relative = path.relative(fs.realpathSync(paren
+t), fs.realpat...
+  [90m111 |[0m ...{payloadHash[32m}.json.gz`[0m), temporary = [32m`[0m${file[32m}.[0m${randomUUID()[32m}.tmp`
+[0m;
+  [90m112 |[0m ...scriptor: number | [36mundefined[0m;[36mtry[0m {descriptor = fs.openSync(temporary, [32m'wx'[
+0m, [35m0o600[0m);fs....
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output
+.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the
+ server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.realpathSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./src/lib/simulation/server/operational-game-checkpoint.ts
+    ./src/lib/simulation/server/operational-game.server.ts
+    ./src/app/api/simulation/turn/route.ts
+
+  #2 [App Route]:
+    ./src/lib/simulation/server/operational-game-checkpoint.ts
+    ./src/lib/geography/production-geography.server.ts
+    ./src/lib/geography/state-province-region.server.ts
+    ./src/app/api/simulation/game/route.ts
+
+

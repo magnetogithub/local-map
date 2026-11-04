@@ -1,0 +1,803 @@
+{
+  "schemaVersion": "chn-2020-play-performance-v1",
+  "phase": "state-integration-before-north-20261104",
+  "pass": true,
+  "pointer": {
+    "path": "data/runtime/operational-catalog/current.json",
+    "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609",
+    "byteLength": 251,
+    "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+    "root": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee",
+    "index": {
+      "sha256": "184de11efa21ffaaaa80afdd0105e06716508eb170e75e0fe16596d24c9bb480",
+      "byteLength": 757545
+    }
+  },
+  "code": [
+    {
+      "path": "scripts/chn-2020/verify-play-performance.test.ts",
+      "sha256": "bd95d65895af5d4a5c896484c98346fc08e3e8d636ea0a81ad041ddb0b80636d",
+      "byteLength": 23411
+    },
+    {
+      "path": "src/lib/world/operational-catalog.server.ts",
+      "sha256": "f60600c11d5677f9b818aeb7bfb35221c566f8b3cd82b48a091f6b86eac95f7f",
+      "byteLength": 15907
+    },
+    {
+      "path": "src/lib/world/operational-game.server.ts",
+      "sha256": "be76fcbde3c2e8f69958a9306d2c34fae82d9bca4de0130165a150f623f3fa9e",
+      "byteLength": 3492
+    },
+    {
+      "path": "src/lib/simulation/operational-frontier-policy.ts",
+      "sha256": "f9dcb2b854cc0346188abb46fe871d441b5db6d00236eed79bad7cfeb821bc35",
+      "byteLength": 465
+    },
+    {
+      "path": "src/lib/simulation/operational-frontier.server.ts",
+      "sha256": "0c6701d9bb1e44f6d9e77187b4c5235ef5c9ba8684ed109490a29682ed57049f",
+      "byteLength": 13984
+    },
+    {
+      "path": "src/lib/simulation/catalog-turn-plan.ts",
+      "sha256": "19b628c57da4f6e8b4130ee73d20920979ae4c560b8f975887c4ae4c4d17f88d",
+      "byteLength": 13892
+    },
+    {
+      "path": "src/lib/simulation/catalog-runtime.ts",
+      "sha256": "185e3286477626529a833ec1b3a146218496332929e581fec70eee5816caeaad",
+      "byteLength": 9022
+    }
+  ],
+  "conditions": {
+    "mode": "Vitest Node production runtime; fresh process module caches for cold, same process immutable metadata cache for warm",
+    "osPageCache": "not flushed",
+    "player": "CHN/PRK",
+    "scenario": "2020-01-01 to 2020-01-02",
+    "requests": {
+      "CHNtoPRK": {
+        "extent": "near",
+        "direction": null
+      },
+      "PRKtoCHN": {
+        "extent": "near",
+        "direction": "north"
+      }
+    },
+    "viewport": null,
+    "browserMeasurement": "separate root-owned browser evidence",
+    "externalAiCalls": 0
+  },
+  "counts": {
+    "countries": 247,
+    "cells": 8004,
+    "edges": 26272,
+    "administrativeParents": 4231,
+    "previousParents": 4231
+  },
+  "countryCells": {
+    "CHN": 3319,
+    "PRK": 194,
+    "KOR": 322
+  },
+  "initialization": {
+    "catalogColdMs": 26.474599999999782,
+    "chnMetadataColdMs": 5.8836999999998625,
+    "chnMetadataWarmMs": 0.01710000000002765,
+    "newGameColdMs": 1289.127,
+    "newGameWarmMs": [
+      0.09389999999984866,
+      0.06849999999985812,
+      0.06880000000001019,
+      0.06970000000001164,
+      0.19219999999995707
+    ],
+    "regionsColdMs": 57.58050000000003
+  },
+  "bytes": {
+    "artifactIndex": 757545,
+    "metadata": 785146,
+    "detail": 79107790,
+    "tiles": 19978240,
+    "overviewZ0": 831455,
+    "overviewZ2": 1686145,
+    "total": 108945219,
+    "adjacencyDecoded": 235890
+  },
+  "memory": {
+    "before": {
+      "rss": 88879104,
+      "heapTotal": 57008128,
+      "heapUsed": 31310040,
+      "external": 2860145,
+      "arrayBuffers": 230054
+    },
+    "afterInitialization": {
+      "rss": 299044864,
+      "heapTotal": 188964864,
+      "heapUsed": 112120232,
+      "external": 52152087,
+      "arrayBuffers": 27542527
+    },
+    "afterTurns": {
+      "rss": 371458048,
+      "heapTotal": 281718784,
+      "heapUsed": 175461080,
+      "external": 30315699,
+      "arrayBuffers": 3831625
+    }
+  },
+  "gameplay": [
+    {
+      "actor": "CHN",
+      "target": "PRK",
+      "direction": null,
+      "pass": true,
+      "first": {
+        "ids": [
+          "territory:catalog:e168c8ca9cf5906fa556ba032c570957e92c8979746054b9dc687b9565892d29"
+        ],
+        "metrics": {
+          "count": 1,
+          "areaKm2": 1695.2306113685627,
+          "maximumGraphDepthKm": 7.240346541375061,
+          "maximumForwardDepthKm": 3.950332598381271,
+          "maximumLateralKm": 6.069377158582811,
+          "maximumCellDiameterKm": 89.05975967345964
+        },
+        "frontier": {
+          "kind": "land-border",
+          "cellId": "territory:catalog:e168c8ca9cf5906fa556ba032c570957e92c8979746054b9dc687b9565892d29",
+          "supportCellId": "territory:catalog:49769e19ba4ea0c0c1be7571757718a7ef8073088ba689bc0544dd580de0676f",
+          "edgeOrdinal": 12153
+        },
+        "ms": 137.48799999999983
+      },
+      "warmSelectionMs": [
+        2.8168000000000575,
+        2.1406999999999243,
+        2.5803000000000793,
+        1.5893000000000939,
+        1.570299999999861
+      ],
+      "followup": {
+        "ids": [
+          "territory:catalog:3272802ad27de1f7344a009a1ad333d20d67721a8ec769862f23c7f9b867975f"
+        ],
+        "metrics": {
+          "count": 1,
+          "areaKm2": 1894.9140083993673,
+          "maximumGraphDepthKm": 28.309123700576727,
+          "maximumForwardDepthKm": 24.027447564932704,
+          "maximumLateralKm": 14.966866999087314,
+          "maximumCellDiameterKm": 99.16416247496656
+        },
+        "frontier": {
+          "kind": "current-controller",
+          "cellId": "territory:catalog:3272802ad27de1f7344a009a1ad333d20d67721a8ec769862f23c7f9b867975f",
+          "supportCellId": "territory:catalog:e168c8ca9cf5906fa556ba032c570957e92c8979746054b9dc687b9565892d29",
+          "edgeOrdinal": 22439
+        },
+        "ms": 48.921800000000076
+      },
+      "limits": {
+        "depthKm": 36,
+        "widthKm": 36,
+        "maximumAreaKm2": 2800
+      },
+      "ownerControllerSeparated": true,
+      "staleRevisionRejected": true,
+      "staleCatalogRejected": true
+    },
+    {
+      "actor": "PRK",
+      "target": "CHN",
+      "direction": "north",
+      "pass": true,
+      "first": {
+        "ids": [
+          "territory:catalog:41d20387d29ca9ef827ff2674da96d6dc52dea69d6b8c20087ed28a1866a9ea5"
+        ],
+        "metrics": {
+          "count": 1,
+          "areaKm2": 779.581911574682,
+          "maximumGraphDepthKm": 16.526627741037007,
+          "maximumForwardDepthKm": 11.78194523712654,
+          "maximumLateralKm": 11.59418916764328,
+          "maximumCellDiameterKm": 56.66367877297908
+        },
+        "frontier": {
+          "kind": "land-border",
+          "cellId": "territory:catalog:41d20387d29ca9ef827ff2674da96d6dc52dea69d6b8c20087ed28a1866a9ea5",
+          "supportCellId": "territory:catalog:e865413db1e201a10a3a12bcc4f42f35fc12fdc2d5052570f11b64ad1839daf3",
+          "edgeOrdinal": 12154
+        },
+        "ms": 10.030999999999949
+      },
+      "warmSelectionMs": [
+        6.971199999999953,
+        10.576399999999921,
+        9.550200000000132,
+        7.720400000000154,
+        5.038900000000012
+      ],
+      "followup": {
+        "ids": [
+          "territory:catalog:8945fc930b2748c5a883eeb20ffd772370d186cbc6ab10d55e16667568654d45"
+        ],
+        "metrics": {
+          "count": 1,
+          "areaKm2": 1734.8470112138746,
+          "maximumGraphDepthKm": 22.162296055693275,
+          "maximumForwardDepthKm": 20.048328134727637,
+          "maximumLateralKm": 9.44531627696193,
+          "maximumCellDiameterKm": 86.89289273526848
+        },
+        "frontier": {
+          "kind": "current-controller",
+          "cellId": "territory:catalog:8945fc930b2748c5a883eeb20ffd772370d186cbc6ab10d55e16667568654d45",
+          "supportCellId": "territory:catalog:41d20387d29ca9ef827ff2674da96d6dc52dea69d6b8c20087ed28a1866a9ea5",
+          "edgeOrdinal": 3843
+        },
+        "ms": 119.61110000000008
+      },
+      "limits": {
+        "depthKm": 36,
+        "widthKm": 36,
+        "maximumAreaKm2": 2800
+      },
+      "ownerControllerSeparated": true,
+      "staleRevisionRejected": true,
+      "staleCatalogRejected": true
+    },
+    {
+      "actor": "KOR",
+      "target": "PRK",
+      "direction": null,
+      "pass": true,
+      "first": {
+        "ids": [
+          "territory:catalog:d8d84a9ec249d4e748a2715ea5b1e162e3a27683ee059c2fad2f58cc61dc867d"
+        ],
+        "metrics": {
+          "count": 1,
+          "areaKm2": 976.1545415033592,
+          "maximumGraphDepthKm": 26.391207904700302,
+          "maximumForwardDepthKm": 25.56694736341646,
+          "maximumLateralKm": 6.585706200634716,
+          "maximumCellDiameterKm": 64.40831621595648
+        },
+        "frontier": {
+          "kind": "land-border",
+          "cellId": "territory:catalog:d8d84a9ec249d4e748a2715ea5b1e162e3a27683ee059c2fad2f58cc61dc867d",
+          "supportCellId": "territory:catalog:729162b8e6648961fd3f034da3c0a240fb626ce91bc260dec146153de289afb2",
+          "edgeOrdinal": 18621
+        },
+        "ms": 26.076700000000073
+      },
+      "warmSelectionMs": [
+        2.26050000000032,
+        2.076300000000174,
+        1.998199999999997,
+        2.0027000000000044,
+        2.4003999999999905
+      ],
+      "followup": {
+        "ids": [
+          "territory:catalog:5e393aaf64d1b2a032f1db00046fc9a2c188077a2c4e6cf0b1540a232c6cb758"
+        ],
+        "metrics": {
+          "count": 1,
+          "areaKm2": 954.2926613370805,
+          "maximumGraphDepthKm": 13.738430162200327,
+          "maximumForwardDepthKm": 11.695048000813271,
+          "maximumLateralKm": 7.20047558613219,
+          "maximumCellDiameterKm": 72.67684181166261
+        },
+        "frontier": {
+          "kind": "current-controller",
+          "cellId": "territory:catalog:5e393aaf64d1b2a032f1db00046fc9a2c188077a2c4e6cf0b1540a232c6cb758",
+          "supportCellId": "territory:catalog:d8d84a9ec249d4e748a2715ea5b1e162e3a27683ee059c2fad2f58cc61dc867d",
+          "edgeOrdinal": 22252
+        },
+        "ms": 1.7249000000001615
+      },
+      "limits": {
+        "depthKm": 36,
+        "widthKm": 36,
+        "maximumAreaKm2": 2800
+      },
+      "ownerControllerSeparated": true,
+      "staleRevisionRejected": true,
+      "staleCatalogRejected": true
+    },
+    {
+      "actor": "PRK",
+      "target": "KOR",
+      "direction": null,
+      "pass": true,
+      "first": {
+        "ids": [
+          "territory:catalog:d99eb6693f2d434215efc95d5ee9a2a74c86e5a4e4bce92c22fe88331a4f7940"
+        ],
+        "metrics": {
+          "count": 1,
+          "areaKm2": 1011.520445103096,
+          "maximumGraphDepthKm": 19.610681618294965,
+          "maximumForwardDepthKm": 19.106145809810783,
+          "maximumLateralKm": 4.417701468382638,
+          "maximumCellDiameterKm": 54.820584710868225
+        },
+        "frontier": {
+          "kind": "land-border",
+          "cellId": "territory:catalog:d99eb6693f2d434215efc95d5ee9a2a74c86e5a4e4bce92c22fe88331a4f7940",
+          "supportCellId": "territory:catalog:5444ff78935a4bcfc82db908db9cccdf16781342b94b9153f11c9e44f1924bb6",
+          "edgeOrdinal": 18625
+        },
+        "ms": 2.3398999999999432
+      },
+      "warmSelectionMs": [
+        2.0695999999998094,
+        10.756400000000212,
+        1.922399999999925,
+        1.7638999999999214,
+        2.0484999999998763
+      ],
+      "followup": {
+        "ids": [
+          "territory:catalog:9e81fcb0bcb2da0183204d6189ed96fc0a3086c31cf9eef9a2770b63bf8d08b2"
+        ],
+        "metrics": {
+          "count": 1,
+          "areaKm2": 1125.6158082020477,
+          "maximumGraphDepthKm": 21.37458485200617,
+          "maximumForwardDepthKm": 18.23040017641597,
+          "maximumLateralKm": 11.14496866444595,
+          "maximumCellDiameterKm": 64.87880857416815
+        },
+        "frontier": {
+          "kind": "current-controller",
+          "cellId": "territory:catalog:9e81fcb0bcb2da0183204d6189ed96fc0a3086c31cf9eef9a2770b63bf8d08b2",
+          "supportCellId": "territory:catalog:d99eb6693f2d434215efc95d5ee9a2a74c86e5a4e4bce92c22fe88331a4f7940",
+          "edgeOrdinal": 18428
+        },
+        "ms": 26.863600000000133
+      },
+      "limits": {
+        "depthKm": 36,
+        "widthKm": 36,
+        "maximumAreaKm2": 2800
+      },
+      "ownerControllerSeparated": true,
+      "staleRevisionRejected": true,
+      "staleCatalogRejected": true
+    }
+  ],
+  "turns": [
+    {
+      "actor": "CHN",
+      "target": "PRK",
+      "direction": null,
+      "actionText": "PRK 접경 인근을 점령한다",
+      "pass": true,
+      "scriptedCalls": 2,
+      "externalAiCalls": 0,
+      "contextMs": 8.400000000000091,
+      "contextBytes": 149435,
+      "providerMs": 23.77619999999979,
+      "planMs": 223.67930000000024,
+      "commitMs": 8.473199999999906,
+      "followupAfterActualCommit": {
+        "ms": 2.5642000000002554,
+        "ids": [
+          "territory:catalog:3272802ad27de1f7344a009a1ad333d20d67721a8ec769862f23c7f9b867975f"
+        ],
+        "metrics": {
+          "count": 1,
+          "areaKm2": 1894.9140083993673,
+          "maximumGraphDepthKm": 28.309123700576727,
+          "maximumForwardDepthKm": 24.027447564932704,
+          "maximumLateralKm": 14.966866999087314,
+          "maximumCellDiameterKm": 99.16416247496656
+        },
+        "frontier": {
+          "kind": "current-controller",
+          "cellId": "territory:catalog:3272802ad27de1f7344a009a1ad333d20d67721a8ec769862f23c7f9b867975f",
+          "supportCellId": "territory:catalog:e168c8ca9cf5906fa556ba032c570957e92c8979746054b9dc687b9565892d29",
+          "edgeOrdinal": 22439
+        },
+        "limits": {
+          "depthKm": 36,
+          "widthKm": 36,
+          "maximumAreaKm2": 2800
+        }
+      },
+      "secondActualTurn": {
+        "pass": true,
+        "actionText": "PRK 기점령지와 연결된 다음 접경을 점령한다",
+        "baseWorldRevision": 1,
+        "committedWorldRevision": 2,
+        "contextMs": 5.448100000000068,
+        "providerMs": 11.079200000000128,
+        "planMs": 40.86449999999968,
+        "commitMs": 5.005400000000009,
+        "scriptedCalls": 2,
+        "changedIds": [
+          "territory:catalog:3272802ad27de1f7344a009a1ad333d20d67721a8ec769862f23c7f9b867975f"
+        ],
+        "atomicNotifications": 1,
+        "initialAuthorityUnchanged": true,
+        "priorCapturedCellsRetained": true,
+        "toolOutputs": [
+          {
+            "ok": true,
+            "data": {
+              "ok": true,
+              "catalogRef": {
+                "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+                "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+                "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+                "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+                "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+              },
+              "baseWorldRevision": 1,
+              "actorCountryId": "CHN",
+              "targetCountryId": "PRK",
+              "operation": "occupy",
+              "frontier": {
+                "kind": "current-controller",
+                "cellId": "territory:catalog:3272802ad27de1f7344a009a1ad333d20d67721a8ec769862f23c7f9b867975f",
+                "supportCellId": "territory:catalog:e168c8ca9cf5906fa556ba032c570957e92c8979746054b9dc687b9565892d29",
+                "edgeOrdinal": 22439
+              },
+              "metrics": {
+                "count": 1,
+                "areaKm2": 1894.9140083993673,
+                "maximumGraphDepthKm": 28.309123700576727,
+                "maximumForwardDepthKm": 24.027447564932704,
+                "maximumLateralKm": 14.966866999087314,
+                "maximumCellDiameterKm": 99.16416247496656
+              },
+              "limits": {
+                "depthKm": 36,
+                "widthKm": 36,
+                "maximumAreaKm2": 2800
+              },
+              "approximation": "Centroid great-circle graph distances in a local corridor anchored on an existing shared land edge. Whole cells can extend beyond the centroid limits by their diameter; this is not an exact geodesic band.",
+              "effectTarget": {
+                "territoryIds": [
+                  "territory:catalog:3272802ad27de1f7344a009a1ad333d20d67721a8ec769862f23c7f9b867975f"
+                ],
+                "regionRefs": null,
+                "frontierScope": {
+                  "catalogRef": {
+                    "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+                    "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+                    "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+                    "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+                    "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+                  },
+                  "baseWorldRevision": 1,
+                  "actorCountryId": "CHN",
+                  "targetCountryId": "PRK",
+                  "operation": "occupy",
+                  "extent": "near",
+                  "direction": null,
+                  "reference": null,
+                  "regionQuery": null,
+                  "cap": 512
+                }
+              },
+              "usage": "Copy the entire effectTarget unchanged into the matching territorial effect. Do not replace it with regionRefs, a subset, or additional IDs. This selection grants no authority."
+            }
+          }
+        ]
+      },
+      "warmTurnSamples": [
+        {
+          "planMs": 55.17009999999982,
+          "commitMs": 6.277700000000095
+        },
+        {
+          "planMs": 49.691299999999956,
+          "commitMs": 7.126699999999801
+        },
+        {
+          "planMs": 55.51900000000023,
+          "commitMs": 7.8752000000004045
+        },
+        {
+          "planMs": 55.28740000000016,
+          "commitMs": 10.048800000000028
+        },
+        {
+          "planMs": 34.270500000000084,
+          "commitMs": 4.114799999999832
+        }
+      ],
+      "changedCells": 1,
+      "authorityCells": 194,
+      "newGrantCap": 512,
+      "atomicNotifications": 1,
+      "undoRedo": true,
+      "staleCommitAtomic": true,
+      "toolOutputs": [
+        {
+          "ok": true,
+          "data": {
+            "ok": true,
+            "catalogRef": {
+              "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+              "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+              "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+              "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+              "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+            },
+            "baseWorldRevision": 0,
+            "actorCountryId": "CHN",
+            "targetCountryId": "PRK",
+            "operation": "occupy",
+            "frontier": {
+              "kind": "land-border",
+              "cellId": "territory:catalog:e168c8ca9cf5906fa556ba032c570957e92c8979746054b9dc687b9565892d29",
+              "supportCellId": "territory:catalog:49769e19ba4ea0c0c1be7571757718a7ef8073088ba689bc0544dd580de0676f",
+              "edgeOrdinal": 12153
+            },
+            "metrics": {
+              "count": 1,
+              "areaKm2": 1695.2306113685627,
+              "maximumGraphDepthKm": 7.240346541375061,
+              "maximumForwardDepthKm": 3.950332598381271,
+              "maximumLateralKm": 6.069377158582811,
+              "maximumCellDiameterKm": 89.05975967345964
+            },
+            "limits": {
+              "depthKm": 36,
+              "widthKm": 36,
+              "maximumAreaKm2": 2800
+            },
+            "approximation": "Centroid great-circle graph distances in a local corridor anchored on an existing shared land edge. Whole cells can extend beyond the centroid limits by their diameter; this is not an exact geodesic band.",
+            "effectTarget": {
+              "territoryIds": [
+                "territory:catalog:e168c8ca9cf5906fa556ba032c570957e92c8979746054b9dc687b9565892d29"
+              ],
+              "regionRefs": null,
+              "frontierScope": {
+                "catalogRef": {
+                  "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+                  "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+                  "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+                  "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+                  "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+                },
+                "baseWorldRevision": 0,
+                "actorCountryId": "CHN",
+                "targetCountryId": "PRK",
+                "operation": "occupy",
+                "extent": "near",
+                "direction": null,
+                "reference": null,
+                "regionQuery": null,
+                "cap": 512
+              }
+            },
+            "usage": "Copy the entire effectTarget unchanged into the matching territorial effect. Do not replace it with regionRefs, a subset, or additional IDs. This selection grants no authority."
+          }
+        }
+      ]
+    },
+    {
+      "actor": "PRK",
+      "target": "CHN",
+      "direction": "north",
+      "actionText": "CHN 북부 접경 인근을 점령한다",
+      "pass": true,
+      "scriptedCalls": 2,
+      "externalAiCalls": 0,
+      "contextMs": 8.261199999999917,
+      "contextBytes": 148161,
+      "providerMs": 33.39689999999973,
+      "planMs": 56.18379999999979,
+      "commitMs": 4.232699999999568,
+      "followupAfterActualCommit": {
+        "ms": 10.231200000000172,
+        "ids": [
+          "territory:catalog:8945fc930b2748c5a883eeb20ffd772370d186cbc6ab10d55e16667568654d45"
+        ],
+        "metrics": {
+          "count": 1,
+          "areaKm2": 1734.8470112138746,
+          "maximumGraphDepthKm": 22.162296055693275,
+          "maximumForwardDepthKm": 20.048328134727637,
+          "maximumLateralKm": 9.44531627696193,
+          "maximumCellDiameterKm": 86.89289273526848
+        },
+        "frontier": {
+          "kind": "current-controller",
+          "cellId": "territory:catalog:8945fc930b2748c5a883eeb20ffd772370d186cbc6ab10d55e16667568654d45",
+          "supportCellId": "territory:catalog:41d20387d29ca9ef827ff2674da96d6dc52dea69d6b8c20087ed28a1866a9ea5",
+          "edgeOrdinal": 3843
+        },
+        "limits": {
+          "depthKm": 36,
+          "widthKm": 36,
+          "maximumAreaKm2": 2800
+        }
+      },
+      "secondActualTurn": {
+        "pass": true,
+        "actionText": "CHN 북부 기점령지와 연결된 다음 접경을 점령한다",
+        "baseWorldRevision": 1,
+        "committedWorldRevision": 2,
+        "contextMs": 4.567200000000412,
+        "providerMs": 18.278299999999945,
+        "planMs": 35.21929999999975,
+        "commitMs": 3.153400000000147,
+        "scriptedCalls": 2,
+        "changedIds": [
+          "territory:catalog:8945fc930b2748c5a883eeb20ffd772370d186cbc6ab10d55e16667568654d45"
+        ],
+        "atomicNotifications": 1,
+        "initialAuthorityUnchanged": true,
+        "priorCapturedCellsRetained": true,
+        "toolOutputs": [
+          {
+            "ok": true,
+            "data": {
+              "ok": true,
+              "catalogRef": {
+                "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+                "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+                "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+                "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+                "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+              },
+              "baseWorldRevision": 1,
+              "actorCountryId": "PRK",
+              "targetCountryId": "CHN",
+              "operation": "occupy",
+              "frontier": {
+                "kind": "current-controller",
+                "cellId": "territory:catalog:8945fc930b2748c5a883eeb20ffd772370d186cbc6ab10d55e16667568654d45",
+                "supportCellId": "territory:catalog:41d20387d29ca9ef827ff2674da96d6dc52dea69d6b8c20087ed28a1866a9ea5",
+                "edgeOrdinal": 3843
+              },
+              "metrics": {
+                "count": 1,
+                "areaKm2": 1734.8470112138746,
+                "maximumGraphDepthKm": 22.162296055693275,
+                "maximumForwardDepthKm": 20.048328134727637,
+                "maximumLateralKm": 9.44531627696193,
+                "maximumCellDiameterKm": 86.89289273526848
+              },
+              "limits": {
+                "depthKm": 36,
+                "widthKm": 36,
+                "maximumAreaKm2": 2800
+              },
+              "approximation": "Centroid great-circle graph distances in a local corridor anchored on an existing shared land edge. Whole cells can extend beyond the centroid limits by their diameter; this is not an exact geodesic band.",
+              "effectTarget": {
+                "territoryIds": [
+                  "territory:catalog:8945fc930b2748c5a883eeb20ffd772370d186cbc6ab10d55e16667568654d45"
+                ],
+                "regionRefs": null,
+                "frontierScope": {
+                  "catalogRef": {
+                    "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+                    "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+                    "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+                    "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+                    "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+                  },
+                  "baseWorldRevision": 1,
+                  "actorCountryId": "PRK",
+                  "targetCountryId": "CHN",
+                  "operation": "occupy",
+                  "extent": "near",
+                  "direction": "north",
+                  "reference": null,
+                  "regionQuery": null,
+                  "cap": 512
+                }
+              },
+              "usage": "Copy the entire effectTarget unchanged into the matching territorial effect. Do not replace it with regionRefs, a subset, or additional IDs. This selection grants no authority."
+            }
+          }
+        ]
+      },
+      "warmTurnSamples": [
+        {
+          "planMs": 38.49069999999938,
+          "commitMs": 4.417099999999664
+        },
+        {
+          "planMs": 47.009399999999914,
+          "commitMs": 6.083499999999731
+        },
+        {
+          "planMs": 41.28870000000006,
+          "commitMs": 3.663900000000467
+        },
+        {
+          "planMs": 51.60860000000048,
+          "commitMs": 4.574200000000019
+        },
+        {
+          "planMs": 41.004799999999705,
+          "commitMs": 4.570300000000316
+        }
+      ],
+      "changedCells": 1,
+      "authorityCells": 2,
+      "newGrantCap": 512,
+      "atomicNotifications": 1,
+      "undoRedo": true,
+      "staleCommitAtomic": true,
+      "toolOutputs": [
+        {
+          "ok": true,
+          "data": {
+            "ok": true,
+            "catalogRef": {
+              "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+              "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+              "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+              "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+              "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+            },
+            "baseWorldRevision": 0,
+            "actorCountryId": "PRK",
+            "targetCountryId": "CHN",
+            "operation": "occupy",
+            "frontier": {
+              "kind": "land-border",
+              "cellId": "territory:catalog:41d20387d29ca9ef827ff2674da96d6dc52dea69d6b8c20087ed28a1866a9ea5",
+              "supportCellId": "territory:catalog:e865413db1e201a10a3a12bcc4f42f35fc12fdc2d5052570f11b64ad1839daf3",
+              "edgeOrdinal": 12154
+            },
+            "metrics": {
+              "count": 1,
+              "areaKm2": 779.581911574682,
+              "maximumGraphDepthKm": 16.526627741037007,
+              "maximumForwardDepthKm": 11.78194523712654,
+              "maximumLateralKm": 11.59418916764328,
+              "maximumCellDiameterKm": 56.66367877297908
+            },
+            "limits": {
+              "depthKm": 36,
+              "widthKm": 36,
+              "maximumAreaKm2": 2800
+            },
+            "approximation": "Centroid great-circle graph distances in a local corridor anchored on an existing shared land edge. Whole cells can extend beyond the centroid limits by their diameter; this is not an exact geodesic band.",
+            "effectTarget": {
+              "territoryIds": [
+                "territory:catalog:41d20387d29ca9ef827ff2674da96d6dc52dea69d6b8c20087ed28a1866a9ea5"
+              ],
+              "regionRefs": null,
+              "frontierScope": {
+                "catalogRef": {
+                  "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+                  "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+                  "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2",
+                  "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+                  "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json"
+                },
+                "baseWorldRevision": 0,
+                "actorCountryId": "PRK",
+                "targetCountryId": "CHN",
+                "operation": "occupy",
+                "extent": "near",
+                "direction": "north",
+                "reference": null,
+                "regionQuery": null,
+                "cap": 512
+              }
+            },
+            "usage": "Copy the entire effectTarget unchanged into the matching territorial effect. Do not replace it with regionRefs, a subset, or additional IDs. This selection grants no authority."
+          }
+        }
+      ]
+    }
+  ]
+}

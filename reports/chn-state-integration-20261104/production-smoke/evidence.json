@@ -1,0 +1,72 @@
+{
+  "task": "geography-production-smoke",
+  "status": "pass",
+  "externalAICalls": 0,
+  "expected": {
+    "cells": 8004,
+    "countries": 247
+  },
+  "catalogRef": {
+    "catalogVersion": "catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865",
+    "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+    "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594",
+    "renderArtifactRoot": "3e1076b3218f205b2e3aecdbd7d412fb72c6d653ba21d13779d49766b5310776",
+    "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865/manifest.json"
+  },
+  "metadataRef": {
+    "contentRoot": "87e35e086361762837a68e2e0df1629a1e11085a72406a0c4064eede978839f2",
+    "schemaVersion": "geography-metadata-ref-v1"
+  },
+  "phases": [
+    {
+      "phase": "production-api",
+      "cells": 8004,
+      "countries": 247,
+      "preparedGeography": {
+        "catalogRef": {
+          "catalogVersion": "catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865",
+          "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+          "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865/manifest.json",
+          "renderArtifactRoot": "3e1076b3218f205b2e3aecdbd7d412fb72c6d653ba21d13779d49766b5310776",
+          "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594"
+        },
+        "metadataRef": {
+          "contentRoot": "87e35e086361762837a68e2e0df1629a1e11085a72406a0c4064eede978839f2",
+          "schemaVersion": "geography-metadata-ref-v1"
+        }
+      },
+      "city": {
+        "totalMatches": 1,
+        "coverage": "partial"
+      },
+      "duplicate": {
+        "totalMatches": 6,
+        "ambiguous": true,
+        "truncated": true
+      },
+      "legacyCanonical": true,
+      "readOnlyRevisions": {
+        "simulationRevision": 0,
+        "worldRevision": 0
+      }
+    },
+    {
+      "phase": "existing-ui-boot-country-selection-map",
+      "player": "KOR",
+      "cells": 8004,
+      "countries": 247,
+      "mapStatus": "ready",
+      "screenshots": [
+        "setup.png",
+        "game-kor.png"
+      ]
+    }
+  ],
+  "browserErrors": [],
+  "requestFailures": [
+    {
+      "url": "http://127.0.0.1:50061/api/world/labels",
+      "error": "net::ERR_ABORTED"
+    }
+  ]
+}

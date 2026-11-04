@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "chn-state-integration-completion-v1",
+  "status": "complete",
+  "countryId": "CHN",
+  "catalogRef": {
+    "catalogVersion": "catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865",
+    "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+    "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594",
+    "renderArtifactRoot": "3e1076b3218f205b2e3aecdbd7d412fb72c6d653ba21d13779d49766b5310776",
+    "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865/manifest.json"
+  },
+  "metadataRef": {
+    "contentRoot": "87e35e086361762837a68e2e0df1629a1e11085a72406a0c4064eede978839f2",
+    "schemaVersion": "geography-metadata-ref-v1"
+  },
+  "activePointers": [
+    {
+      "path": "data/runtime/operational-catalog/current.json",
+      "sha256": "d80d397cc251c55579f4061bfd7aefefae599c3cb9f1c082730ceffe0cbe86b9",
+      "byteLength": 246
+    },
+    {
+      "path": "data/runtime/geography/current.json",
+      "sha256": "be195b008824594dff5edf27064e508511b56ee5fa37bd642e44bb4f86314fcd",
+      "byteLength": 846
+    }
+  ],
+  "generationCodeCommits": [
+    "fb366e3",
+    "a91b72e",
+    "d034139"
+  ],
+  "publicationCommit": "7a6b592",
+  "attributionContractCommit": "4052901",
+  "recordedAtHead": "40529011cb6a4c2b6ba1fb9555675730dfd233b0",
+  "artifacts": {
+    "membership": {
+      "byteLength": 5779009,
+      "path": "data/derived/chn-2020/state-integration-membership-4b59313ed03d26aa28f9/membership.json",
+      "sha256": "4b59313ed03d26aa28f9509372ed5eb41a9bf07c9c2e1b7ef2fe87b26d8e7ded"
+    },
+    "stateGeometry": {
+      "byteLength": 7708143,
+      "path": "data/derived/chn-2020/state-integration-state-unions-b7fced5c4d4463f8b667/states.geojson",
+      "sha256": "b7fced5c4d4463f8b66731b76d86261174a5dddb74dda3e611de2496efae54d7"
+    },
+    "candidate": {
+      "byteLength": 169905552,
+      "path": "data/derived/chn-2020/state-integration-candidate-1bb6250ae14c007c8491/joined-world-input.json",
+      "sha256": "1bb6250ae14c007c84915d2bae7e579f7cc304445c19f6bc6a1ca0ca0af1d86a"
+    },
+    "catalogIndex": {
+      "path": "data/derived/prompt19/mixed-world-v2-c2ff4bccd087d9ecf865/artifact-index.json",
+      "sha256": "b604ab8c112534eab952f42877e8882d270f72f9a124d8905e7b0db984316730",
+      "byteLength": 758243
+    },
+    "geographyManifest": {
+      "path": "data/derived/geography/87e35e086361762837a68e2e0df1629a1e11085a72406a0c4064eede978839f2/manifest.json",
+      "sha256": "33dab2dde95b73b13ddb78c617ee04bb3062f22b58987ea3dfba8b5eee2131e9",
+      "byteLength": 1105
+    }
+  },
+  "counts": {
+    "outsideEnvelope": 14,
+    "parentStatus": {
+      "game-assigned": 1374,
+      "verified": 1945
+    },
+    "previouslyUnresolved": 1201,
+    "provinces": 3319,
+    "rawComponents": 3508,
+    "rawFeatures": 2864,
+    "sourceFree": 7,
+    "states": 31,
+    "nonTargetProvinces": 4685,
+    "unassignedCurrentChinaParents": 0
+  },
+  "evidence": [
+    {
+      "path": "reports/chn-state-integration-20261104/verification-6e02992c29d0d940c5d7.json",
+      "sha256": "6e02992c29d0d940c5d74e3aca295236ba0bd9055ca239ed811bc9dd10065272",
+      "byteLength": 6052
+    },
+    {
+      "path": "reports/chn-state-integration-20261104/delivery-baf8a721317b3f0b6b43.json",
+      "sha256": "baf8a721317b3f0b6b434618c4d1a829e21ba766dbadee16510330b8304a2364",
+      "byteLength": 2318
+    },
+    {
+      "path": "reports/chn-state-integration-20261104/outlines-1dd4f1e8d2c4476279be.json",
+      "sha256": "1dd4f1e8d2c4476279be3d37069e7d991d4f53dc01fa9bbb8a3fdbebc731e567",
+      "byteLength": 1007
+    },
+    {
+      "path": "reports/chn-state-integration-20261104/test-summary.json",
+      "sha256": "e3eca90d72d07ca0673704bb17d2f991f6160b36cde6b61f1bc52aa3bb5fda97",
+      "byteLength": 92173
+    },
+    {
+      "path": "reports/chn-state-integration-20261104/code-checks.json",
+      "sha256": "8bc423aa0123888e6cc36cfc99bb34ee8413eeab1f09c51d4890ca8b3d8fdda3",
+      "byteLength": 12287
+    },
+    {
+      "path": "reports/chn-state-integration-20261104/browser-after-retry4/verification.json",
+      "sha256": "4a9ed76b1761b79395c0f7e2bfeca2aab11fdc0b6c2d63b3b05fa7a72577a061",
+      "byteLength": 481573
+    },
+    {
+      "path": "reports/chn-state-integration-20261104/production-smoke/evidence.json",
+      "sha256": "9c9d8a14b2f31fcce067f4b8df3a1cc9b1827c5f155e6d2e2ad4c0772633523e",
+      "byteLength": 2358
+    },
+    {
+      "path": "reports/chn-state-integration-20261104/local-app.json",
+      "sha256": "a3f8891b009cc3f4db3b61a4cc8ca5200e6e507e36c31fe04fcd73df36b57d4f",
+      "byteLength": 647
+    }
+  ],
+  "report": {
+    "path": "reports/maintenance/chn-state-integration-20261104.md",
+    "sha256": "9af05c0eb51d08bc08b2fe5b3f79fc1f77844e850d4b4ce5138c7807d7d1d625",
+    "byteLength": 17324
+  },
+  "prompt23": {
+    "ready": true,
+    "condition": "Pin the new current catalog and metadata; preserve game-assigned membership and the unchanged source hierarchy as separate evidence. Global reassembly is not performed by this task."
+  },
+  "localApp": {
+    "pass": true,
+    "url": "http://127.0.0.1:3002",
+    "mode": "production",
+    "scriptedProvider": false,
+    "externalAICalls": 0,
+    "catalogRef": {
+      "catalogVersion": "catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865",
+      "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+      "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594",
+      "renderArtifactRoot": "3e1076b3218f205b2e3aecdbd7d412fb72c6d653ba21d13779d49766b5310776",
+      "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865/manifest.json"
+    },
+    "sessionCreatedAndClosed": true
+  },
+  "limitations": [
+    "Mixed 2017/2021 source vintage; no exact January-2020 administrative certification.",
+    "1374 province links are explicit gameplay allocations, not verified official administrative facts.",
+    "Exact shared-edge line payload is larger: about 11.84 MB versus 3.95 MB; performance measurements are cache/load dependent.",
+    "Existing saves keep their previous catalog reference; start a new game."
+  ]
+}

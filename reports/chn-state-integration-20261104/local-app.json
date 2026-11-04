@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "url": "http://127.0.0.1:3002",
+  "mode": "production",
+  "scriptedProvider": false,
+  "externalAICalls": 0,
+  "catalogRef": {
+    "catalogVersion": "catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865",
+    "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+    "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594",
+    "renderArtifactRoot": "3e1076b3218f205b2e3aecdbd7d412fb72c6d653ba21d13779d49766b5310776",
+    "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-c2ff4bccd087d9ecf865/manifest.json"
+  },
+  "sessionCreatedAndClosed": true
+}
