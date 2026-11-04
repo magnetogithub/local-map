@@ -17,6 +17,7 @@ import {registerCatalogTileProtocol, type CatalogFetch} from './catalog-vector-d
 import {createOperationalMapSources, OPERATIONAL_EXACT_CELL_SOURCE_ID, OPERATIONAL_EXACT_EDGE_SOURCE_ID} from './operational-map-sources';
 import {mapLibreFeatureTarget} from './render-feature-ref';
 import {assertAcceptedBoundaryDisplayLod, CHN_BOUNDARY_DISPLAY_LOD_IDENTITY} from './chn-boundary-display-lod.server';
+import {readIntegratedStateDelivery} from './integrated-state-delivery.server';
 
 const catalog = prepareOperationalCatalog(), ref = catalog.ref, base = `/data/territory-catalog/${ref.catalogVersion}/`;
 const requests: string[] = [];
@@ -140,8 +141,23 @@ describe('16-04 operational map transport', () => {
     const seen: string[] = [];
     const local = await fetchOperationalVectorDelivery(ref, isolatedFetch(seen));
     const bootstrap = local.bootstrap, macro = bootstrap.provincePresentationBoundaryOrdinals!;
-    expect(macro).toHaveLength(1001);
-    expect(bootstrap.microBoundaryLod!.edgeOrdinals).toHaveLength(7560);
+    const integrated = readIntegratedStateDelivery(catalog);
+    if (integrated) {
+      const expected: number[] = [], internal: number[] = [];
+      for (let n = 1; n <= catalog.descriptor.counts.edges; n++) {
+        const edge = catalog.edgeIncidence(n);
+        if (!edge.right) continue;
+        const a = catalog.cell(edge.left), b = catalog.cell(edge.right);
+        if (a.sourceCountryId !== 'CHN' || b.sourceCountryId !== 'CHN') continue;
+        internal.push(n); if (a.administrativeOrdinal !== b.administrativeOrdinal) expected.push(n);
+      }
+      expect(macro).toEqual(expected);
+      expect([...macro, ...bootstrap.microBoundaryLod!.edgeOrdinals].sort((a, b) => a - b)).toEqual(internal);
+    } else {
+      const historical = JSON.parse(fs.readFileSync(CHN_BOUNDARY_DISPLAY_LOD_IDENTITY.path, 'utf8'));
+      expect(macro).toEqual(historical.province.edgeOrdinals);
+      expect(bootstrap.microBoundaryLod!.edgeOrdinals).toEqual(historical.micro.edgeOrdinals);
+    }
     const micro = bootstrap.microBoundaryLod!.edgeOrdinals;
     expect([...micro]).toEqual([...new Set(micro)].sort((a, b) => a - b));
     expect(micro.every(n => n > 0 && n <= catalog.descriptor.counts.edges && !macro.includes(n))).toBe(true);
@@ -258,7 +274,7 @@ describe('16-04 operational map transport', () => {
     }));
     await expect(loadLod(local, kind)).rejects.toThrow('SHA-256');
     corrupt = false;
-    expect((await loadLod(local, kind)).features.length).toBe(kind === 'province' ? 1001 : 7560);
+    expect((await loadLod(local, kind)).features.length).toBe(kind === 'province' ? local.bootstrap.provincePresentationBoundaryOrdinals!.length : local.bootstrap.microBoundaryLod!.edgeOrdinals.length);
     expect(seen.filter(value => value === path)).toHaveLength(2);
   });
 

@@ -52,7 +52,7 @@ export function createGeographySnapshot(metadata: GeographyMetadata): GeographyS
     add({reference: reference({kind: 'province', id: province.provinceId}), sourceCountryId: province.sourceCountryId,
       names: province.names, stateId: province.stateId, parentStatus: province.parentStatus,
       precision: province.precision, geometryStatus: province.geometryStatus, coverage: null, knownProvinceCount: 1,
-      materialization: materialization(province.parentStatus === 'verified'),
+      materialization: materialization(province.parentStatus !== 'unassigned'),
     }, [province.provinceId]);
   }
   for (const state of metadata.states) {
@@ -66,7 +66,8 @@ export function createGeographySnapshot(metadata: GeographyMetadata): GeographyS
   for (const region of metadata.sourceRegions) {
     const parents = new Set(region.provinceIds.map(id => provinces.get(id)!.stateId));
     const stateId = parents.size === 1 ? [...parents][0] : null;
-    const parentStatus = parents.has(null) ? 'unassigned' : stateId === null ? 'not-applicable' : 'verified';
+    const parentStatus = parents.has(null) ? 'unassigned' : stateId === null ? 'not-applicable'
+      : region.provinceIds.some(id => provinces.get(id)?.parentStatus === 'game-assigned') ? 'game-assigned' : 'verified';
     add({reference: reference({kind: 'source-region', id: region.sourceRegionId}), sourceCountryId: region.sourceCountryId,
       names: region.names, stateId, parentStatus, precision: null, geometryStatus: null,
       coverage: region.coverage, knownProvinceCount: region.provinceIds.length,

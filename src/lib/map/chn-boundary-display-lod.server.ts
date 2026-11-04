@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import index from '../../../data/derived/chn-2020/internal-line-delivery-56b7e7dee436df260de7/delivery.json';
 import type {OperationalCatalog} from '../world/operational-catalog.server';
 import {assertWorldGeometryCatalogRefMatches} from '../world/world-geometry-catalog-ref';
+import {readIntegratedStateDelivery} from './integrated-state-delivery.server';
 
 export const CHN_BOUNDARY_DISPLAY_LOD_IDENTITY = Object.freeze({
   path: 'data/derived/chn-2020/internal-line-delivery-56b7e7dee436df260de7/delivery.json',
@@ -18,6 +19,19 @@ const payloads = new Map<string, Buffer>();
 
 /** A separate, proof-pinned presentation. No operational artifact or save changes. */
 export function loadCHNBoundaryDisplayLod(catalog: OperationalCatalog, provinceOrdinals: readonly number[], microOrdinals: readonly number[]) {
+  const integrated = readIntegratedStateDelivery(catalog);
+  if (integrated) {
+    for (const [entry, ordinals] of [[integrated.province, provinceOrdinals], [integrated.micro, microOrdinals]] as const) {
+      if (entry.edgeOrdinals.length !== ordinals.length || entry.edgeOrdinals.some((n, i) => n !== ordinals[i])) throw Error('INTEGRATED_STATE_BOUNDARY_INCIDENCE');
+    }
+    const descriptor = (entry: typeof integrated.province) => ({...entry, artifact: {...entry.artifact,
+      path: `/data/territory-catalog/${catalog.ref.catalogVersion}/${entry.artifact.path}`}});
+    return {provinceBoundaryLod: descriptor(integrated.province), microBoundaryLod: descriptor(integrated.micro),
+      asset: (file: string) => {
+        const entry = [integrated.province, integrated.micro].find(e => e.artifact.path === file);
+        return entry ? {identity: entry.artifact, bytes: catalog.readDeliveryAsset(file)} : null;
+      }};
+  }
   if (!accepted) {assertAcceptedBoundaryDisplayLod(index); accepted = true;}
   assertWorldGeometryCatalogRefMatches(index.catalogRef, catalog.ref);
   for (const [key, file] of [['metadata', 'metadata/countries/CHN.json.gz'], ['parents', 'metadata/parents.json.gz'],

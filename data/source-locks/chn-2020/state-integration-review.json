@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "chn-state-integration-review-v1",
+  "reviewDate": "2026-11-04",
+  "scenarioDate": "2020-01-01",
+  "policy": "Retain previously evidenced parents. New assignments are gameplay allocations, never an exact-2020 administrative certification. Agreement of pinned OSM ADM1, independently published Natural Earth ISO-identified polygons, source lineage and reviewed presentation supports whole-family allocation inside the unchanged CHN game envelope. Largest overlap is candidate evidence only. Explicit exceptions below override candidate ranking. No country classification changes.",
+  "licenses": [
+    {"source": "Existing geoBoundaries OSM county and historical ADM1 snapshots", "license": "ODbL-1.0", "evidence": "reports/chn-2020/source-decision.json", "status": "Keep original sources, notices, attribution and derivative database available under existing ODbL terms; no new polygon source adopted."},
+    {"source": "Existing Natural Earth Admin1 snapshot f1890d9f152c896d250a77557a5751a93d494776", "license": "public-domain", "url": "https://www.naturalearthdata.com/about/terms-of-use/", "role": "Independent location corroboration; low-resolution boundaries do not replace gameplay polygons."}
+  ],
+  "temporalLimitation": "Existing county metadata represents 2017 but records 2021 processing. Historical ADM1 represents 2017 and was published in 2020. Natural Earth is a pinned project snapshot, not exact 2020 law. Later official pages corroborate identity/history only. No unverified temporal boundary reconstruction.",
+  "references": [
+    {"id": "aksai", "publisher": "Gansu Provincial Government Office / Gansu Information Centre", "url": "https://www.gsei.com.cn/html/1275/2020-07-08/content-282769.html", "publicationDate": "2020-07-08", "observation": "Gansu government notice Gan Zheng Fa 2020 No.36 identifies Aksai Kazakh Autonomous County under Jiuquan. County identity and almost complete historical ADM1 coverage corroborate Gansu; the coarse Natural Earth Qinghai majority is rejected."},
+    {"id": "lunan", "publisher": "2019 Q3 trademark statistics, published by Yinchuan Administration for Market Regulation", "url": "https://scjg.yinchuan.gov.cn/zwgk/fdzdgknr/zscq/202009/P020200904547099569298.pdf", "publicationDate": "2020-09", "representedDate": "2019-09-15", "locator": "PDF page 2, Hebei / Tangshan / Lunan row", "observation": "The government-published 2019 table explicitly places Lunan under Tangshan in Hebei. Fixed source ID, almost complete historical Hebei polygon coverage and previous display corroborate the family; coarse Natural Earth Tianjin majority is rejected. Tangshan's own monthly PDF returned 405 and is not counted as read evidence."},
+    {"id": "sansha", "publisher": "PRC Ministry of Finance", "url": "https://www.mof.gov.cn/zhengwuxinxi/xinwenlianbo/hainancaizhengxinxilianbo/201307/t20130730_970652.htm", "publicationDate": "2013-07-30", "observation": "The Hainan finance bulletin records establishment of Sansha in 2012 and jurisdiction over the Paracel, Zhongsha and Spratly islands. Used only to group already CHN-classified Paracel land with Hainan; no claim about country sovereignty or acquisition of additional land."},
+    {"id": "guangxi-coast", "publisher": "Guangxi People's Government", "url": "https://www.gxzf.gov.cn/zt/jd/ymsjyhpxgxxpz_192284/zcwj/W020241018647165071378.pdf", "publicationDate": "2024-10", "observation": "Guangxi spatial plan identifies Beihai waters around Weizhou/Xieyang and Fangchenggang's Beilun estuary. Geographic corroboration only. Three source-free polygons at 107.96-108.08E,21.43-21.50N and 109.09-109.14E,21.02-21.07N are within the independently pinned Natural Earth Guangxi polygon; no administrative county identity is invented."},
+    {"id": "code-limitation", "publisher": "National Bureau of Statistics", "url": "https://www.stats.gov.cn/hd/lyzx/zxgk/202104/t20210401_1815920.html", "publicationDate": "2021-03-22", "observation": "2020 statistical codes refer to June 30, 2020. The county source has no code or OSM relation ID, so this table cannot certify a January-2020 source-ID crosswalk."}
+  ],
+  "familyExceptions": [
+    {"sourceFeatureId": "62558664B12288879225209", "stateId": "fine-macro:CHN:macro:CHN:CN-62", "referenceId": "aksai", "reason": "Official Jiuquan identity and historical ADM1/source lineage resolve the independent coarse-boundary conflict; retain the complete current game family."},
+    {"sourceFeatureId": "62558664B27418699179982", "stateId": "fine-macro:CHN:macro:CHN:CN-13", "referenceId": "lunan", "reason": "Tangshan identity, almost complete historical Hebei coverage and existing presentation corroborate all four current components. Natural Earth is too coarse at Tianjin/Hebei here."},
+    {"sourceFeatureId": "62558664B29410794950581", "stateId": "fine-macro:CHN:macro:CHN:CN-46", "referenceId": "sansha", "reason": "The source Xisha family and existing CHN Paracel components are grouped with Hainan. Natural Earth encodes the Paracels separately, not as a new game State."}
+  ],
+  "sourceFree": [
+    {"provinceId": "territory:catalog:0eceab47c872e01dc0a57c9d93c52c2ce77150c66870cd707f837a7375e7b9ee", "stateId": "fine-macro:CHN:macro:CHN:CN-46", "referenceId": "sansha", "location": "Paracel land, 111.600-111.610E / 16.524-16.534N"},
+    {"provinceId": "territory:catalog:1b8d081feb524a166657271dc6fd41dc1d881ec5365f01597100b3532fda4717", "stateId": "fine-macro:CHN:macro:CHN:CN-46", "referenceId": "sansha", "location": "Paracel land, 112.333-112.342E / 16.923-16.934N"},
+    {"provinceId": "territory:catalog:8e0bf7b3a41f31e4e8fc214ad1ed17672324bdfbee08ad4cd9c7cc66402a740b", "stateId": "fine-macro:CHN:macro:CHN:CN-46", "referenceId": "sansha", "location": "Paracel land, 111.678-111.682E / 16.578-16.582N"},
+    {"provinceId": "territory:catalog:e5c0e64f244d56a23d3ee76ac4c2cfc8c4f86e537da96c4d53798e71674c63ea", "stateId": "fine-macro:CHN:macro:CHN:CN-46", "referenceId": "sansha", "location": "Paracel land, 111.753-111.766E / 16.043-16.049N"},
+    {"provinceId": "territory:catalog:319a92b614f96bfc166568d8a46c09e2a4971abda5738d69e0e0a8ef302a640c", "stateId": "fine-macro:CHN:macro:CHN:CN-45", "referenceId": "guangxi-coast", "location": "Beilun estuary / Fangchenggang coast"},
+    {"provinceId": "territory:catalog:ae8ab27924929fad74b04d0eb6577b4dbb597cd5f4fda115b026db3501c389ed", "stateId": "fine-macro:CHN:macro:CHN:CN-45", "referenceId": "guangxi-coast", "location": "Beilun estuary / Fangchenggang coast"},
+    {"provinceId": "territory:catalog:c5fd5fe99079344edd1367f4f490406447ba4cd51157b393934132df75dbc13d", "stateId": "fine-macro:CHN:macro:CHN:CN-45", "referenceId": "guangxi-coast", "location": "Weizhou Island / Beihai coast"}
+  ],
+  "manualMergeResolution": {
+    "provinceId": "territory:catalog:931baa0ac0bdd543e1b491cf6515c1e8cb37fedaf6191ab993d16b49f5e29e8a",
+    "stateId": "fine-macro:CHN:macro:CHN:CN-13",
+    "evidence": "data/manual-map-corrections/tianjin-contained-cell-merge-20261103.json",
+    "reason": "Keep the user's Binhai detached-parcel-to-surrounding-Huanghua merge. Recipient's source is Hebei; donor's source is Tianjin. The explicit prior gameplay correction resolves the conflict in favor of the recipient. This entire merged polygon has a gameplay assignment, not a claim of homogeneous official ancestry. Both prior identities and seed lineage remain in the original merge report."
+  },
+  "rejectedAlternatives": ["Name-only matching", "Nearest State", "Unreviewed centroid/largest-overlap as official truth", "Separate display-only memberships", "Unlicensed official map polygon import", "Rewriting historical source hierarchy or proof hashes"]
+}

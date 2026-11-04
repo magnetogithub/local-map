@@ -120,7 +120,7 @@ export function validateGeographyMetadata(value: unknown, context: GeographyAdmi
     if (cell.sourceCountryId !== province.sourceCountryId || catalogCell?.sourceCountryId !== province.sourceCountryId) return geographyFailure('GEOGRAPHY_CATALOG', `provinces.${province.provinceId}`, 'Source country differs from catalog membership');
     const parent = context.administrativeParents[cell.administrativeOrdinal - 1];
     if (!parent || parent.sourceCountryId !== province.sourceCountryId) return geographyFailure('GEOGRAPHY_PARENT', `provinces.${province.provinceId}`, 'Invalid catalog parent ordinal');
-    if (province.parentStatus === 'verified') {
+    if (province.parentStatus !== 'unassigned') {
       const state = states.get(province.stateId);
       if (!state || state.sourceCountryId !== province.sourceCountryId || parent.kind !== 'administrative' || state.catalogParentKey !== parent.parentKey) return geographyFailure('GEOGRAPHY_PARENT', `provinces.${province.provinceId}.stateId`, 'Verified state conflicts with registered operational membership');
     } else if (parent.kind === 'administrative' && parentSources.has(parent.parentKey)) {
@@ -130,7 +130,7 @@ export function validateGeographyMetadata(value: unknown, context: GeographyAdmi
         (province.geometryStatus === 'source-free') !== (province.sources.length === 0) ||
         !province.sources.length && province.names.sourceName !== null ||
         !unique(province.sources.map(s => sourceKey(province.sourceCountryId, s))) || !evidenceDeclared(province.parentEvidence) ||
-        province.precision === 'residual' && (province.parentStatus !== 'unassigned' || province.sources.length > 0 || province.geometryStatus !== 'source-free')) {
+        province.precision === 'residual' && (province.parentStatus === 'verified' || province.sources.length > 0 || province.geometryStatus !== 'source-free')) {
       return geographyFailure('GEOGRAPHY_SOURCE', `provinces.${province.provinceId}`, 'Fine sources and source-free residual precision must be distinguished');
     }
     for (const source of province.sources) {

@@ -32,7 +32,7 @@ export function createCurrentGeographyMetadata(input: GeographyProducerInput) {
       names: data.names, precision: data.precision, geometryStatus: data.geometryStatus,
       sources: data.source ? [data.source] : [], evidence: data.evidence, parentEvidence: data.parentEvidence,
       ...(parent.kind === 'administrative'
-        ? {parentStatus: 'verified' as const, stateId: stateIdSchema.parse(parent.parentKey), unassignedReason: null}
+        ? {parentStatus: input.stateMembership?.rows.get(cell.id)?.parentStatus ?? 'verified' as const, stateId: stateIdSchema.parse(parent.parentKey), unassignedReason: null}
         : {parentStatus: 'unassigned' as const, stateId: null, unassignedReason: data.source ? 'Source hierarchy explicitly leaves the macro parent unconfirmed.' : 'Source-free game residual; no official state attribution.'})});
     if (data.source) {
       const id = createSourceRegionId(cell.sourceCountryId, data.source.sourceId, data.source.sourceFeatureId);
@@ -100,8 +100,8 @@ export function writeImmutable(file: string, bytes: Uint8Array) {
 /** Artifact identity covers gzip bytes; metadataRef still covers decoded canonical body. */
 export const encodeMetadataArtifact = (value: unknown) => gzipSync(geographyArtifactBytes(value), {level: 9});
 
-export function buildCurrentGeographyMetadata(root = process.cwd()) {
-  const input = readCurrentGeographyInput(root), result = createCurrentGeographyMetadata(input);
+export function buildCurrentGeographyMetadata(root = process.cwd(), pointerPath?: string) {
+  const input = readCurrentGeographyInput(root, pointerPath), result = createCurrentGeographyMetadata(input);
   const relative = `data/derived/geography/${result.metadata.metadataRef.contentRoot}`;
   const bytes = {metadata: encodeMetadataArtifact(result.metadata), admission: encodeMetadataArtifact(result.admission)};
   const manifest: GeographyManifest = geographyManifestSchema.parse({schemaVersion: 'state-province-manifest-v1', purpose: 'production',

@@ -7,7 +7,7 @@ import {isProvincePresentationBoundary} from './province-presentation.server';
 import {loadCHNBoundaryDisplayLod} from './chn-boundary-display-lod.server';
 
 // Only render transport is public. Admission, provenance and build artifacts stay local.
-const publicAsset = /^(?:(?:manifest|tile-index|detail-index)\.json|lod-coverage\.json\.gz|tiles\/[0-6]\/\d+\/\d+\.pbf\.gz|metadata\/(?:parents\.json\.gz|edge-incidence\.bin\.gz|countries\/[A-Z]{3}\.json\.gz)|detail\/(?:countries\/[A-Z]{3}\.geojson\.gz|cells\/[A-Z]{3}\/\d{4,}\.geojson\.gz|topology\/\d{3}\.json\.gz))$/;
+const publicAsset = /^(?:(?:manifest|tile-index|detail-index)\.json|lod-coverage\.json\.gz|tiles\/[0-6]\/\d+\/\d+\.pbf\.gz|metadata\/(?:parents\.json\.gz|edge-incidence\.bin\.gz|countries\/[A-Z]{3}\.json\.gz)|detail\/(?:(?:countries|states)\/[A-Z]{3}\.geojson\.gz|cells\/[A-Z]{3}\/\d{4,}\.geojson\.gz|topology\/\d{3}\.json\.gz))$/;
 export function prepareOperationalMapDelivery(catalog: OperationalCatalog = loadOperationalCatalog()) {
   const identity = (file: string) => ({...catalog.deliveryArtifact(file), path: `/data/territory-catalog/${catalog.ref.catalogVersion}/${file}`});
   // Classify immutable lineage once from small metadata and numeric incidence.

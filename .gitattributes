@@ -213,3 +213,7 @@ docs/development/country-candidate-incremental-v1.md text eol=lf
 docs/development/country-candidate-integration-handoff-v1.md text eol=lf
 reports/maintenance/prompt22-completion.md text eol=lf
 reports/maintenance/prompt22-review-20261104.md text eol=lf
+
+# CHN membership integration acceptance pins retain their exact bytes.
+reports/chn-state-integration-20261104/** -text
+src/lib/map/integrated-state-delivery.server.ts -text

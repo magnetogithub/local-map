@@ -59,6 +59,7 @@ const province = {
 };
 export const geographyProvinceSchema = z.discriminatedUnion('parentStatus', [
   z.strictObject({...province, parentStatus: z.literal('verified'), stateId: stateIdSchema, unassignedReason: z.null()}),
+  z.strictObject({...province, parentStatus: z.literal('game-assigned'), stateId: stateIdSchema, unassignedReason: z.null()}),
   z.strictObject({...province, parentStatus: z.literal('unassigned'), stateId: z.null(), unassignedReason: text}),
 ]);
 export const geographySourceRegionSchema = z.strictObject({

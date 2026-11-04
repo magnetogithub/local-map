@@ -24,6 +24,17 @@ function rejects(doc: GeographyMetadata, context: GeographyAdmissionContext, cod
 }
 
 describe('state/province geography v1 common contract', () => {
+  it('retains game-assigned quality and still rejects foreign or missing State membership', () => {
+    const f = createStateProvinceContractFixture(), changed = structuredClone(f.metadata);
+    changed.provinces[0] = {...changed.provinces[0], parentStatus: 'game-assigned', stateId: f.stateA, unassignedReason: null};
+    const accepted = reseal(changed);
+    expect(validateGeographyMetadata(accepted, f.context).ok).toBe(true);
+    expect(accepted.provinces[0].parentStatus).toBe('game-assigned');
+    changed.provinces[0] = {...changed.provinces[0], stateId: f.stateB};
+    rejects(reseal(changed), f.context, 'GEOGRAPHY_PARENT');
+    changed.provinces[0] = {...changed.provinces[0], stateId: stateIdSchema.parse('missing-state')};
+    rejects(reseal(changed), f.context, 'GEOGRAPHY_PARENT');
+  });
   it('admits fictional states, source groups, known and null parents without inventing coverage', () => {
     const f = createStateProvinceContractFixture();
     const result = validateGeographyMetadata(f.metadata, f.context, f.metadata.metadataRef);

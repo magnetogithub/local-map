@@ -85,7 +85,7 @@ export type GeographyPageRequest = z.infer<typeof geographyPageRequestSchema>;
 export type GeographySearchRequest = z.infer<typeof geographySearchRequestSchema>;
 export const geographySummarySchema = z.strictObject({
   reference: geographyReferenceSchema, sourceCountryId: geographyCountryIdSchema, names: geographyNamesSchema,
-  stateId: stateIdSchema.nullable(), parentStatus: z.enum(['verified', 'unassigned', 'not-applicable']),
+  stateId: stateIdSchema.nullable(), parentStatus: z.enum(['verified', 'game-assigned', 'unassigned', 'not-applicable']),
   precision: z.enum(['fine', 'coarse', 'residual']).nullable(), geometryStatus: z.enum(['source-exact', 'game-adjusted', 'source-free']).nullable(),
   coverage: geographyCoverageSchema.nullable(), knownProvinceCount: z.number().int().nonnegative(),
   materialization: z.strictObject({status: z.enum(['requires-validation', 'unsupported']), reason: z.string().min(1).max(512)}),

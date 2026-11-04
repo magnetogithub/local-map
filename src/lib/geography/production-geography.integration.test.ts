@@ -165,7 +165,8 @@ describe('20-08 production metadata, consumer and country handoff integration', 
     expect(snapshot.metadata.provinces.filter(p => p.stateId === null).map(p => p.provinceId).sort()).toEqual(expected.cells.filter(p => p.stateId === null).map(p => p.provinceId).sort());
     for (const p of snapshot.metadata.provinces.filter(p => p.sources.length === 0)) {
       expect(p.names.sourceName).toBeNull(); expect(p.names.displayBasis).toBe('derived');
-      expect(p.stateId).toBeNull(); expect(p.parentStatus).toBe('unassigned');
+      const admitted = expected.cells.find(c => c.provinceId === p.provinceId)!;
+      expect(p.stateId).toBe(admitted.stateId); expect(p.parentStatus).toBe(admitted.parentStatus);
     }
     expect(new Set(snapshot.metadata.provinces.map(p => p.precision))).toEqual(new Set(expected.cells.map(p => p.precision)));
   });

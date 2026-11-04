@@ -22,6 +22,7 @@ import {
 } from './contracts';
 import type {ReadCandidateBaseline, AssertCandidateBaselineCurrent, CandidateErrorCode} from './interfaces';
 import {acceptContainedCellMerge} from '../catalog-cell-merge-gate.mjs';
+import {acceptStateIntegration} from '../chn-2020/state-integration-gate.mjs';
 import {CANDIDATE_PRODUCER_CODE_PATHS} from './producer-code';
 import type {OperationalCell, OperationalAdministrativeParent} from '../../src/lib/world/operational-catalog';
 
@@ -59,13 +60,14 @@ const bundleSchema = z.object({schemaVersion: z.literal('prompt19-joined-world-i
   records: z.array(recordSchema).min(1), edges: z.array(edgeSchema), parents: parentsSchema,
   regionNames: z.record(z.string(), z.unknown()).optional(), report: z.record(z.string(), z.unknown())});
 const provenanceSchema = z.object({stage: z.enum(['19-02-C', 'fine-derived-macro', 'fine-national-coast-reconciled',
-  'fine-boundary-sliver-cleanup', 'fine-western-sector-complete', 'incremental-country-CHN', 'manual-contained-cell-merge']),
+  'fine-boundary-sliver-cleanup', 'fine-western-sector-complete', 'incremental-country-CHN', 'manual-contained-cell-merge', 'CHN-state-integration']),
   inputRoot: hash, inputs: z.array(pin).min(1), sourceLockArtifacts: z.array(countryPin),
   hierarchyArtifacts: z.array(countryPin), fineCountries: z.array(country).optional(),
   sourceLocks: z.array(z.object({countryId: country}).passthrough()).optional(),
   codeInputs: z.array(z.object({path: artifact.shape.path, sha256: hash, byteLength: count.optional()})),
   nationalBoundaryVerification: pin.nullable().optional(), incrementalVerification: pin.optional(),
   manualCellMerge: z.record(z.string(), z.unknown()).optional(), incremental: z.record(z.string(), z.unknown()).optional(),
+  stateIntegration: z.record(z.string(), z.unknown()).optional(),
 }).passthrough();
 
 export class CandidateBaselineError extends Error {
@@ -118,7 +120,7 @@ class Reader {
 
 // Pin the reader and its runtime schema/geometry dependencies, independently of historical producer code.
 export const BASELINE_READER_CODE_PATHS = [...new Set(['scripts/country-candidates/baseline.ts', 'scripts/country-candidates/contracts.ts',
-  'scripts/country-candidates/interfaces.ts', 'scripts/catalog-cell-merge-gate.mjs',
+  'scripts/country-candidates/interfaces.ts', 'scripts/catalog-cell-merge-gate.mjs', 'scripts/chn-2020/state-integration-gate.mjs',
   'scripts/prompt14-catalog-core.mjs', 'scripts/prompt14-boundary-arrangement.mjs',
   'scripts/prompt14-source-gate.mjs', 'scripts/prompt14-shared-topology.mjs', 'scripts/prompt14-exact-ring.mjs', 'scripts/prompt14-repair.mjs',
   'src/lib/geography/state-province-contract.ts', 'src/lib/geography/state-province-io.ts',
@@ -212,7 +214,14 @@ export const readCandidateBaseline: ReadCandidateBaseline = async ({workspaceRoo
   for (const p of provenance.inputs) reader.artifact(p);
   for (const p of provenance.codeInputs) addCode(p);
   // Use the existing read-only merge admission gate; no Python replay or generator is invoked.
-  if (provenance.stage === 'manual-contained-cell-merge') {
+  if (provenance.stage === 'CHN-state-integration') {
+    requireBaseline(provenance.stateIntegration && provenance.incrementalVerification &&
+      same(bundle.report.stateIntegration, provenance.stateIntegration), 'STATE_INTEGRATION_CHAIN');
+    acceptStateIntegration({bundle, inputBytes: canonicalBytes,
+      proofBytes: reader.read(provenance.incrementalVerification.path, provenance.incrementalVerification),
+      checkedPin: (p: GeographyArtifact) => reader.read(p.path, p), digest});
+    readInventory(reader, provenance.stateIntegration);
+  } else if (provenance.stage === 'manual-contained-cell-merge') {
     requireBaseline(provenance.manualCellMerge && provenance.incrementalVerification &&
       same(bundle.report.manualCellMerge, provenance.manualCellMerge), 'MANUAL_MERGE_CHAIN');
     acceptContainedCellMerge({bundle, inputBytes: canonicalBytes,

@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import index from '../../../data/derived/chn-2020/province-render-8b7fa995667410d4d2be/index.json';
 import type {OperationalCatalog} from '../world/operational-catalog.server';
 import {readProvincePresentation} from './province-presentation.server';
+import {readIntegratedStateDelivery} from './integrated-state-delivery.server';
 
 export const CHN_PROVINCE_PRESENTATION_IDENTITY = Object.freeze({
   path: 'data/derived/chn-2020/province-render-8b7fa995667410d4d2be/index.json',
@@ -18,6 +19,16 @@ export function assertAcceptedProvincePresentation(value: unknown) {
 }
 
 export function loadCHNProvincePresentation(catalog: OperationalCatalog) {
+  const integrated = readIntegratedStateDelivery(catalog);
+  if (integrated) {
+    const groups = new Map<number, string>();
+    for (const cell of catalog.loadCountry('CHN')) {
+      const parent = catalog.administrativeParents[cell.administrativeOrdinal - 1];
+      if (parent.kind !== 'administrative' || parent.sourceCountryId !== 'CHN') throw Error('INTEGRATED_STATE_PARENT');
+      groups.set(cell.ordinal, parent.parentKey);
+    }
+    return {groups, root: integrated.membership.sha256, boundaryOrdinals: Object.freeze(integrated.province.edgeOrdinals)};
+  }
   assertAcceptedProvincePresentation(index);
   for (const [key, file] of [['metadata', 'metadata/countries/CHN.json.gz'], ['parents', 'metadata/parents.json.gz'], ['incidence', 'metadata/edge-incidence.bin.gz']] as const) {
     const actual = catalog.deliveryArtifact(file), expected = index.inputs[key];

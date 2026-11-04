@@ -50,6 +50,29 @@ afterEach(() => {
 });
 
 describe('offline current catalog metadata producer', () => {
+  it('uses admitted game membership without rewriting the original unresolved source parent', () => {
+    const input = producerFixture(), cell = input.cells[2], parent = input.parents[0];
+    input.cells[2] = {...cell, administrativeOrdinal: parent.ordinal};
+    input.records.get(cell.id)!.administrativeParentKey = parent.parentKey;
+    input.features.get(cell.id)!.administrativeParentKey = parent.parentKey;
+    input.parents[0] = {...parent, count: parent.count + 1};
+    input.parents = input.parents.filter(p => p.ordinal !== cell.administrativeOrdinal);
+    // Restore dense ordinals for the small independent catalog view.
+    input.parents.forEach((p, i) => {
+      const oldOrdinal = p.ordinal;
+      input.parents[i] = {...p, ordinal: i + 1};
+      input.cells = input.cells.map(c => c.administrativeOrdinal === oldOrdinal ? {...c, administrativeOrdinal: i + 1} : c);
+    });
+    input.stateMembership = {artifact: input.bundle, rows: new Map([[cell.id, {provinceId: cell.id, stateId: parent.parentKey,
+      parentStatus: 'game-assigned', administrativeTruthClaim: false, evidence: [{artifact: input.bundle, locator: cell.id, method: 'fixture-reviewed-allocation'}]}]])};
+    const result = createCurrentGeographyMetadata(input);
+    expect(result.metadata.provinces[2]).toMatchObject({parentStatus: 'game-assigned', stateId: parent.parentKey, precision: 'fine'});
+    expect(input.features.get(cell.id)!.sourceParentId).toBeNull();
+    const bad = structuredClone(result.metadata);
+    bad.provinces[2] = {...bad.provinces[2], parentStatus: 'verified', stateId: bad.provinces[2].stateId!, unassignedReason: null};
+    const {metadataRef, ...body} = bad; void metadataRef;
+    expect(() => verifyProducerMetadata(sealGeographyMetadata(body), result.admission, input)).toThrow('VERIFY_PARENT');
+  });
   it('projects annotated source inventory pins to the exact shared artifact shape', () => {
     const pin = {...producerFixture().bundle, countryId: 'AAA'};
     expect(pinIdentity(pin)).toEqual({path: pin.path, sha256: pin.sha256, byteLength: pin.byteLength});

@@ -8,6 +8,7 @@ export type CurrentGeographyOracleInput = {
   descriptor: {countryOrder: readonly string[]}; cells: readonly OperationalCell[]; parents: readonly ProducerParent[];
   features: ReadonlyMap<string, Properties>; fineProfiles: ReadonlyMap<string, Profile>;
   coarse: GeographyProducerInput['coarse'];
+  stateMembership?: GeographyProducerInput['stateMembership'];
 };
 
 /** Observed partition for comparison with the independently adopted country profiles. */
@@ -55,7 +56,8 @@ export function deriveCurrentGeographyExpectations(input: CurrentGeographyOracle
       group.provinceIds.push(cell.id); groups.set(sourceRegionId, group);
     }
     return {provinceId: cell.id, sourceCountryId: cell.sourceCountryId, ordinal: cell.ordinal,
-      stateId: parent.kind === 'administrative' ? parent.parentKey : null, precision, source, sourceRegionId,
+      stateId: parent.kind === 'administrative' ? parent.parentKey : null,
+      parentStatus: input.stateMembership?.rows.get(cell.id)?.parentStatus ?? (parent.kind === 'administrative' ? 'verified' : 'unassigned'), precision, source, sourceRegionId,
       derivedDisplay: source === null || typeof originalName !== 'string' || !originalName.trim()};
   });
   if (new Set(cells.map(c => c.provinceId)).size !== cells.length || new Set(states.map(s => s.stateId)).size !== states.length) throw Error('ORACLE_DUPLICATE_ID');

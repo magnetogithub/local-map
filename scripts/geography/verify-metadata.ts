@@ -24,7 +24,8 @@ export function verifyProducerMetadata(metadata: GeographyMetadata, admission: G
   for (const cell of input.cells) {
     const province = actual.get(cell.id), parent = input.parents[cell.administrativeOrdinal - 1], p = input.features.get(cell.id)!;
     requireInput(province && province.sourceCountryId === cell.sourceCountryId, `VERIFY_PROVINCE:${cell.id}`);
-    requireInput(province.stateId === (parent.kind === 'administrative' ? parent.parentKey : null) && province.parentStatus === (parent.kind === 'administrative' ? 'verified' : 'unassigned'), `VERIFY_PARENT:${cell.id}`);
+    const stateAssignment = input.stateMembership?.rows.get(cell.id);
+    requireInput(province.stateId === (parent.kind === 'administrative' ? parent.parentKey : null) && province.parentStatus === (stateAssignment?.parentStatus ?? (parent.kind === 'administrative' ? 'verified' : 'unassigned')), `VERIFY_PARENT:${cell.id}`);
     if (province.stateId === null) unassigned++;
     const profile = input.fineProfiles.get(cell.sourceCountryId);
     const identity = p.fineSourceIdentity as {sourceId: string; sourceFeatureId: string} | null | undefined;
@@ -36,7 +37,8 @@ export function verifyProducerMetadata(metadata: GeographyMetadata, admission: G
       requireInput(raw && normalized && identity.sourceId === profile.sourceId && p.sourceVersion === profile.sourceVersion, `VERIFY_RAW_IDENTITY:${cell.id}`);
       requireInput(raw.shapeName === normalized.name && p.name === normalized.name, `VERIFY_RAW_NAME:${cell.id}`);
       const assignment = profile.assignments.get(identity.sourceFeatureId);
-      requireInput(assignment ? parent.macroId === assignment.macroId && parent.kind === 'administrative' : profile.unresolved.has(identity.sourceFeatureId) && parent.kind === 'country-envelope-residual', `VERIFY_SOURCE_PARENT:${cell.id}`);
+      requireInput(assignment ? parent.macroId === assignment.macroId && parent.kind === 'administrative' : profile.unresolved.has(identity.sourceFeatureId) &&
+        (stateAssignment ? stateAssignment.stateId === parent.parentKey && stateAssignment.parentStatus === 'game-assigned' : parent.kind === 'country-envelope-residual'), `VERIFY_SOURCE_PARENT:${cell.id}`);
       expectedSource = {sourceId: profile.sourceId, sourceFeatureId: identity.sourceFeatureId, sourceVersion: profile.sourceVersion, artifact: profile.raw};
       originalName = raw.shapeName;
       requireInput(province.precision === 'fine', 'VERIFY_FINE_PRECISION');
@@ -89,8 +91,8 @@ export function verifyProducerMetadata(metadata: GeographyMetadata, admission: G
 }
 
 /** Offline artifact verification entry; a manifest alone cannot invent a PASS. */
-export function verifyCurrentGeographyOutput(root: string, manifestPath: string) {
-  const input = readCurrentGeographyInput(root), reader = new PinnedInputReader(root);
+export function verifyCurrentGeographyOutput(root: string, manifestPath: string, pointerPath?: string) {
+  const input = readCurrentGeographyInput(root, pointerPath), reader = new PinnedInputReader(root);
   const manifestResult = validateGeographyManifest(reader.json(manifestPath), {catalogRef: input.catalog.ref, metadataRef: null});
   requireInput(manifestResult.ok, `MANIFEST_REJECTED:${manifestResult.ok ? '' : JSON.stringify(manifestResult.diagnostics)}`);
   const manifest = manifestResult.value;

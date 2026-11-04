@@ -27,6 +27,7 @@ type Hierarchy = {
 };
 export type ProducerParent = OperationalAdministrativeParent & {macroId?: string};
 export type BundleRecord = {id: string; countryId: string; administrativeParentKey: string; previousParentId: string; seedParentIds?: string[]};
+export type StateMembershipRow = {provinceId: string; stateId: string; parentStatus: 'verified' | 'game-assigned'; administrativeTruthClaim: boolean; evidence: import('../../src/lib/geography/state-province-contract').GeographyEvidence[]};
 export type FineProfile = {
   countryId: string; sourceId: string; sourceVersion: string; raw: Pin; normalized: Pin; lock: Pin; hierarchy: Pin;
   rawFeatures: Map<string, Properties>; normalizedFeatures: Map<string, Properties>;
@@ -39,6 +40,7 @@ export type GeographyProducerInput = {
   parents: ProducerParent[]; previous: OperationalPreviousParent[];
   records: Map<string, BundleRecord>; features: Map<string, Properties>; bundle: Pin; provenance: Pin;
   fineProfiles: Map<string, FineProfile>;
+  stateMembership?: {artifact: Pin; rows: Map<string, StateMembershipRow>};
   coarse: {artifact: Pin; version: string; sourceId: string; features: Map<string, Properties>};
   nameEnrichment?: NameEnrichmentInput;
   inputPins: Pin[]; codePins: Pin[]; scenarioDate: string;
@@ -136,9 +138,9 @@ function readFineProfile(reader: PinnedInputReader, lockPin: Pin & {countryId: s
     groups, assignments, unresolved, macroArtifact: pinIdentity(macroArtifact), macroSourceId, macroFeatures, localizedNames};
 }
 
-export function readCurrentGeographyInput(root = process.cwd()): GeographyProducerInput {
+export function readCurrentGeographyInput(root = process.cwd(), pointerPath = 'data/runtime/operational-catalog/current.json'): GeographyProducerInput {
   const reader = new PinnedInputReader(root);
-  const pointer = reader.json<{catalogVersion: string; root: string; index: Omit<Pin, 'path'>}>('data/runtime/operational-catalog/current.json');
+  const pointer = reader.json<{catalogVersion: string; root: string; index: Omit<Pin, 'path'>}>(pointerPath);
   const index = reader.json<{schemaVersion: string; artifacts: Pin[]}>(`${pointer.root}/artifact-index.json`, pointer.index);
   const artifacts = new Map(index.artifacts.map(a => [a.path, a]));
   requireInput(index.schemaVersion === 'operational-world-delivery-v2' && artifacts.size === index.artifacts.length, 'ARTIFACT_INDEX');
@@ -150,6 +152,7 @@ export function readCurrentGeographyInput(root = process.cwd()): GeographyProduc
   const provenance = JSON.parse(delivery('provenance.json').toString()) as {
     inputs: Pin[]; inputRoot: string; sourceLockArtifacts: (Pin & {countryId: string})[];
     hierarchyArtifacts: (Pin & {countryId: string})[]; fineCountries: string[]; incremental?: {scenarioDate: string};
+    stateIntegration?: {membership: Pin; stateGeometry: Pin};
   };
   requireInput(pointer.catalogVersion === descriptor.catalogRef.catalogVersion && manifest.ref.catalogVersion === pointer.catalogVersion &&
     ['geometryRoot', 'topologyRoot', 'renderArtifactRoot'].every(k => manifest.ref[k] === descriptor.catalogRef[k as keyof typeof descriptor.catalogRef]) &&
@@ -189,6 +192,23 @@ export function readCurrentGeographyInput(root = process.cwd()): GeographyProduc
     if (record.seedParentIds) requireInput(JSON.stringify(record.seedParentIds) === JSON.stringify(properties.seedParentIds) && record.seedParentIds.every(id => (prior.seedParentIds ?? [prior.oldTerritoryId]).includes(readCatalogTerritoryId(id))), `SEED_LINEAGE:${cell.id}`);
   }
   const fineProfiles = new Map<string, FineProfile>();
+  let stateMembership: GeographyProducerInput['stateMembership'];
+  if (provenance.stateIntegration) {
+    const artifact = provenance.stateIntegration.membership;
+    const membership = reader.json<{schemaVersion: string; provinces: StateMembershipRow[]}>(artifact.path, artifact);
+    requireInput(membership.schemaVersion === 'chn-state-membership-v1', 'STATE_MEMBERSHIP_SCHEMA');
+    const rows = new Map(membership.provinces.map(r => [r.provinceId, r]));
+    const targets = cells.filter(c => c.sourceCountryId === 'CHN');
+    requireInput(rows.size === membership.provinces.length && rows.size === targets.length, 'STATE_MEMBERSHIP_SET');
+    for (const cell of targets) {
+      const row = rows.get(cell.id), parent = administrative[cell.administrativeOrdinal - 1];
+      requireInput(row && row.stateId === parent.parentKey && parent.kind === 'administrative' &&
+        ['verified', 'game-assigned'].includes(row.parentStatus) && row.administrativeTruthClaim === (row.parentStatus === 'verified'), `STATE_MEMBERSHIP_ROW:${cell.id}`);
+      for (const e of row.evidence) reader.pin(e.artifact.path, e.artifact);
+    }
+    stateMembership = {artifact, rows};
+    reader.pin(provenance.stateIntegration.stateGeometry.path, provenance.stateIntegration.stateGeometry);
+  }
   requireInput(new Set(provenance.fineCountries).size === provenance.fineCountries.length && provenance.sourceLockArtifacts.length === provenance.fineCountries.length, 'FINE_COUNTRY_SOURCES');
   for (const country of [...provenance.fineCountries].sort(ordered)) {
     const lock = provenance.sourceLockArtifacts.find(a => a.countryId === country), hierarchy = provenance.hierarchyArtifacts.find(a => a.countryId === country);
@@ -220,7 +240,7 @@ export function readCurrentGeographyInput(root = process.cwd()): GeographyProduc
   const codePaths = new Set(codePins.map(p => p.path));
   const inputPins = [...reader.pins.values()].filter(p => !codePaths.has(p.path)).sort((a, b) => ordered(a.path, b.path));
   return {catalog, descriptor, cells, parents: administrative, previous, records, features, bundle: bundlePin,
-    provenance: reader.pins.get(`${pointer.root}/provenance.json`)!, fineProfiles,
+    provenance: reader.pins.get(`${pointer.root}/provenance.json`)!, fineProfiles, ...(stateMembership ? {stateMembership} : {}),
     coarse: {artifact: coarseArtifact, version: coarseLock.sourceVersion, sourceId: 'natural-earth-admin1-states-provinces-10m', features: coarseFeatures},
     nameEnrichment, inputPins, codePins, scenarioDate: provenance.incremental?.scenarioDate ?? '2020-01-01', assertUnchanged: () => reader.assertUnchanged()};
 }

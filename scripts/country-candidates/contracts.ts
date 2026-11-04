@@ -105,7 +105,7 @@ export const interpretedCountrySourceSchema = z.strictObject({
 });
 export type InterpretedCountrySource = z.infer<typeof interpretedCountrySourceSchema>;
 export const predecessorSchema = z.strictObject({baselineCellId: provinceIdSchema, intersectionAreaDegrees2: positive});
-const [verifiedProvince, unassignedProvince] = geographyProvinceSchema.options;
+const [verifiedProvince, gameAssignedProvince, unassignedProvince] = geographyProvinceSchema.options;
 const cellFields = {
   localId: candidateLocalIdSchema, geometry: candidateGeometrySchema,
   sourceComponents: z.array(sourceComponentSchema), predecessors: z.array(predecessorSchema).min(1),
@@ -114,6 +114,7 @@ const cellFields = {
 };
 export const candidateCellSchema = z.discriminatedUnion('parentStatus', [
   verifiedProvince.omit({kind: true, provinceId: true}).extend(cellFields),
+  gameAssignedProvince.omit({kind: true, provinceId: true}).extend(cellFields),
   unassignedProvince.omit({kind: true, provinceId: true}).extend(cellFields),
 ]).superRefine((cell, ctx) => {
   if (!cell.localId.startsWith(`${cell.sourceCountryId}:cell:`)) issue(ctx, 'Local ID country mismatch');
@@ -121,7 +122,7 @@ export const candidateCellSchema = z.discriminatedUnion('parentStatus', [
   if (cell.precision === 'fine' && (!cell.sources.length || !cell.sourceComponents.length)) issue(ctx, 'Fine candidate needs source/component identity');
   if (cell.sourceComponents.some(c => !cell.sources.some(s => same(c.source, s)))) issue(ctx, 'Component source not declared');
   if (new Set(cell.sourceComponents.map(c => canonicalStringify(c))).size !== cell.sourceComponents.length) issue(ctx, 'Duplicate source component');
-  if (cell.geometryStatus === 'source-free' && (cell.sources.length || cell.sourceComponents.length || cell.parentStatus !== 'unassigned' || !cell.residualReason)) issue(ctx, 'Source-free land must retain explicit null parent, reason and no invented source');
+  if (cell.geometryStatus === 'source-free' && (cell.sources.length || cell.sourceComponents.length || cell.parentStatus === 'verified' || !cell.residualReason)) issue(ctx, 'Source-free land must retain an unassigned or explicit game parent, reason and no invented source');
 });
 export type CandidateCell = z.infer<typeof candidateCellSchema>;
 

@@ -55,6 +55,8 @@ export function parentSource(input: GeographyProducerInput, parent: ProducerPare
 export function provinceSource(input: GeographyProducerInput, cell: OperationalCell) {
   const parent = input.parents[cell.administrativeOrdinal - 1], p = input.features.get(cell.id)!;
   const profile = input.fineProfiles.get(cell.sourceCountryId);
+  const stateAssignment = input.stateMembership?.rows.get(cell.id);
+  const assignmentEvidence = stateAssignment ? [evidenceAt(input.stateMembership!.artifact, `provinceId:${cell.id}`, `${stateAssignment.parentStatus}-state-assignment`), ...stateAssignment.evidence] : [];
   const cellEvidence = evidenceAt(input.bundle, `feature:${cell.id}`, 'exact-current-cell-source-link');
   const fallback = `${cell.sourceCountryId} fragment ${cell.id.slice('territory:catalog:'.length, 'territory:catalog:'.length + 12)}`;
   if (profile && p.fineSourceIdentity) {
@@ -64,11 +66,12 @@ export function provinceSource(input: GeographyProducerInput, cell: OperationalC
     requireInput(raw && normalized && p.name === normalized.name, `CELL_RAW_NAME:${cell.id}`);
     const assignment = profile.assignments.get(identity.sourceFeatureId);
     if (assignment) requireInput(parent.kind === 'administrative' && parent.macroId === assignment.macroId && p.sourceParentId === assignment.macroId, `CELL_VERIFIED_PARENT:${cell.id}`);
-    else requireInput(profile.unresolved.has(identity.sourceFeatureId) && parent.kind === 'country-envelope-residual' && p.sourceParentId === null, `CELL_UNASSIGNED_PARENT:${cell.id}`);
+    else requireInput(profile.unresolved.has(identity.sourceFeatureId) && p.sourceParentId === null &&
+      (stateAssignment ? parent.kind === 'administrative' && stateAssignment.stateId === parent.parentKey : parent.kind === 'country-envelope-residual'), `CELL_UNASSIGNED_PARENT:${cell.id}`);
     const source = sourceRef(profile.sourceId, identity.sourceFeatureId, profile.sourceVersion, profile.raw);
     const evidence = [evidenceAt(profile.raw, `shapeID:${identity.sourceFeatureId}`, 'pinned-source-name'), cellEvidence];
     return {source, names: sourceNames(raw.shapeName, evidence, fallback), evidence,
-      parentEvidence: [evidenceAt(profile.hierarchy, `sourceFeatureId:${identity.sourceFeatureId}`, assignment?.method ?? 'explicit-unresolved-parent'), cellEvidence],
+      parentEvidence: [...assignmentEvidence, evidenceAt(profile.hierarchy, `sourceFeatureId:${identity.sourceFeatureId}`, assignment?.method ?? 'explicit-unresolved-source-parent'), cellEvidence],
       precision: 'fine' as const, geometryStatus: 'game-adjusted' as const};
   }
   if (!profile && parent.kind === 'administrative') {
@@ -76,7 +79,7 @@ export function provinceSource(input: GeographyProducerInput, cell: OperationalC
     return {...resolved, parentEvidence: [...resolved.evidence, cellEvidence], evidence: [...resolved.evidence, cellEvidence],
       precision: 'coarse' as const, geometryStatus: 'game-adjusted' as const};
   }
-  requireInput(parent.kind === 'country-envelope-residual' && !p.fineSourceIdentity, `SOURCE_FREE_PARENT:${cell.id}`);
-  return {source: null, names: sourceNames(null, [cellEvidence], fallback), evidence: [cellEvidence], parentEvidence: [cellEvidence],
+  requireInput(!p.fineSourceIdentity && (stateAssignment ? stateAssignment.parentStatus === 'game-assigned' && parent.parentKey === stateAssignment.stateId : parent.kind === 'country-envelope-residual'), `SOURCE_FREE_PARENT:${cell.id}`);
+  return {source: null, names: sourceNames(null, [cellEvidence], fallback), evidence: [cellEvidence], parentEvidence: [...assignmentEvidence, cellEvidence],
     precision: profile ? 'residual' as const : 'coarse' as const, geometryStatus: 'source-free' as const};
 }
