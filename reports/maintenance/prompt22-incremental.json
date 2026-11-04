@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "prompt22-country-incremental-evidence-v1",
+  "task": {
+    "id": "22-06",
+    "status": "completed",
+    "countryId": null,
+    "scope": "Target-only incremental references, exact non-target/fine preservation, boundary handoff and latest-base reattachment. No global publication.",
+    "prerequisite": "22-05 latest baseline reader on the committed common baseline",
+    "dependencyReference": "prompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt section 5"
+  },
+  "observedAt": "2026-11-04T04:38:10.705Z",
+  "clientDate": "2026-11-04",
+  "timezone": "Asia/Seoul",
+  "repository": {
+    "baseCommit": "253600c816ee6d8c96600a3ef0958a4be06251c7",
+    "codeCommit": "a960a72e8c24a12623f83e299a1db1e7bb898c8f",
+    "branch": "prompt22/22-06-incremental",
+    "worktree": "../local-map-worktrees/prompt22-06-incremental",
+    "sourceFiles": [
+      {
+        "path": "scripts/country-candidates/incremental.ts",
+        "sha256": "dd2d1e443d1120980cb8b8d21e6a3de343c92995471954aeac0eb72776a7563d",
+        "byteLength": 17395
+      },
+      {
+        "path": "scripts/country-candidates/incremental.test.ts",
+        "sha256": "bdbb5d96f3e9dc83f0c8b8f64346856e22563f078f74731680fd52da373fd913",
+        "byteLength": 19310
+      },
+      {
+        "path": "scripts/country-candidates/test-only/baseline-disk-fixture.ts",
+        "sha256": "85cd9fd93d667715393ba5d8f8b9132df3b6c0d43a6698f908a22bef4ce8a48c",
+        "byteLength": 10435
+      },
+      {
+        "path": "scripts/country-candidates/baseline.test.ts",
+        "sha256": "94d03004532eb1139ec23ac50055a4c52df76ce072556fc6587b0fa2bf4158f8",
+        "byteLength": 8041
+      },
+      {
+        "path": "docs/development/country-candidate-incremental-v1.md",
+        "sha256": "99cc750242d1d23a1ecf9d3c4f1be945cf6ca898099685f193beae7e30fe4262",
+        "byteLength": 12310
+      }
+    ],
+    "dependencies": "Independent physical node_modules copied from the existing lockfile installation, no writable symlink/junction sharing.",
+    "checkout": "GIT_LFS_SKIP_SMUDGE=1 used for the isolated worktree. Tiny on-disk fixtures exercised the production reader; no bulk LFS restoration was needed.",
+    "concurrentOriginalCheckoutChangesPreserved": [
+      "M scripts/country-candidates/baseline.ts",
+      " M scripts/country-candidates/interfaces.ts",
+      " M scripts/country-candidates/registry-import.node-test.cjs",
+      " M scripts/country-candidates/registry.integration.test.ts",
+      " M scripts/country-candidates/registry.ts",
+      "?? scripts/country-candidates/adapters/source.ts",
+      "?? scripts/country-candidates/prepare.ts",
+      "?? scripts/country-candidates/producer-code.ts",
+      "?? scripts/country-candidates/producer-compatibility.node-test.cjs",
+      "?? scripts/country-candidates/producer.test.ts",
+      "?? scripts/country-candidates/producer.ts",
+      "?? scripts/country-candidates/test-only/source-fixture.ts"
+    ],
+    "mergeBoundary": "Original checkout has concurrent uncommitted A/22-04 changes, including baseline/interface files. This task remains on its fixed common-base branch; 22-08 must compare dependency pins and rerun affected tests after joining."
+  },
+  "implementation": {
+    "module": "scripts/country-candidates/incremental.ts",
+    "functions": [
+      "assembleIncrementalCandidate",
+      "prepareIncrementalCandidate",
+      "verifyIncrementalCandidate",
+      "summarizeCountryReplacement",
+      "readCandidateBoundaryEvidence",
+      "readCandidateRebaseContext"
+    ],
+    "pureBoundary": "assembleIncrementalCandidate implements the unchanged AssembleIncrementalCandidate interface; no file IO/current-base proof is claimed for that pure function.",
+    "fileGate": "The actual disk path reloads current authoritative snapshot, checks complete references/ID-keyed roots/fine inventories and physical input/code pins, reconstructs boundary evidence and checks current base again before returning.",
+    "targetReplacement": "Pinned snapshot contains every current target cell; candidate is the complete replacement. Current cells are not reconstructed from coarse history. Local IDs are recomputed; declared predecessor membership and full previous-parent/seed closure are checked.",
+    "preservation": "Latest canonical bundle and metadata pin plus exact ID-keyed feature/record/parent/source/hierarchy/name roots. No API slot accepts replacement non-target features. Other fine source-lock/hierarchy inventories are preserved in full.",
+    "summary": "Actual baseline/replacement counts for fine/coarse/residual/source-free/unassigned, old IDs/new local IDs, full lineage and separate old/new source inventories. Declared source-free area is explicitly marked as requiring independent verification.",
+    "boundary": "Complete original target-touching internal/coast/shared edges and actual non-target endpoint IDs. Optional country-boundary-proposals-v1 artifacts stay separate; neighbor geometry is never edited.",
+    "rebase": "Unchanged original source/input bytes can be reused, but a fresh snapshot and new producer/incremental/independent verification are mandatory. The old candidate base is not relabeled.",
+    "admission": {
+      "integrationStatus": "integration-pending",
+      "globalOrdinalsAssigned": false,
+      "runtimePublication": false
+    },
+    "geometryBoundary": "Full spatial intersection/source/state/adjacency/area verification remains C/22-07. Structurally plausible spatial claims are not reported as independent geometry passes."
+  },
+  "validation": {
+    "status": "passed",
+    "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22-06 --run-id incremental-final -- scripts/country-candidates/incremental.test.ts scripts/country-candidates/baseline.test.ts scripts/country-candidates/contracts.test.ts",
+    "startedAt": "2026-11-04T04:34:03.631Z",
+    "finishedAt": "2026-11-04T04:34:29.668Z",
+    "exitCode": 0,
+    "counts": {
+      "total": 67,
+      "passed": 67,
+      "failed": 0,
+      "pending": 0,
+      "todo": 0,
+      "files": 3
+    },
+    "files": [
+      {
+        "path": "scripts/country-candidates/baseline.test.ts",
+        "passed": 24,
+        "failed": 0
+      },
+      {
+        "path": "scripts/country-candidates/contracts.test.ts",
+        "passed": 11,
+        "failed": 0
+      },
+      {
+        "path": "scripts/country-candidates/incremental.test.ts",
+        "passed": 32,
+        "failed": 0
+      }
+    ],
+    "evidence": [
+      {
+        "path": ".tmp/prompt21/prompt22-06/incremental-final/execution.json",
+        "sha256": "0e9913de25f91fbef2e75eb45cc39a041b9b5d6d159fac0784bde701baf6ab72",
+        "byteLength": 1358
+      },
+      {
+        "path": ".tmp/prompt21/prompt22-06/incremental-final/results/vitest.json",
+        "sha256": "3f6d975348f452d4c61874e136438bc6f411ef924356383afc93629684e86c06",
+        "byteLength": 23636
+      },
+      {
+        "path": ".tmp/prompt21/prompt22-06/incremental-final/results/observed-paths.json",
+        "sha256": "d7dbf900be5483d40db9c9896f916c63d20b18eeabb2c96b2bd9ba002076f6ae",
+        "byteLength": 2502
+      }
+    ],
+    "isolation": {
+      "protectedPointersUnchanged": true,
+      "osTmpdir": ".tmp/prompt21/prompt22-06/incremental-final/os-temp",
+      "projects": [
+        {
+          "name": "node-tools",
+          "cacheDir": ".tmp/prompt21/prompt22-06/incremental-final/vite-cache/vitest/8af8f2d1121558fd8e45a1a86a70e26b7a3858c4",
+          "environment": "node"
+        },
+        {
+          "name": "application",
+          "cacheDir": ".tmp/prompt21/prompt22-06/incremental-final/vite-cache/vitest/d2005cc206ccbfdedf2be43a200cb050c538bdb5",
+          "environment": "jsdom"
+        }
+      ]
+    },
+    "covered": [
+      "Shared coarse-to-fine and multi-predecessor contract fixtures",
+      "Same actual file preparation path for fictional AAA and BBB while preserving the other fine country",
+      "Split and merged current fine cells, full parent seed unions, detached geometry/hole, null parent and source-free residual",
+      "ID-based cell/fine/seed comparisons across array order, detached output/input object mutation",
+      "All six forged non-target roots; missing/changed fine country lock; wrong country/predecessor/seed/source/code/candidate pin",
+      "Complete old internal/coast/shared edges, separate noding proposals, missing/changed edges, wrong-neighbor boundary inventory and stale proposals",
+      "Pointer change during preparation; physically escaped/missing inputs; old candidate stale rejection; unchanged source bytes and rebuilt candidate/preservation after a newer neighbor baseline"
+    ],
+    "staticChecks": [
+      {
+        "name": "typecheck",
+        "command": "node node_modules/typescript/bin/tsc --noEmit -p scripts/country-candidates/tsconfig.json --incremental false",
+        "startedAt": "2026-11-04T04:37:56.550Z",
+        "finishedAt": "2026-11-04T04:37:59.321Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22-06/static-final/typecheck.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22-06/static-final/typecheck.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      },
+      {
+        "name": "eslint",
+        "command": "node node_modules/eslint/bin/eslint.js --max-warnings 0 scripts/country-candidates/incremental.ts scripts/country-candidates/incremental.test.ts scripts/country-candidates/test-only/baseline-disk-fixture.ts scripts/country-candidates/baseline.test.ts",
+        "startedAt": "2026-11-04T04:37:59.322Z",
+        "finishedAt": "2026-11-04T04:38:09.400Z",
+        "exitCode": 0,
+        "stdout": {
+          "path": ".tmp/prompt22-06/static-final/eslint.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        },
+        "stderr": {
+          "path": ".tmp/prompt22-06/static-final/eslint.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteLength": 0
+        }
+      }
+    ],
+    "fixtureReuse": "The existing 22-05 disk fixture was extracted into a test-only helper; existing reader test bodies and production baseline reader are unchanged. The affected reader tests were rerun in this task.",
+    "priorActualReaderEvidence": {
+      "report": {
+        "path": "reports/maintenance/prompt22-baseline-reader.json",
+        "sha256": "5d7b86c9a9b9f9782d44c826b036f95e594dd7f3076f712da5014b3b32bc3d5e",
+        "byteLength": 25133
+      },
+      "validatedCodePins": 31,
+      "matchedCodePins": 31,
+      "failedCodePins": [],
+      "reuse": "Previous actual CHN/KOR/PRK reader runs are reused only for unchanged reader code/input byte evidence. No actual-country incremental candidate or new geometry generation is claimed."
+    },
+    "notRun": [
+      "22-08 shared CLI/staging/retry/concurrency and actual country candidate integration",
+      "22-07 geometry verification on this branch; C remains in its separate completed branch",
+      "New real-country source adoption or nationwide geometry regeneration",
+      "Legacy Node producer/path tests, since no historical producer/path helper changed",
+      "Global packager/tiles/build/API/browser/active switch or user game access"
+    ]
+  },
+  "activeBaseline": {
+    "catalogRef": {
+      "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+      "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+      "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json",
+      "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+      "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2"
+    },
+    "metadataRef": {
+      "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf",
+      "schemaVersion": "geography-metadata-ref-v1"
+    },
+    "catalogPointer": {
+      "path": "data/runtime/operational-catalog/current.json",
+      "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609",
+      "byteLength": 251
+    },
+    "geographyPointer": {
+      "path": "data/runtime/geography/current.json",
+      "sha256": "c626f8dd1fab13bd23381b9e535509d724085c1141ac535c8281c1fd9af4cae8",
+      "byteLength": 1218
+    },
+    "canonicalBundle": {
+      "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+      "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+      "byteLength": 169441215
+    },
+    "provenanceStage": "manual-contained-cell-merge",
+    "geographyManifest": {
+      "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/manifest.json",
+      "sha256": "211411c3194037103b1a175d298701be57329e868aaf62a752572384322b4910",
+      "byteLength": 1115
+    },
+    "fineCountries": [
+      {
+        "countryId": "CHN",
+        "cells": 3319,
+        "precision": {
+          "coarse": 0,
+          "fine": 3312,
+          "residual": 7
+        },
+        "nullParents": 1374,
+        "sourceLock": {
+          "byteLength": 2159,
+          "countryId": "CHN",
+          "path": "data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json",
+          "sha256": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13"
+        },
+        "hierarchy": {
+          "byteLength": 1142103,
+          "countryId": "CHN",
+          "path": "data/source-locks/chn-2020/CHN-hierarchy.json",
+          "sha256": "072ddaf551d5aec7061d9f5301c213820d554f77daa5d489f654b123d15fcfc2"
+        }
+      },
+      {
+        "countryId": "KOR",
+        "cells": 322,
+        "precision": {
+          "coarse": 0,
+          "fine": 289,
+          "residual": 33
+        },
+        "nullParents": 33,
+        "sourceLock": {
+          "byteLength": 3371,
+          "countryId": "KOR",
+          "path": "data/source-locks/prompt19/KOR-ADM2-2020.json",
+          "sha256": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12"
+        },
+        "hierarchy": {
+          "byteLength": 130991,
+          "countryId": "KOR",
+          "path": "data/source-locks/prompt19/KOR-macro-hierarchy.json",
+          "sha256": "afc73949fece273c09850a7b5612375f5e40ba8b3b4e04d129a5263b22f523f4"
+        }
+      },
+      {
+        "countryId": "PRK",
+        "cells": 194,
+        "precision": {
+          "coarse": 0,
+          "fine": 192,
+          "residual": 2
+        },
+        "nullParents": 2,
+        "sourceLock": {
+          "byteLength": 2504,
+          "countryId": "PRK",
+          "path": "data/source-locks/prompt19/PRK.json",
+          "sha256": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c"
+        },
+        "hierarchy": {
+          "byteLength": 82983,
+          "countryId": "PRK",
+          "path": "data/source-locks/prompt19/PRK-macro-hierarchy.json",
+          "sha256": "e8f3afeba4da1c58e13710c598fa09ca115be1d53c61e3ffdd6173ee339c6134"
+        }
+      }
+    ],
+    "observationCaveat": "Counts are observations only. Fine set, source/hierarchy pin inventories and target membership are dynamically derived, never success constants."
+  },
+  "preservation": {
+    "originalCheckoutBytePinsChecked": 93,
+    "matched": 93,
+    "failures": [],
+    "method": "Read actual original-checkout latestBaseline/adoptedSourceProfiles/historical code pins from prompt22-baseline.json. Isolated reader dependencyCodePins were independently matched to prompt22-baseline-reader.json.",
+    "activePointersUnchanged": true,
+    "baselineProductionReaderUnchanged": true,
+    "historicalGeneratorAndSourceLockProofsUnchanged": true,
+    "existingMetadataAndWorkspaceHelperUnchanged": true,
+    "userGamesOrCheckpointsReadOrChanged": false,
+    "canonicalOrMetadataPublished": false,
+    "remotePush": false
+  },
+  "followup": {
+    "nextTask": "22-08",
+    "automaticExecution": false,
+    "integration": "Connect actual registered producer and B file gate to C independent verifier, then storage completion and Prompt21 handoff. Include preparationCodePins among the reviewed consumed code pins.",
+    "prompt23Checks": [
+      "shared-borders",
+      "global-topology",
+      "final-ids-and-ordinals",
+      "tiles",
+      "chn-display",
+      "whole-metadata",
+      "game-compatibility",
+      "active-switch"
+    ],
+    "publicationBoundary": "Complete packager input, final IDs/ordinals/topology and activation are created only after global integration."
+  }
+}
