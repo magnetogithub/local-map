@@ -1,0 +1,588 @@
+{
+  "schemaVersion": "prompt22-baseline-reader-v1",
+  "task": {
+    "id": "22-05",
+    "status": "completed",
+    "countryId": null,
+    "scope": "Offline latest active canonical baseline reader and freshness assertion only.",
+    "prerequisites": [
+      "22-01: reports/maintenance/prompt22-baseline.json",
+      "22-02: reports/maintenance/prompt22-contract.json"
+    ],
+    "dependencyReference": "prompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt section 5"
+  },
+  "observedAt": "2026-11-04T04:12:00.874Z",
+  "clientDate": "2026-11-04",
+  "timezone": "Asia/Seoul",
+  "repository": {
+    "branch": "main",
+    "initialHead": "434a1b6c721e6dec8efa04be5319d0a9227d1f1e",
+    "codeCommit": "c306ca8e16d8abcf0ef699fe25efacacbfca9a98",
+    "sourceFiles": [
+      {
+        "path": "scripts/country-candidates/baseline.ts",
+        "sha256": "f9a6bdd4e08fb243d3a6e8f937bd8310a039ff16bb22cabebc73dce0b1493927",
+        "byteLength": 30706
+      },
+      {
+        "path": "scripts/country-candidates/baseline.test.ts",
+        "sha256": "0b0b03ab43bd284e06b49705bacc3c0d09aa1950beb5935c970118f82c9dd20e",
+        "byteLength": 17158
+      },
+      {
+        "path": "scripts/country-candidates/baseline.active.test.ts",
+        "sha256": "c4327ea4ecef9188c5f4614266ff262e292932ed2f7c19c8d92a6372de2aa382",
+        "byteLength": 3164
+      },
+      {
+        "path": "docs/development/country-candidate-baseline-v1.md",
+        "sha256": "d46eeb70015e47e80f3599f064b2233663ec0f8e949ce747f6f79736e46a2d9c",
+        "byteLength": 7279
+      }
+    ],
+    "dependencyCodePins": [
+      {
+        "path": "scripts/country-candidates/baseline.ts",
+        "sha256": "f9a6bdd4e08fb243d3a6e8f937bd8310a039ff16bb22cabebc73dce0b1493927",
+        "byteLength": 30706
+      },
+      {
+        "path": "scripts/country-candidates/contracts.ts",
+        "sha256": "e11f474ade64f8b502e40b385df68897bde4e75dd926789a394fa7326e51f899",
+        "byteLength": 21906
+      },
+      {
+        "path": "scripts/country-candidates/interfaces.ts",
+        "sha256": "006dea54c9bb9e8764f0275c1670f47d8b4bcf7727766872ff923e13ac42d8fa",
+        "byteLength": 5041
+      },
+      {
+        "path": "scripts/catalog-cell-merge-gate.mjs",
+        "sha256": "94d30ec60c1e8612547e912afeb7f034ebd586aa13643b7bc40551b2ed2354ff",
+        "byteLength": 2527
+      },
+      {
+        "path": "scripts/prompt14-catalog-core.mjs",
+        "sha256": "39d397229635cfa0fd0166dd6858ef4275b8bde86447b9c444d56e76539ce63c",
+        "byteLength": 12241
+      },
+      {
+        "path": "scripts/prompt14-boundary-arrangement.mjs",
+        "sha256": "ce96b5bc3eb59fe7309349ced44e39c7729f52db8a9b26486be88f12e0337f43",
+        "byteLength": 20654
+      },
+      {
+        "path": "scripts/prompt14-source-gate.mjs",
+        "sha256": "fb76bb1007ad33db65a6b39e4052192a950f97a89daf3c3f9162bf34584b9130",
+        "byteLength": 38582
+      },
+      {
+        "path": "scripts/prompt14-shared-topology.mjs",
+        "sha256": "db407d6002d45fdf33b0b8774779e546b011827eb9d4e6119f35a447673a17d8",
+        "byteLength": 23485
+      },
+      {
+        "path": "scripts/prompt14-exact-ring.mjs",
+        "sha256": "c21476d3da4de7867811e578df3ca2c17755ae740bb0dcdff29e11ba1bb9fe70",
+        "byteLength": 4898
+      },
+      {
+        "path": "scripts/prompt14-repair.mjs",
+        "sha256": "488305789d9bed70a7326dc41b653c6407d621970c5aefe8ae9141ccefabc8f5",
+        "byteLength": 9411
+      },
+      {
+        "path": "src/lib/geography/state-province-contract.ts",
+        "sha256": "f350076106ced6e03ae880840e55666f20ee72a424d9d2ae8790e016fbcfd40f",
+        "byteLength": 9101
+      },
+      {
+        "path": "src/lib/geography/state-province-io.ts",
+        "sha256": "73fef37e8384ed2f4e2bac2fd7597f93b09a739dac2ca3c6527633b824249bab",
+        "byteLength": 9445
+      },
+      {
+        "path": "src/lib/geography/state-province-validation.ts",
+        "sha256": "bef4d1013481236755ccf2b8a668a6d163409d363126cc995fbc4528fa2f7863",
+        "byteLength": 17426
+      },
+      {
+        "path": "src/lib/commands/territory-partition-v2.ts",
+        "sha256": "fc6688e4db2707fc52787ebc9d082632f1dbfd3c02ca8ab87f49f6791c5942ec",
+        "byteLength": 2185
+      },
+      {
+        "path": "src/lib/world/canonical-serializer.ts",
+        "sha256": "69f5e4b260c2a0a9d2399a05de4d19595eda6acff3500f49f486c87e004b118c",
+        "byteLength": 3084
+      },
+      {
+        "path": "src/lib/world/sha256.ts",
+        "sha256": "b73d8b736cd30637a7b0a6a689607fc358a0f47a1cad27bffe27e3868eec0df0",
+        "byteLength": 3612
+      },
+      {
+        "path": "src/lib/world/world-geometry-catalog-ref.ts",
+        "sha256": "4e69b24d6de50d089632f85c4dfe2fdc242a0fcac48e8181bb57b2f29f8bf5cc",
+        "byteLength": 3975
+      },
+      {
+        "path": "src/lib/world/country-id.ts",
+        "sha256": "713c89fd047bdc44b7d9ca4b09b5a175bbf0bc813930321d001bbaa4427f7777",
+        "byteLength": 4925
+      },
+      {
+        "path": "src/lib/world/territory-id.ts",
+        "sha256": "c545f9c2ec948a03ac76b25f366ec6c29299a03ff1863ac1b6e431a5d066e662",
+        "byteLength": 6371
+      },
+      {
+        "path": "src/lib/world/immutable-readonly-set.ts",
+        "sha256": "3ca2fc0997c77e07cd246935f8f5e1a5e9ecc65db5af27b20f52642956bc1931",
+        "byteLength": 2650
+      },
+      {
+        "path": "src/lib/world/domain-hash-root.ts",
+        "sha256": "00e07ebbbe79abd87289f4d05355e4c19797cf22f962a0691a8678a006dfa1fc",
+        "byteLength": 2881
+      },
+      {
+        "path": "src/lib/world/world-v3-validation.ts",
+        "sha256": "bbf0690d2b03c86d39f9ade1ba7f560f75ad7bbca3a5371507209c858faa4c3a",
+        "byteLength": 4507
+      },
+      {
+        "path": "src/lib/commands/country-create-v2.ts",
+        "sha256": "db0af2c5fcf339563b90fecc22603416a2cecb68cec0ba7cb5b27cdbb07ab821",
+        "byteLength": 2828
+      },
+      {
+        "path": "src/lib/commands/country-establish-v2.ts",
+        "sha256": "d0f919d159892c5817affde6a8c8f383842b0c5c319bc66dc38c836287f1e796",
+        "byteLength": 1457
+      },
+      {
+        "path": "src/lib/commands/country-id-v2.ts",
+        "sha256": "db056f58cb6bddd604b5149e83dee77500becf92c5798579478dcd1f99a06d45",
+        "byteLength": 259
+      },
+      {
+        "path": "src/lib/commands/map-command-v2.ts",
+        "sha256": "b5a9d805524886b2fd3708e3924929311eafa08a0bf27cbc9b8bbe0f4c901874",
+        "byteLength": 2532
+      },
+      {
+        "path": "src/lib/commands/plain-command-data-v2.ts",
+        "sha256": "5648c1152f1ec6cf819d8b924d982687f8847e7fc09d292f0248b8a7489529be",
+        "byteLength": 5156
+      },
+      {
+        "path": "src/lib/world/country-entity.ts",
+        "sha256": "fb21bf32c3e11acc0164915c5f0a500e31635b2c3554740e70cab7d07f54fcf3",
+        "byteLength": 3135
+      },
+      {
+        "path": "src/lib/world/country-names.ts",
+        "sha256": "c78c763aad42301e1922e6942005b2eb06e6005f86ce23b2788de4c90e677e40",
+        "byteLength": 2502
+      },
+      {
+        "path": "src/lib/world/country-presentation-override.ts",
+        "sha256": "b91cfdf4506b827d5c7a5d79d25f925583f8dfea63fb0b852b822b5e635658b2",
+        "byteLength": 3046
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "22908144c69e75dc1ae90633b58fe933c7b6d6629ec2e8a775156c32fb004d14",
+        "byteLength": 337285
+      }
+    ],
+    "concurrentChangesPreserved": [],
+    "sharedTypeSurface": {
+      "pin": {
+        "path": "scripts/country-candidates/interfaces.ts",
+        "sha256": "006dea54c9bb9e8764f0275c1670f47d8b4bcf7727766872ff923e13ac42d8fa",
+        "byteLength": 5041
+      },
+      "includedInThisCommit": false,
+      "explanation": "Another task is editing this type-only interface and registry documents. These bytes were present and pinned during validation; this report does not claim HEAD alone reproduces the full on-disk baseline seal. The baseline reader API signatures are unchanged."
+    },
+    "preparationWorktree": {
+      "path": "../local-map-worktrees/country-prep-20261104t011700z",
+      "initiallyClean": true,
+      "codeFastForward": "c306ca8e16d8abcf0ef699fe25efacacbfca9a98",
+      "finalReportCommit": "See final response; not self-hashed here."
+    }
+  },
+  "implementation": {
+    "entryPoints": [
+      "readCandidateBaseline({workspaceRoot,countryId})",
+      "assertCandidateBaselineCurrent({workspaceRoot,snapshot})"
+    ],
+    "module": "scripts/country-candidates/baseline.ts",
+    "contract": "docs/development/country-candidate-baseline-v1.md",
+    "selection": "Unique provenance.inputs artifact whose SHA-256 equals inputRoot, regardless of array position; fail missing/ambiguous/unsupported input.",
+    "geometry": "Canonical producer polygons, checked against active geometryRoot using the existing ordinal JSON representation. Exact oriented segment cancellation plus existing ringsFromSegments builds the target envelope without simplified detail/tiles or polygon-union queue overrides.",
+    "lineage": "Cell feature/record seed sets must agree and be subsets of the previous-parent aggregate; all member cell seed sets must exactly cover that aggregate. Snapshot carries the complete previous-parent transitive set.",
+    "preservation": "Canonical bundle pin, full non-target country/cell sets and ID/key-based canonical SHA-256 roots for features/records/parents/lock pins/hierarchy pins/names.",
+    "freshness": "Both pointer bytes and every consumed input/code pin are reread. Reader runtime dependency pins are captured before the long read. The explicit assertion checks all named artifacts and inventories again.",
+    "manualCorrection": "Existing read-only acceptContainedCellMerge gate validates current correction and admitted before/after proof chain; no Python replay/generation.",
+    "errors": [
+      "INPUT_MISSING",
+      "PIN_MISMATCH",
+      "UNSAFE_PATH",
+      "UNREGISTERED_COUNTRY",
+      "VERIFICATION_FAILED with schema/reference diagnostics",
+      "STALE_BASELINE"
+    ]
+  },
+  "activeBaseline": {
+    "catalogRef": {
+      "catalogVersion": "catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee",
+      "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+      "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-incremental-CHN-eade6105593ceeb7beee/manifest.json",
+      "renderArtifactRoot": "f209abaa4966270bd04e3294c75eace7a256b36e052a2a9e8a1f78376e5a0423",
+      "topologyRoot": "b054d23bd63b1c5d17afb06ae0abb5b7332530bcddb9e93d7371f16364df86e2"
+    },
+    "metadataRef": {
+      "contentRoot": "d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf",
+      "schemaVersion": "geography-metadata-ref-v1"
+    },
+    "catalogPointer": {
+      "path": "data/runtime/operational-catalog/current.json",
+      "sha256": "8021847cf57984fe05a73ec0dd6842462127bb2e9a400af50dc2b8c1ff8d2609",
+      "byteLength": 251
+    },
+    "geographyPointer": {
+      "path": "data/runtime/geography/current.json",
+      "sha256": "c626f8dd1fab13bd23381b9e535509d724085c1141ac535c8281c1fd9af4cae8",
+      "byteLength": 1218
+    },
+    "canonicalBundle": {
+      "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+      "sha256": "1765f115ec4568a24c7cac52c94fa65188e065eb53b890719274c8d1c113952e",
+      "byteLength": 169441215
+    },
+    "provenanceStage": "manual-contained-cell-merge",
+    "geographyManifest": {
+      "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/manifest.json",
+      "sha256": "211411c3194037103b1a175d298701be57329e868aaf62a752572384322b4910",
+      "byteLength": 1115
+    },
+    "fineCountries": [
+      {
+        "countryId": "CHN",
+        "cells": 3319,
+        "precision": {
+          "coarse": 0,
+          "fine": 3312,
+          "residual": 7
+        },
+        "nullParents": 1374,
+        "sourceLock": {
+          "byteLength": 2159,
+          "countryId": "CHN",
+          "path": "data/source-locks/chn-2020/CHN-093b45f9a696d17968a8.json",
+          "sha256": "093b45f9a696d17968a889dc9becf994c7a28b6d1143c6921f33f7bbe056dc13"
+        },
+        "hierarchy": {
+          "byteLength": 1142103,
+          "countryId": "CHN",
+          "path": "data/source-locks/chn-2020/CHN-hierarchy.json",
+          "sha256": "072ddaf551d5aec7061d9f5301c213820d554f77daa5d489f654b123d15fcfc2"
+        }
+      },
+      {
+        "countryId": "KOR",
+        "cells": 322,
+        "precision": {
+          "coarse": 0,
+          "fine": 289,
+          "residual": 33
+        },
+        "nullParents": 33,
+        "sourceLock": {
+          "byteLength": 3371,
+          "countryId": "KOR",
+          "path": "data/source-locks/prompt19/KOR-ADM2-2020.json",
+          "sha256": "9ca1908aaf24670f00dd6756bbab9594c2b52fba86715c2b33d7fb400df55e12"
+        },
+        "hierarchy": {
+          "byteLength": 130991,
+          "countryId": "KOR",
+          "path": "data/source-locks/prompt19/KOR-macro-hierarchy.json",
+          "sha256": "afc73949fece273c09850a7b5612375f5e40ba8b3b4e04d129a5263b22f523f4"
+        }
+      },
+      {
+        "countryId": "PRK",
+        "cells": 194,
+        "precision": {
+          "coarse": 0,
+          "fine": 192,
+          "residual": 2
+        },
+        "nullParents": 2,
+        "sourceLock": {
+          "byteLength": 2504,
+          "countryId": "PRK",
+          "path": "data/source-locks/prompt19/PRK.json",
+          "sha256": "7f84a7ef7596bfde4b0afde39d002e7129cdaebcc46e68fb7114a1fd3432527c"
+        },
+        "hierarchy": {
+          "byteLength": 82983,
+          "countryId": "PRK",
+          "path": "data/source-locks/prompt19/PRK-macro-hierarchy.json",
+          "sha256": "e8f3afeba4da1c58e13710c598fa09ca115be1d53c61e3ffdd6173ee339c6134"
+        }
+      }
+    ],
+    "observationCaveat": "Counts are observations only. Fine set, source/hierarchy pin inventories and target membership are dynamically derived, never success constants."
+  },
+  "validation": {
+    "status": "passed",
+    "command": "node scripts/workspaces/run-verification.mjs --workspace-key prompt22-baseline --run-id reader-final-20261104b -- scripts/country-candidates/baseline.test.ts scripts/country-candidates/contracts.test.ts scripts/country-candidates/baseline.active.test.ts",
+    "childEnvironment": {
+      "NODE_OPTIONS": "--max-old-space-size=8192",
+      "tempCache": "Existing Prompt21 runner isolates TEMP/TMP/TMPDIR and Vite project cache directories under the unique run root."
+    },
+    "startedAt": "2026-11-04T04:08:24.057Z",
+    "finishedAt": "2026-11-04T04:10:39.474Z",
+    "exitCode": 0,
+    "counts": {
+      "total": 36,
+      "passed": 36,
+      "failed": 0,
+      "pending": 0,
+      "todo": 0,
+      "files": 3
+    },
+    "files": [
+      {
+        "path": "scripts/country-candidates/baseline.active.test.ts",
+        "status": "passed",
+        "tests": 1
+      },
+      {
+        "path": "scripts/country-candidates/baseline.test.ts",
+        "status": "passed",
+        "tests": 24
+      },
+      {
+        "path": "scripts/country-candidates/contracts.test.ts",
+        "status": "passed",
+        "tests": 11
+      }
+    ],
+    "checks": [
+      "Actual adopted CHN/KOR/PRK snapshots match the same full base; exact target province metadata and all non-target IDs match current metadata; fresh assertion succeeds for each.",
+      "Tiny production-shaped file fixtures: canonical input not first, coarse/fine/source-free, null parents, detached island and hole, shared previous parent with distinct cell seed subsets, preservation roots by ID.",
+      "Reject wrong country, inconsistent seeds/aggregate, duplicate record/parent, wrong-country lock, unsupported stage, missing/ambiguous canonical input, missing physical file, wrong geometryRoot, mismatched metadata ref, raw pin tampering, LFS pointers and physical junction escape.",
+      "Reject changes to pointer/input/code or missing consumed files after capture; reject pointer/code bytes changed during capture.",
+      "Re-read a changed neighbor catalog from a separate fixture root; preserve exact target while updating base and non-target commitment.",
+      "Runtime import graph audit verifies every local dependency is in reader code pins."
+    ],
+    "evidence": [
+      {
+        "path": ".tmp/prompt21/prompt22-baseline/reader-final-20261104b/execution.json",
+        "sha256": "b899db3b5826b7013850a899f876a22c75bac576cf0d725e1f7ddbc3247da77c",
+        "byteLength": 1301
+      },
+      {
+        "path": ".tmp/prompt21/prompt22-baseline/reader-final-20261104b/results/vitest.json",
+        "sha256": "e3af7cc2689ef10be957f9542d5df5834bc6819b8ea1d9eb7ca9ec371c0e32d8",
+        "byteLength": 13785
+      },
+      {
+        "path": ".tmp/prompt21/prompt22-baseline/reader-final-20261104b/results/observed-paths.json",
+        "sha256": "7808f0609921cd2d2cafbd6a47653e27a6585a4b272151ba202eb896027b910b",
+        "byteLength": 2137
+      },
+      {
+        "path": ".tmp/prompt22-baseline/static-final/execution.json",
+        "sha256": "be4c4ea807300c35bdbbd3d121382c2e872bd1b827a0cbfc0c0de4d5cdd01aec",
+        "byteLength": 898
+      }
+    ],
+    "staticChecks": [
+      {
+        "name": "typescript",
+        "command": "node node_modules/typescript/bin/tsc --noEmit -p scripts/country-candidates/tsconfig.json --incremental false",
+        "startedAt": "2026-11-04T04:08:51.164Z",
+        "finishedAt": "2026-11-04T04:08:55.555Z",
+        "exitCode": 0,
+        "stdout": ".tmp/prompt22-baseline/static-final/typescript.stdout.log",
+        "stderr": ".tmp/prompt22-baseline/static-final/typescript.stderr.log"
+      },
+      {
+        "name": "eslint",
+        "command": "node node_modules/eslint/bin/eslint.js scripts/country-candidates/baseline.ts scripts/country-candidates/baseline.test.ts scripts/country-candidates/baseline.active.test.ts",
+        "startedAt": "2026-11-04T04:08:55.555Z",
+        "finishedAt": "2026-11-04T04:09:07.918Z",
+        "exitCode": 0,
+        "stdout": ".tmp/prompt22-baseline/static-final/eslint.stdout.log",
+        "stderr": ".tmp/prompt22-baseline/static-final/eslint.stderr.log"
+      }
+    ],
+    "diffCheck": {
+      "command": "git diff --cached --check -- <four owned source/document paths>",
+      "exitCode": 0
+    },
+    "initialIssues": [
+      {
+        "issue": "The general polygon union queue limit was reached by the actual CHN envelope.",
+        "resolution": "Reused exact existing arrangement segment cancellation/ring extraction; actual dynamic fine-country matrix passed."
+      },
+      {
+        "issue": "A running capture saw baseline.ts edited while duplicate-parent validation was added.",
+        "resolution": "Capture rejected the changed consumed code as STALE_BASELINE; final frozen-code run passed all tests."
+      },
+      {
+        "issue": "Initial full type check observed transient errors in another task untracked verify.ts.",
+        "resolution": "No foreign files changed by this task. The final full country-candidates TypeScript check passed."
+      }
+    ],
+    "notRerun": [
+      "Historical KOR/PRK/CHN producer generation and separate Node suites: no historical producer bytes changed.",
+      "Prompt21 full frontier/game-session checks: existing source/input pins remain unchanged; this task imports no game session state.",
+      "Next build/API/browser/runtime publication: outside 22-05."
+    ]
+  },
+  "preservation": {
+    "checks": [
+      {
+        "path": "data/runtime/operational-catalog/current.json",
+        "unchanged": true
+      },
+      {
+        "path": "data/runtime/geography/current.json",
+        "unchanged": true
+      },
+      {
+        "path": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee/artifact-index.json",
+        "unchanged": true
+      },
+      {
+        "path": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee/catalog.json",
+        "unchanged": true
+      },
+      {
+        "path": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee/manifest.json",
+        "unchanged": true
+      },
+      {
+        "path": "data/derived/prompt19/mixed-world-v2-eade6105593ceeb7beee/provenance.json",
+        "unchanged": true
+      },
+      {
+        "path": "data/derived/manual-cell-merges/candidate-1765f115ec4568a24c7c/joined-world-input.json",
+        "unchanged": true
+      },
+      {
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/manifest.json",
+        "unchanged": true
+      },
+      {
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/metadata.json.gz",
+        "unchanged": true
+      },
+      {
+        "path": "data/derived/geography/d10c6db6e6c56bc2c2c53ee26fb281a042b31d16592d45960814f90028158fbf/admission.json.gz",
+        "unchanged": true
+      },
+      {
+        "path": "package-lock.json",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/geography/build-current-metadata.cjs",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/geography/country-adapters.ts",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/geography/current-input.ts",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/geography/metadata-builder.ts",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/geography/name-enrichment.ts",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/geography/verify-metadata.ts",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/geography/verify-name-metadata.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/geography/state-province-contract.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/geography/state-province-io.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/geography/state-province-validation.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/world/canonical-serializer.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/world/country-id.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/world/domain-hash-root.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/world/immutable-readonly-set.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/world/sha256.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/world/territory-id.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/world/world-geometry-catalog-ref.ts",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/world/world-v3-validation.ts",
+        "unchanged": true
+      }
+    ],
+    "activePointersUnchanged": true,
+    "historicalProducerAndSourceProofBytesUnchanged": true,
+    "userGamesOrCheckpointsReadOrChanged": false,
+    "countryGeometryRegenerated": false,
+    "canonicalOrMetadataPublished": false,
+    "remotePush": false
+  },
+  "limits": [
+    "This is a versioned reader for the currently supported delivery/provenance schemas; unknown provenance shapes require an explicit reader profile and fail without fallback.",
+    "Source geometry/official scope certification is not newly granted. Existing partial/unsupported, source-vintage-only, null parent and source-free states remain explicit.",
+    "Independent candidate verification, replacement/incremental assembly, output staging/completion and CLI integration are not executed by this task.",
+    "The preparation checkout was fast-forwarded with the owned code. Its interface source remains its committed version while another task has uncommitted shared-type edits in main."
+  ],
+  "handoff": {
+    "available": "CandidateBaselineSnapshot and two offline reader functions for B/22-06 and C/22-07, using the fixed 22-02 wire contract.",
+    "nextTask": "22-06 consumes the snapshot to replace only the target and verify non-target preservation; not started by this task.",
+    "globalIntegration": "23 owns shared borders, final IDs/ordinals/topology/tiles/whole-metadata/game compatibility and activation."
+  }
+}
