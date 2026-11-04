@@ -80,6 +80,9 @@ function parse<T>(schema: z.ZodType<T>, value: unknown, location: string): T {
   return result.data;
 }
 const identity = (p: GeographyArtifact): GeographyArtifact => ({path: p.path, sha256: p.sha256, byteLength: p.byteLength});
+const isRuntimeCodePath = (file: string) => file.startsWith('scripts/') || file.startsWith('src/') || ['package.json', 'package-lock.json'].includes(file);
+/** Historical code pins are rediscovered through provenance, not promoted into adapter dependencies. */
+export const candidateBaselineCodeDependencies = (snapshot: CandidateBaselineSnapshot) => snapshot.base.codePins.filter(p => isRuntimeCodePath(p.path));
 const setEqual = (a: readonly string[], b: readonly string[]) => new Set(a).size === a.length &&
   new Set(b).size === b.length && same([...a].sort(ordered), [...b].sort(ordered));
 
@@ -171,7 +174,7 @@ export const readCandidateBaseline: ReadCandidateBaseline = async ({workspaceRoo
   for (const file of BASELINE_READER_CODE_PATHS) {reader.read(file); codePaths.add(file);}
   for (const value of codeDependencies) {
     const dependency = parse(artifact, value, 'adapter code dependency');
-    requireBaseline(dependency.path.startsWith('scripts/') || dependency.path.startsWith('src/') || dependency.path === 'package-lock.json', 'ADAPTER_CODE_DEPENDENCY_PATH');
+    requireBaseline(isRuntimeCodePath(dependency.path), 'ADAPTER_CODE_DEPENDENCY_PATH');
     reader.artifact(dependency); codePaths.add(dependency.path);
   }
   const addCode = (p: {path: string; sha256: string; byteLength?: number}) => {

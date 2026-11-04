@@ -67,8 +67,8 @@ export function baselineCandidatePins(snapshot: CandidateBaselineSnapshot): Geog
 }
 
 /** Capture the actual C implementation's transitive local imports, including JS geometry kernels. */
-export function candidateVerifierCodePins(root: string): GeographyArtifact[] {
-  const found = new Set<string>(), pending = ['scripts/country-candidates/verify.ts', 'scripts/country-candidates/handoff.ts'];
+export function candidateExecutionCodePins(root: string, entries: readonly string[]): GeographyArtifact[] {
+  const found = new Set<string>(), pending = [...entries];
   while (pending.length) {
     const relative = pending.pop()!;
     // Runtime JSON imported by legacy helpers is an active input, never executable code.
@@ -93,6 +93,9 @@ export function candidateVerifierCodePins(root: string): GeographyArtifact[] {
     requireCandidate(installed.version === lock.packages[relative]?.version, `INSTALLED_DEPENDENCY_VERSION:${name}`);
   }
   return [...found].sort().map(file => pinCandidateBytes(file, fs.readFileSync(path.join(root, file))));
+}
+export function candidateVerifierCodePins(root: string): GeographyArtifact[] {
+  return candidateExecutionCodePins(root, ['scripts/country-candidates/verify.ts', 'scripts/country-candidates/handoff.ts']);
 }
 
 type ResolvedVerificationSource = Readonly<{adapter: CountryGeometryAdapter; request: CandidateRequest}>;
@@ -219,7 +222,8 @@ export function createCandidateArtifactVerifier(services: CandidateVerifierServi
         }
         requireCandidate(interpreted.countryId === c.countryId, 'WRONG_SOURCE_COUNTRY');
         const source = interpreted.features, profile = resolved.adapter.descriptor.profiles.find(p => p.profileId === c.adapter.profileId)!;
-        requireCandidate(profile.expectedFeatureCount === null || source.length === profile.expectedFeatureCount, 'SOURCE_FEATURE_COUNT');
+        const originalFeatureCount = new Set(source.map(f => canonicalStringify([f.source.sourceId, f.source.sourceFeatureId]))).size;
+        requireCandidate(profile.expectedFeatureCount === null || originalFeatureCount === profile.expectedFeatureCount, 'SOURCE_FEATURE_COUNT');
         requireCandidate(new Set(source.map(f => canonicalStringify({source: f.source, componentHash: f.componentHash}))).size === source.length, 'DUPLICATE_SOURCE_COMPONENT');
         for (const f of source) {
           requireCandidate(profile.sourceIds.includes(f.source.sourceId) && c.inputPins.some(p => equalCandidateValue(p, f.source.artifact)), 'UNPINNED_OR_WRONG_SOURCE');

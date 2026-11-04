@@ -1,5 +1,6 @@
 import {
   candidateEnvelopeSchema, candidateVerificationSchema, completionManifestSchema,
+  type CandidateCompletionManifest,
 } from './contracts';
 import type {AcceptGeometryCandidateHandoff, VerifyCandidateArtifacts} from './interfaces';
 import {execFileSync, spawnSync} from 'node:child_process';
@@ -24,6 +25,20 @@ export function createGeometryCandidateHandoff(verify: VerifyCandidateArtifacts)
     const completion = completionManifestSchema.parse(reader.json(input.completion));
     const prefix = `data/derived/country-prep/${completion.countryId}/${completion.runId}/candidate/`;
     requireCandidate(input.expectedCountryId === completion.countryId && input.completion.path === `${prefix}completion.json`, 'HANDOFF_COUNTRY_OR_COMPLETION_PATH');
+    const result = await checkGeometryCandidateCompletion(verify, {...input, completion});
+    reader.assertUnchanged();
+    return result;
+  };
+}
+
+/** Same acceptance checks before atomically writing the completion marker; never treats a manifest as proof. */
+export async function checkGeometryCandidateCompletion(verify: VerifyCandidateArtifacts, input: {
+  workspaceRoot: string; completion: CandidateCompletionManifest; expectedCountryId: CandidateCompletionManifest['countryId'];
+}) {
+    const reader = new CandidateArtifactReader(input.workspaceRoot);
+    const completion = completionManifestSchema.parse(input.completion);
+    const prefix = `data/derived/country-prep/${completion.countryId}/${completion.runId}/candidate/`;
+    requireCandidate(input.expectedCountryId === completion.countryId, 'HANDOFF_COUNTRY_OR_COMPLETION_PATH');
     for (const pin of mergeCandidatePins(completion.artifacts, completion.inputPins, completion.codePins)) reader.read(pin);
     const candidate = candidateEnvelopeSchema.parse(reader.json(completion.candidate));
     const stored = candidateVerificationSchema.parse(reader.json(completion.verification));
@@ -53,6 +68,5 @@ export function createGeometryCandidateHandoff(verify: VerifyCandidateArtifacts)
     const workspace = validateCountryHandoff(envelope, {root: input.workspaceRoot, baseline, expectedCountryId: input.expectedCountryId});
     requireCandidate(workspace.ok && workspace.verdict === 'accepted-source-preparation', `HANDOFF_WORKSPACE_REJECTED:${JSON.stringify(workspace)}`);
     reader.assertUnchanged();
-    return {stage: 'accepted-geometry-candidate', integrationStatus: 'integration-pending', completion, verification};
-  };
+    return {stage: 'accepted-geometry-candidate' as const, integrationStatus: 'integration-pending' as const, completion, verification};
 }

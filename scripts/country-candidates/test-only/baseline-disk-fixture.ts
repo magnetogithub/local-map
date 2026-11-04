@@ -13,7 +13,7 @@ const sha = (value: Uint8Array | string) => createHash('sha256').update(value).d
 const json = (value: unknown) => Buffer.from(JSON.stringify(value) + '\n');
 
 /** Production-shaped tiny files in an isolated root. Uses the same reader and metadata admission. */
-export function createBaselineDiskFixture(options: {changedNeighbor?: boolean; corruption?: string; bundleFirst?: boolean; root?: string; withBoundary?: boolean} = {}) {
+export function createBaselineDiskFixture(options: {changedNeighbor?: boolean; corruption?: string; bundleFirst?: boolean; root?: string; withBoundary?: boolean; mixedTarget?: boolean} = {}) {
   const parent = path.resolve('.tmp/country-candidate-baseline-tests');
   fs.mkdirSync(parent, {recursive: true});
   const root = options.root ?? fs.mkdtempSync(path.join(parent, 'run-'));
@@ -94,6 +94,7 @@ export function createBaselineDiskFixture(options: {changedNeighbor?: boolean; c
     index: {sha256: index.sha256, byteLength: index.byteLength}});
   const {metadataRef: _metadataRef, ...body} = structuredClone(f.metadata); void _metadataRef;
   body.catalogRef = ref;
+  if (options.mixedTarget) body.provinces[0].precision = 'coarse';
   body.provinces[3].precision = 'fine'; // The preserved country is also fine; no special real-country list.
   body.provinces[4].precision = 'residual';
   body.provenance.inputs.push(canonicalPin, {...provenanceDelivery, path: `${deliveryRoot}/provenance.json`},

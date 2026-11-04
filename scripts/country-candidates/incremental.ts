@@ -14,7 +14,7 @@ import {
   type GeographyArtifact,
 } from '../../src/lib/geography/state-province-contract';
 import {canonicalStringify} from '../../src/lib/world/canonical-serializer';
-import {readCandidateBaseline, assertCandidateBaselineCurrent, BASELINE_READER_CODE_PATHS} from './baseline';
+import {readCandidateBaseline, assertCandidateBaselineCurrent, BASELINE_READER_CODE_PATHS, candidateBaselineCodeDependencies} from './baseline';
 import {CANDIDATE_ERROR_EXIT_CODES, type AssembleIncrementalCandidate, type CandidateErrorCode} from './interfaces';
 
 const same = (a: unknown, b: unknown) => canonicalStringify(a) === canonicalStringify(b);
@@ -156,7 +156,7 @@ function boundaryEvidence(reader: InputReader, snapshot: CandidateBaselineSnapsh
 /** Produces in-memory evidence bytes for a caller-owned file; never edits a neighbor or global edge. */
 export async function readCandidateBoundaryEvidence(input: {workspaceRoot: string; snapshot: CandidateBaselineSnapshot}) {
   const snapshot = parse(baselineSnapshotSchema, input.snapshot, 'snapshot'), reader = new InputReader(input.workspaceRoot);
-  const current = await readCandidateBaseline({workspaceRoot: input.workspaceRoot, countryId: snapshot.target.countryId});
+  const current = await readCandidateBaseline({workspaceRoot: input.workspaceRoot, countryId: snapshot.target.countryId, codeDependencies: candidateBaselineCodeDependencies(snapshot)});
   requireIncremental(equivalentSnapshots(current, snapshot), 'BOUNDARY_BASE_OR_TARGET_CHANGED', 'STALE_BASELINE');
   const result = boundaryEvidence(reader, current);
   await assertCandidateBaselineCurrent({workspaceRoot: input.workspaceRoot, snapshot: current});
@@ -196,7 +196,7 @@ export async function prepareIncrementalCandidate(input: PrepareIncrementalCandi
   const reader = new InputReader(input.workspaceRoot), preparationCodePins = INCREMENTAL_CODE_PATHS.map(p => reader.capture(p));
   const snapshot = parse(baselineSnapshotSchema, reader.json(input.snapshotArtifact), 'snapshot');
   const candidate = parse(candidateEnvelopeSchema, reader.json(input.candidateArtifact), 'candidate');
-  const current = await readCandidateBaseline({workspaceRoot: input.workspaceRoot, countryId: snapshot.target.countryId});
+  const current = await readCandidateBaseline({workspaceRoot: input.workspaceRoot, countryId: snapshot.target.countryId, codeDependencies: candidateBaselineCodeDependencies(snapshot)});
   requireIncremental(equivalentSnapshots(current, snapshot), 'CURRENT_BASE_OR_PRESERVATION_CHANGED', 'STALE_BASELINE');
   for (const pin of [...candidate.inputPins, ...candidate.codePins]) reader.read(pin);
   const incremental = await assembleIncrementalCandidate({...input, snapshot, candidate});
@@ -229,7 +229,7 @@ export async function readCandidateRebaseContext(input: {workspaceRoot: string; 
   parseReplacement(previous, candidate);
   const reader = new InputReader(input.workspaceRoot);
   for (const pin of candidate.inputPins) reader.read(pin);
-  const snapshot = await readCandidateBaseline({workspaceRoot: input.workspaceRoot, countryId: previous.target.countryId});
+  const snapshot = await readCandidateBaseline({workspaceRoot: input.workspaceRoot, countryId: previous.target.countryId, codeDependencies: candidateBaselineCodeDependencies(previous)});
   await assertCandidateBaselineCurrent({workspaceRoot: input.workspaceRoot, snapshot}); reader.unchanged();
   return {snapshot, previousBase: structuredClone(previous.base), reusableInputPins: structuredClone(candidate.inputPins),
     baseChanged: !same(previous.base, snapshot.base), regenerateCandidateRequired: true as const,
