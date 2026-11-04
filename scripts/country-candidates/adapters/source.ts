@@ -22,6 +22,7 @@ export function createSourceGeometryAdapter(options: {
         'UNSUPPORTED_PROFILE', `Declare the fixed source geometry dependency: ${name}@${version}`);
     }
     // Idempotent identity of the declared profile facts, dependencies and configuration bytes.
+    profile.sourcePartitionPolicy = options.policy;
     const {version, ...identity} = profile; void version;
     profile.version = hashCanonical('prompt22-source-partition-profile-v1', {countryId: descriptor.countryId, policy: options.policy, profile: identity});
   }

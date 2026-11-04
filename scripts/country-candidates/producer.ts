@@ -1,14 +1,13 @@
 import clipping from 'polygon-clipping';
-import {z} from 'zod';
 import {geometryMetadata, hashCanonical, normalizeGeometry} from '../prompt14-catalog-core.mjs';
 import {buildCatalogTopology, territoryIdForAtom} from '../prompt14-catalog-topology.mjs';
 import {CANONICAL_P0_VALIDATOR_POLICY as P0, validatePartitionCoverage, validatePolygonFeatureCollection} from '../prompt14-source-gate.mjs';
 import {
   baselineSnapshotSchema, candidateAgainstSnapshotSchema, candidateEnvelopeSchema, candidateGeometrySchema,
-  createCandidateLocalId, interpretedCountrySourceSchema,
+  createCandidateLocalId, interpretedCountrySourceSchema, sourcePartitionPolicySchema,
   type CandidateBaselineSnapshot, type CandidateCell, type CountryGeometryCandidate,
 } from './contracts';
-import {geographyCountryIdSchema, geographyNamesSchema, type GeographyArtifact, type GeographyEvidence} from '../../src/lib/geography/state-province-contract';
+import {geographyNamesSchema, type GeographyArtifact, type GeographyEvidence} from '../../src/lib/geography/state-province-contract';
 import type {ProducerInput} from './interfaces';
 import {CandidateRegistryError, checkedInputBytes, requireRegistry, samePin} from './registry';
 import {canonicalStringify} from '../../src/lib/world/canonical-serializer';
@@ -21,12 +20,10 @@ const area = (p: clipping.MultiPolygon) => p.length ? geometryMetadata(normalize
 const collection = (geometries: Geometry[]) => ({type: 'FeatureCollection', features: geometries.map(geometry => ({type: 'Feature', properties: {}, geometry}))});
 const tolerance = (n: number) => Math.max(P0.coverageAbsoluteTolerance, n * P0.coverageRelativeTolerance);
 const unique = <T extends string>(values: T[]): T[] => [...new Set(values)].sort(ordered);
-const sourcePolicySchema = z.strictObject({schemaVersion: z.literal('country-source-partition-policy-v1'),
-  countryId: geographyCountryIdSchema, allowSourceFreeResiduals: z.boolean()});
 export function readSourcePartitionPolicy(input: Pick<ProducerInput, 'request' | 'inputs'>, policy: GeographyArtifact) {
   requireRegistry(input.request.inputs.some(p => samePin(p, policy)), 'PIN_MISMATCH', 'Source partition policy is not a declared input');
   try {
-    const result = sourcePolicySchema.parse(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(checkedInputBytes(input.inputs, policy))));
+    const result = sourcePartitionPolicySchema.parse(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(checkedInputBytes(input.inputs, policy))));
     requireRegistry(result.countryId === input.request.countryId, 'UNSUPPORTED_PROFILE', 'Source partition policy belongs to another country');
     return result;
   } catch (error) {

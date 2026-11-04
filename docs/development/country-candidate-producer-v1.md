@@ -62,7 +62,7 @@ factory의 `policy` artifact는 해당 profile.inputPins/request.inputs에 포�
 
 `prepareRegisteredCountryCandidate`에는 유효한 `CandidateRunContext`와 실제 `assertCurrent` 함수를 반드시 주입한다. 지정 output/staging/temp/cache/log 경로의 country/run/process를 검증하고, 시작과 결과 반환 직전에 pointer·소비 입력·코드를 재확인한다. request/snapshot은 복제·고정하고 supplied bytes도 별도로 복사해 caller 소유 값을 보호한다. 변조된 bytes, 다른 run/target, 최종 stale는 결과 반환을 중단한다.
 
-이 API는 메모리 결과만 반환한다. 저장·실제 경로 realpath/junction 검사·프로세스 실행·staging 공개·재시도·완료 marker는 기존 경계를 따라 22-08 storage/CLI에서 수행한다. 숨은 Python 실행, 기본 receipt 쓰기, 활성 pointer 변경은 없다. 여기서 설명하는 API를 아직 없는 `run.cjs` CLI 명령으로 기록하지 않는다.
+이 API는 메모리 결과를 반환한다. 저장·실제 경로 realpath/junction 검사·프로세스 실행·staging 공개·재시도·완료 marker는 22-08 storage/CLI에서 수행한다. 공통 진입점은 [run.cjs](../../scripts/country-candidates/run.cjs)이며 실행 방법과 저장·완료 조건은 [CLI 문서](country-candidate-cli-v1.md)를 따른다.
 
 ## 기준선에 producer 의존성을 연결하기
 

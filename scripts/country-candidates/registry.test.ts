@@ -77,6 +77,17 @@ describe('country geometry adapter registry', () => {
     expectCode(() => createCountryGeometryRegistry().register({...f.adapter, descriptor: {...f.descriptor,
       profiles: f.descriptor.profiles.map(p => ({...p, licenseEvidence: [{...p.licenseEvidence[0], artifact: f.pin('fixtures/unlisted-license.json')}]}))}}), 'INVALID_REQUEST');
   });
+  it('requires a declared source partition policy to be pinned as profile input', () => {
+    const f = createCandidateContractFixture();
+    const policy = f.pin('fixtures/country-candidates/AAA/partition-policy.json', {
+      schemaVersion: 'country-source-partition-policy-v1', countryId: 'AAA', allowSourceFreeResiduals: false,
+    });
+    f.descriptor.profiles[0].sourcePartitionPolicy = policy;
+    expectCode(() => createCountryGeometryRegistry().register(f.adapter), 'INVALID_REQUEST');
+    f.descriptor.profiles[0].inputPins.push(policy);
+    const registry = createCountryGeometryRegistry(); registry.register(f.adapter);
+    expect(registry.select({...f.request, inputs: [...f.request.inputs, policy]}, f.snapshot).descriptor.profiles[0].sourcePartitionPolicy).toEqual(policy);
+  });
   it('protects registrations against later descriptor and callback replacement', async () => {
     const f = createCandidateContractFixture(), registry = createCountryGeometryRegistry(), mutable = {...f.adapter}; registry.register(mutable);
     f.descriptor.adapterId = 'mutated'; mutable.produce = vi.fn(f.adapter.produce);

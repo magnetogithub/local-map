@@ -125,6 +125,18 @@ async function fixture(variant: 'candidate' | 'multiPredecessor' | 'spatiallyUnr
 }
 
 describe('independent pinned candidate verification', () => {
+  it.each([true, false])('checks the admitted source-free policy when residuals are allowed=%s', async allowed => {
+    const f = await fixture();
+    const policy = write(f.root, 'fixtures/country-candidates/AAA/partition-policy.json', {
+      schemaVersion: 'country-source-partition-policy-v1', countryId: 'AAA', allowSourceFreeResiduals: allowed,
+    });
+    const profile = f.f.adapter.descriptor.profiles[0];
+    profile.sourcePartitionPolicy = policy; profile.inputPins.push(policy);
+    f.f.request.inputs.push(policy); f.candidate.inputPins.push(policy);
+    const result = await f.verify(f.save());
+    expect(result.status).toBe(allowed ? 'passed' : 'failed');
+    if (!allowed) expect(result.checks['source-and-state'].diagnostics).toContain('SOURCE_FREE_NOT_AUTHORIZED');
+  });
   it.each(['candidate', 'multiPredecessor'] as const)('accepts %s after recalculation, retaining null parent/source-free and pending global checks', async variant => {
     const f = await fixture(variant), result = await f.verify(f.save());
     expect(result.checks).toEqual(Object.fromEntries(Object.keys(result.checks).map(k => [k, {status: 'passed', diagnostics: []}])));

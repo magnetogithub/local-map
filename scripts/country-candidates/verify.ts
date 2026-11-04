@@ -7,7 +7,7 @@ import polygonClipping from 'polygon-clipping';
 import {
   adapterDescriptorSchema, baselineSnapshotSchema, candidateAgainstSnapshotSchema, candidateEnvelopeSchema,
   candidateRequestSchema, candidateRunIdSchema, candidateVerificationSchema, createCandidateLocalId, incrementalAgainstSnapshotSchema,
-  incrementalCandidateSchema, interpretedCountrySourceSchema, REQUIRED_CANDIDATE_CHECKS,
+  incrementalCandidateSchema, interpretedCountrySourceSchema, sourcePartitionPolicySchema, REQUIRED_CANDIDATE_CHECKS,
   type CandidateBaselineSnapshot, type CandidateRequest, type CandidateVerification, type CountryGeometryCandidate,
 } from './contracts';
 import type {CountryGeometryAdapter, ReadCandidateBaseline, VerifyCandidateArtifacts} from './interfaces';
@@ -222,6 +222,12 @@ export function createCandidateArtifactVerifier(services: CandidateVerifierServi
         }
         requireCandidate(interpreted.countryId === c.countryId, 'WRONG_SOURCE_COUNTRY');
         const source = interpreted.features, profile = resolved.adapter.descriptor.profiles.find(p => p.profileId === c.adapter.profileId)!;
+        if (profile.sourcePartitionPolicy) {
+          requireCandidate(profile.inputPins.some(p => equalCandidateValue(p, profile.sourcePartitionPolicy)), 'UNDECLARED_SOURCE_PARTITION_POLICY');
+          const policy = sourcePartitionPolicySchema.parse(reader.json(profile.sourcePartitionPolicy));
+          requireCandidate(policy.countryId === c.countryId, 'SOURCE_PARTITION_POLICY_COUNTRY');
+          requireCandidate(policy.allowSourceFreeResiduals || !c.cells.some(cell => cell.geometryStatus === 'source-free'), 'SOURCE_FREE_NOT_AUTHORIZED');
+        }
         const originalFeatureCount = new Set(source.map(f => canonicalStringify([f.source.sourceId, f.source.sourceFeatureId]))).size;
         requireCandidate(profile.expectedFeatureCount === null || originalFeatureCount === profile.expectedFeatureCount, 'SOURCE_FEATURE_COUNT');
         requireCandidate(new Set(source.map(f => canonicalStringify({source: f.source, componentHash: f.componentHash}))).size === source.length, 'DUPLICATE_SOURCE_COMPONENT');

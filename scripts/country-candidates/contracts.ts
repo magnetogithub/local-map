@@ -191,9 +191,11 @@ export const candidateAgainstSnapshotSchema = z.strictObject({snapshot: baseline
   if (used.size !== cells.size) issue(ctx, 'Current target predecessor set omitted');
 });
 
+export const sourcePartitionPolicySchema = z.strictObject({schemaVersion: z.literal('country-source-partition-policy-v1'),
+  countryId: country, allowSourceFreeResiduals: z.boolean()});
 export const adapterProfileSchema = z.strictObject({
   profileId: text, version: text, scenarioDates: distinct(z.iso.date(), 1), sourceIds: distinct(text, 1),
-  sourceLocks: pins(1), hierarchies: pins(1), inputPins: pins(1), codePins: pins(1),
+  sourceLocks: pins(1), hierarchies: pins(1), inputPins: pins(1), codePins: pins(1), sourcePartitionPolicy: artifact.optional(),
   supportedModes: distinct(candidateModeSchema, 1), expectedFeatureCount: z.number().int().positive().nullable(),
   sourceVintage: text, licenseEvidence: evidence, limitations: z.array(text),
   requirements: z.array(z.strictObject({kind: z.enum(['executable', 'node-package', 'python-package']), name: text, version: text.nullable()})),

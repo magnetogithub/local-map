@@ -17,6 +17,7 @@ async function prepare(f: ReturnType<typeof createSourceProducerFixture>, assert
 describe('common source producer via the registry', () => {
   it('generates coarse-to-fine and fine-to-fine replacements from actual source bytes, with local topology and explicit residual', async () => {
     const f = createSourceProducerFixture(), originalSnapshot = structuredClone(f.snapshot);
+    expect(f.adapter.descriptor.profiles[0].sourcePartitionPolicy).toEqual(f.policyPin);
     const c = await prepare(f);
     expect(candidateAgainstSnapshotSchema.safeParse({snapshot: f.snapshot, candidate: c}).success).toBe(true);
     expect(c.cells).toHaveLength(5);

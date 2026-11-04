@@ -43,6 +43,8 @@ canonical bundle은 활성 pointer → 검증한 index/descriptor → provenance
 
 `AdapterDescriptor`는 countryId, adapter ID/version과 profile 목록이다. profile은 고유 profileId/version, 지원 날짜·sourceIds·모드, source-lock·hierarchy·입력·코드 pin, 원본 시점·라이선스 evidence·한계, 예상 feature 수 또는 null, 실행 의존성을 명시한다. 국가 코드만으로 다른 source profile을 자동 선택하지 않는다.
 
+공통 source partition profile은 `sourcePartitionPolicy`에 정책 artifact pin을 명시한다. 이 pin은 profile의 inputPins에도 포함되며 profile version의 입력이다. producer와 독립 verifier는 같은 공통 policy schema로 파일을 읽고, verifier는 대상국과 `allowSourceFreeResiduals`를 직접 확인한다. 잔여 영역을 금지한 profile의 source-free 후보는 geometry·면적 회계가 맞아도 거부한다. 기존 별도 adapter 계약에는 이 필드를 선택적으로 유지한다.
+
 | 함수 경계 | 입력과 출력 | 실행 제약 |
 | --- | --- | --- |
 | `CountryGeometryRegistry.register` / `select` | descriptor가 있는 adapter 등록 / request+snapshot으로 adapter 반환 | 22-03 구현. 중복 country **또는** adapterId, 중복 profile, 미등록 국가·잘못된 adapter/version/profile/mode/date/lock은 오류. 등록·선택은 생성·쓰기·Python·네트워크를 실행하지 않음 |

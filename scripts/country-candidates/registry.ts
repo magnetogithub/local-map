@@ -82,13 +82,15 @@ export function createCountryGeometryRegistry(options: {runtime?: RegistryRuntim
       const descriptor: AdapterDescriptor = freeze(result.data);
       requireRegistry(!byCountry.has(descriptor.countryId) && !adapterIds.has(descriptor.adapterId), 'DUPLICATE_ADAPTER', 'Country or adapter ID already registered');
       for (const profile of descriptor.profiles) {
-        const all = [...profile.inputPins, ...profile.codePins, ...profile.sourceLocks, ...profile.hierarchies, ...profile.licenseEvidence.map(e => e.artifact)];
+        const evidence = [...profile.sourceLocks, ...profile.hierarchies, ...profile.licenseEvidence.map(e => e.artifact),
+          ...(profile.sourcePartitionPolicy ? [profile.sourcePartitionPolicy] : [])];
+        const all = [...profile.inputPins, ...profile.codePins, ...evidence];
         const pins = new Map<string, GeographyArtifact>();
         for (const p of all) {
           requireRegistry(!pins.has(p.path) || samePin(pins.get(p.path)!, p), 'PIN_MISMATCH', `Conflicting profile pin: ${p.path}`);
           pins.set(p.path, p);
         }
-        for (const p of [...profile.sourceLocks, ...profile.hierarchies, ...profile.licenseEvidence.map(e => e.artifact)]) {
+        for (const p of evidence) {
           requireRegistry(profile.inputPins.some(q => samePin(p, q)), 'INVALID_REQUEST', 'Profile evidence/locks must be declared inputs');
         }
         requireRegistry(!profile.inputPins.some(p => profile.codePins.some(q => q.path === p.path)), 'INVALID_REQUEST', 'Code and data pins must be separated');
