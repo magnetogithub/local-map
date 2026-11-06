@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "chn-state-delivery-verification-v1",
+  "pass": true,
+  "pointer": {
+    "path": "data/derived/prompt19/mixed-world-v2-f880a856188d217c91e5.pointer.json",
+    "sha256": "0c75b8e65e805da27ee454c40004db2518f0e670491bff44a08aeefbaaefdce3",
+    "byteLength": 246
+  },
+  "catalogRef": {
+    "catalogVersion": "catalog-v3-prompt19-CHN-states-f880a856188d217c91e5",
+    "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+    "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594",
+    "renderArtifactRoot": "713a84a47d5332ac6b5f98ebaa7049aa1d9b90f249fb448d78c21e8cf35352e0",
+    "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-f880a856188d217c91e5/manifest.json"
+  },
+  "membership": {
+    "byteLength": 5779009,
+    "path": "data/derived/chn-2020/state-integration-membership-4b59313ed03d26aa28f9/membership.json",
+    "sha256": "4b59313ed03d26aa28f9509372ed5eb41a9bf07c9c2e1b7ef2fe87b26d8e7ded"
+  },
+  "stateGeometry": {
+    "byteLength": 7708143,
+    "path": "data/derived/chn-2020/state-integration-state-unions-b7fced5c4d4463f8b667/states.geojson",
+    "sha256": "b7fced5c4d4463f8b66731b76d86261174a5dddb74dda3e611de2496efae54d7"
+  },
+  "independentGeometryProof": {
+    "path": "reports/chn-state-integration-20261104/verification-6e02992c29d0d940c5d7.json",
+    "sha256": "6e02992c29d0d940c5d74e3aca295236ba0bd9055ca239ed811bc9dd10065272",
+    "byteLength": 6052
+  },
+  "boundaryPolicy": {
+    "schemaVersion": "chn-simplified-state-boundaries-v1",
+    "acceptedDisplay": {
+      "path": "data/derived/chn-2020/internal-line-delivery-56b7e7dee436df260de7/delivery.json",
+      "sha256": "56b7e7dee436df260de72144c5357f62192ea6e485238e1774761e53847097a1",
+      "byteLength": 5315344
+    },
+    "acceptedPresentation": {
+      "path": "data/derived/chn-2020/province-render-8b7fa995667410d4d2be/index.json",
+      "sha256": "8b7fa995667410d4d2be83b04d5147f3600162167740f1c28e873b609d9d9615",
+      "byteLength": 630925
+    },
+    "method": "Retain accepted simplified shared-edge coordinates. State membership must agree with accepted groups and the exact state/micro edge partition. Complete previously null groups from the admitted membership ledger. Reject changed geometry, membership conflicts, missing policy or raw-line substitution."
+  },
+  "displayMetrics": {
+    "province": {
+      "edges": 1001,
+      "vertices": 31281,
+      "rawVertices": 84671,
+      "byteLength": 529518
+    },
+    "micro": {
+      "edges": 7560,
+      "vertices": 201460,
+      "rawVertices": 691237,
+      "byteLength": 3420794
+    }
+  },
+  "retainedDisplayMemberships": 3290,
+  "resolvedPreviouslyNullMemberships": 29,
+  "counts": {
+    "assets": 6040,
+    "tiles": 5461,
+    "decodedEdgeInstances": 199892,
+    "stateBoundaryEdges": 1001,
+    "microEdges": 7560,
+    "cells": 8004
+  },
+  "checks": {
+    "allArtifactPins": true,
+    "provinceGeometryBytesUnchanged": true,
+    "nonTargetMembershipUnchanged": true,
+    "seedHistoryRootUnchanged": true,
+    "stateMembershipMatches": true,
+    "deliveredStateGeometryMatches": true,
+    "acceptedSimplifiedStateLineGeometry": true,
+    "acceptedDisplayMembershipsPreserved": true,
+    "rawEdgeSourcesUnchanged": true,
+    "allTileFillUnchanged": true,
+    "allTileEdgeCoordinatesUnchanged": true,
+    "tileStateClassificationMatches": true
+  },
+  "code": [
+    {
+      "path": "scripts/chn-2020/verify-state-delivery.mjs",
+      "sha256": "d0e7479bc4d4fe98805fbfcae0fd04c3d917cad7d1a3ed674864b87b47020df5",
+      "byteLength": 11660
+    }
+  ],
+  "executedCodeCommit": "6b3dbf35ec6d37dfe2f4171d1e55134b89f115b1"
+}

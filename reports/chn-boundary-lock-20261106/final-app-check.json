@@ -1,0 +1,38 @@
+{
+  "pass": true,
+  "url": "http://127.0.0.1:3002",
+  "mode": "production / normal provider",
+  "catalogVersion": "catalog-v3-prompt19-CHN-states-f880a856188d217c91e5",
+  "membership": {
+    "byteLength": 5779009,
+    "path": "data/derived/chn-2020/state-integration-membership-4b59313ed03d26aa28f9/membership.json",
+    "sha256": "4b59313ed03d26aa28f9509372ed5eb41a9bf07c9c2e1b7ef2fe87b26d8e7ded"
+  },
+  "boundaryPolicy": {
+    "schemaVersion": "chn-simplified-state-boundaries-v1",
+    "acceptedDisplay": {
+      "path": "data/derived/chn-2020/internal-line-delivery-56b7e7dee436df260de7/delivery.json",
+      "sha256": "56b7e7dee436df260de72144c5357f62192ea6e485238e1774761e53847097a1",
+      "byteLength": 5315344
+    },
+    "acceptedPresentation": {
+      "path": "data/derived/chn-2020/province-render-8b7fa995667410d4d2be/index.json",
+      "sha256": "8b7fa995667410d4d2be83b04d5147f3600162167740f1c28e873b609d9d9615",
+      "byteLength": 630925
+    },
+    "method": "Retain accepted simplified shared-edge coordinates. State membership must agree with accepted groups and the exact state/micro edge partition. Complete previously null groups from the admitted membership ledger. Reject changed geometry, membership conflicts, missing policy or raw-line substitution."
+  },
+  "assets": {
+    "province": {
+      "sha256": "a79203aa2d83f39a08d7d6a2f4b7e0358592967ab3aee82b5df34c743e8d42a7",
+      "byteLength": 529518,
+      "edges": 1001
+    },
+    "micro": {
+      "sha256": "4a6aa41ff3b448ddf887b79aa34c424364e6f53fec3e146757a25aebd16551af",
+      "byteLength": 3420794,
+      "edges": 7560
+    }
+  },
+  "externalAICalls": 0
+}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "chn-simplified-state-delivery-activation-v1",
+  "activated": true,
+  "before": {
+    "catalog": {
+      "path": "reports/chn-boundary-lock-20261106/before-operational-pointer.json",
+      "sha256": "d80d397cc251c55579f4061bfd7aefefae599c3cb9f1c082730ceffe0cbe86b9",
+      "byteLength": 246
+    },
+    "geography": {
+      "path": "reports/chn-boundary-lock-20261106/before-geography-pointer.json",
+      "sha256": "be195b008824594dff5edf27064e508511b56ee5fa37bd642e44bb4f86314fcd",
+      "byteLength": 846
+    }
+  },
+  "after": {
+    "catalog": {
+      "path": "data/derived/prompt19/mixed-world-v2-f880a856188d217c91e5.pointer.json",
+      "sha256": "0c75b8e65e805da27ee454c40004db2518f0e670491bff44a08aeefbaaefdce3",
+      "byteLength": 246
+    },
+    "geography": {
+      "schemaVersion": "geography-registry-v1",
+      "catalogRef": {
+        "catalogVersion": "catalog-v3-prompt19-CHN-states-f880a856188d217c91e5",
+        "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+        "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-f880a856188d217c91e5/manifest.json",
+        "renderArtifactRoot": "713a84a47d5332ac6b5f98ebaa7049aa1d9b90f249fb448d78c21e8cf35352e0",
+        "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594"
+      },
+      "metadataRef": {
+        "contentRoot": "9b7496528ea012271b0623f315717b92b9b6f20ba571c53dab943ef0b7324db0",
+        "schemaVersion": "geography-metadata-ref-v1"
+      },
+      "manifest": {
+        "path": "data/derived/geography/9b7496528ea012271b0623f315717b92b9b6f20ba571c53dab943ef0b7324db0/manifest.json",
+        "sha256": "6e6423107a7c31e0b0ef9db6b7fe0c8c1166d9f4de673beb041560fcc713379a",
+        "byteLength": 1105
+      }
+    },
+    "runtimePointerPins": [
+      {
+        "path": "data/runtime/operational-catalog/current.json",
+        "sha256": "0c75b8e65e805da27ee454c40004db2518f0e670491bff44a08aeefbaaefdce3",
+        "byteLength": 246
+      },
+      {
+        "path": "data/runtime/geography/current.json",
+        "sha256": "8ebe28838b5fa1f47653ae64fe98c6fe7aee36a912b631be8899885a1352ca6d",
+        "byteLength": 846
+      }
+    ]
+  },
+  "boundaryPolicy": {
+    "schemaVersion": "chn-simplified-state-boundaries-v1",
+    "acceptedDisplay": {
+      "path": "data/derived/chn-2020/internal-line-delivery-56b7e7dee436df260de7/delivery.json",
+      "sha256": "56b7e7dee436df260de72144c5357f62192ea6e485238e1774761e53847097a1",
+      "byteLength": 5315344
+    },
+    "acceptedPresentation": {
+      "path": "data/derived/chn-2020/province-render-8b7fa995667410d4d2be/index.json",
+      "sha256": "8b7fa995667410d4d2be83b04d5147f3600162167740f1c28e873b609d9d9615",
+      "byteLength": 630925
+    },
+    "method": "Retain accepted simplified shared-edge coordinates. State membership must agree with accepted groups and the exact state/micro edge partition. Complete previously null groups from the admitted membership ledger. Reject changed geometry, membership conflicts, missing policy or raw-line substitution."
+  },
+  "unchanged": {
+    "inputRoot": "1bb6250ae14c007c84915d2bae7e579f7cc304445c19f6bc6a1ca0ca0af1d86a",
+    "membership": {
+      "byteLength": 5779009,
+      "path": "data/derived/chn-2020/state-integration-membership-4b59313ed03d26aa28f9/membership.json",
+      "sha256": "4b59313ed03d26aa28f9509372ed5eb41a9bf07c9c2e1b7ef2fe87b26d8e7ded"
+    },
+    "stateGeometry": {
+      "path": "detail/states/CHN.geojson.gz",
+      "sha256": "da8723d28adaed4f58d0f0af873173a7902c45e09de4c9c6f3bf6b0a32eea2cf",
+      "byteLength": 2986029
+    },
+    "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+    "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594",
+    "indexRoots": {
+      "catalogOrder": "d8772b5ac4ce11cde74fe7b6cab947b5e5a0bf73ace6a661d340709d7d722344",
+      "administrativeMembership": "b4aa9c52f267b037fe411858f898125551659207ab27b6238c17daaa0437b939",
+      "previousParent": "9e9da194e2c11f5b8430d1091995b0bbff05ae4d8b426baece87d0eb538f270d"
+    },
+    "artifactCount": 6032
+  },
+  "descriptorChanges": [
+    "catalog.json",
+    "detail-index.json",
+    "manifest.json",
+    "tile-index.json"
+  ],
+  "deliveryVerification": {
+    "path": "reports/chn-state-integration-20261104/delivery-aa3bc074311235df7e0c.json",
+    "sha256": "aa3bc074311235df7e0c05ee1adf5205e8d11cc7477b9952c0d397d08f8e11cc",
+    "byteLength": 3655
+  },
+  "metadataVerification": {
+    "manifest": {
+      "path": "data/derived/geography/9b7496528ea012271b0623f315717b92b9b6f20ba571c53dab943ef0b7324db0/manifest.json",
+      "sha256": "6e6423107a7c31e0b0ef9db6b7fe0c8c1166d9f4de673beb041560fcc713379a",
+      "byteLength": 1105
+    },
+    "metadataRef": {
+      "contentRoot": "9b7496528ea012271b0623f315717b92b9b6f20ba571c53dab943ef0b7324db0",
+      "schemaVersion": "geography-metadata-ref-v1"
+    },
+    "catalogRef": {
+      "catalogVersion": "catalog-v3-prompt19-CHN-states-f880a856188d217c91e5",
+      "geometryRoot": "49e2b4ca3850f15b5158089636b3b95f05ef997f2792b40d4105f068a48cf7d5",
+      "topologyRoot": "55cdd3cc896b2a2dca8b4e11256c89cb86bd1afad8a3106832254cd731df2594",
+      "renderArtifactRoot": "713a84a47d5332ac6b5f98ebaa7049aa1d9b90f249fb448d78c21e8cf35352e0",
+      "manifestPath": "/data/territory-catalog/catalog-v3-prompt19-CHN-states-f880a856188d217c91e5/manifest.json"
+    },
+    "status": "validated-metadata-only",
+    "counts": {
+      "countries": 247,
+      "provinces": 8004,
+      "states": 4201,
+      "sourceRegions": 7399,
+      "fine": 3793,
+      "coarse": 4169,
+      "residual": 42,
+      "sourceLinked": 7935,
+      "sourceFree": 69,
+      "unassignedParents": 62
+    },
+    "checks": {
+      "exactCatalogProvinceSet": true,
+      "sourceCountryMatches": true,
+      "rawSourceAndParentJoins": true,
+      "knownSourceMembershipComplete": true,
+      "unknownParentsRemainNull": true,
+      "coarsePrecisionPreserved": true,
+      "noUnverifiedCompleteCoverage": true,
+      "commonSchemaAndContentRoot": true
+    },
+    "names": {
+      "status": "validated-static-names",
+      "aliasCount": 41600,
+      "recordsWithKoreanName": 12942,
+      "recordsWithEnglishName": 12925,
+      "curatedSourceIdentities": 2,
+      "originalNamesPreserved": true,
+      "allCandidatesRetained": true,
+      "runtimeLoaderOrApiVerification": false
+    },
+    "administrativeTruthClaim": false,
+    "outputDirectory": "data/derived/geography/9b7496528ea012271b0623f315717b92b9b6f20ba571c53dab943ef0b7324db0"
+  },
+  "code": {
+    "path": "scripts/chn-2020/activate-simplified-state-delivery.mjs",
+    "sha256": "0da889d353f7f42f0af0fd249439a01fff9e9dc121072b617989d7db43819671",
+    "byteLength": 12588
+  },
+  "newGamesRequired": true,
+  "saveMigration": "Old catalog games remain preserved; no silent migration.",
+  "checks": {
+    "liveBaselineMatches": true,
+    "allOldAndNewArtifactPins": true,
+    "gameDataUnchanged": true,
+    "acceptedSimplifiedCoordinates": true,
+    "independentDeliveryVerified": true,
+    "commonMetadataVerified": true
+  }
+}

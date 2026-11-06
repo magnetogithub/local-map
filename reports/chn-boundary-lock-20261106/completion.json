@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "chn-simplified-boundary-completion-v1",
+  "complete": true,
+  "catalogPointer": {
+    "path": "data/runtime/operational-catalog/current.json",
+    "sha256": "0c75b8e65e805da27ee454c40004db2518f0e670491bff44a08aeefbaaefdce3",
+    "byteLength": 246
+  },
+  "geographyPointer": {
+    "path": "data/runtime/geography/current.json",
+    "sha256": "8ebe28838b5fa1f47653ae64fe98c6fe7aee36a912b631be8899885a1352ca6d",
+    "byteLength": 846
+  },
+  "evidence": {
+    "activation": {
+      "path": "reports/chn-boundary-lock-20261106/activation-b7ea2c223dd855655b9f.json",
+      "sha256": "b7ea2c223dd855655b9f35ff0a1edd4e97d0dcc4fb5b9398fa8d383f0a44f4c0",
+      "byteLength": 7110
+    },
+    "delivery": {
+      "path": "reports/chn-state-integration-20261104/delivery-aa3bc074311235df7e0c.json",
+      "sha256": "aa3bc074311235df7e0c05ee1adf5205e8d11cc7477b9952c0d397d08f8e11cc",
+      "byteLength": 3655
+    },
+    "browser": {
+      "path": "reports/chn-state-integration-20261104/browser-after-simplified-lock-20261106/verification.json",
+      "sha256": "0219a078476d5d4a81af193803ae3038b08456655559d11741ebf171e846e0fc",
+      "byteLength": 479202
+    },
+    "production": {
+      "path": "reports/chn-boundary-lock-20261106/production-smoke/evidence.json",
+      "sha256": "1cb1dc306340b5445b252262430e578c6daafde7907d1e3eedb31ad67fe186f1",
+      "byteLength": 2358
+    },
+    "app": {
+      "path": "reports/chn-boundary-lock-20261106/final-app-check.json",
+      "sha256": "d02b44bd694e7e6322cc14a3edc643dab7ed52bb3cd1aa6dfb980643ed473b1c",
+      "byteLength": 1636
+    },
+    "report": {
+      "path": "reports/maintenance/chn-boundary-lock-20261106.md",
+      "sha256": "8e7f75097b181cd0d63567720923bc2c5898daab4ba527a5f412eb0c9022ddbf",
+      "byteLength": 7886
+    }
+  },
+  "checks": {
+    "vitest": {
+      "passed": 45,
+      "files": 6,
+      "failed": 0
+    },
+    "nodeGate": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "eslint": "pass",
+    "build": "pass",
+    "typescript": "pass",
+    "diffCheck": "pass"
+  },
+  "codeCommits": [
+    "4051dba",
+    "2083710"
+  ],
+  "publicationCommit": "d350f47",
+  "externalAICalls": 0
+}
