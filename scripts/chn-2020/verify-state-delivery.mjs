@@ -10,6 +10,12 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 const pin=p=>{const b=fs.readFileSync(p);return {path:p,sha256:sha(b),byteLength:b.length};};
 const read=p=>JSON.parse(fs.readFileSync(p));
 const checked=p=>{assert.deepEqual(pin(p.path),p);return read(p.path);};
+// Independent acceptance pins: membership completeness must never authorize a
+// return to the unsimplified presentation which caused the reported regression.
+const acceptedDisplayPin={path:'data/derived/chn-2020/internal-line-delivery-56b7e7dee436df260de7/delivery.json',
+  sha256:'56b7e7dee436df260de72144c5357f62192ea6e485238e1774761e53847097a1',byteLength:5315344};
+const acceptedPresentationPin={path:'data/derived/chn-2020/province-render-8b7fa995667410d4d2be/index.json',
+  sha256:'8b7fa995667410d4d2be83b04d5147f3600162167740f1c28e873b609d9d9615',byteLength:630925};
 const pointer=read(pointerPath),index=checked({path:`${pointer.root}/artifact-index.json`,...pointer.index});
 const assets=new Map(index.artifacts.map(p=>[p.path,p]));
 assert.equal(assets.size,index.artifacts.length);
@@ -56,9 +62,57 @@ for(const e of edges){
   }
 }
 assert.deepEqual(boundary,stamp.province.edgeOrdinals);assert.deepEqual(micro,stamp.micro.edgeOrdinals);
-for(const entry of [stamp.province,stamp.micro]){
-  const features=gzip(entry.artifact.path).features;assert.deepEqual(features.map(f=>f.id),entry.edgeOrdinals);
-  for(const f of features)assert.deepEqual(f.geometry,edges[f.id-1].geometry);
+assert.equal(stamp.boundaryPolicy?.schemaVersion,'chn-simplified-state-boundaries-v1','SIMPLIFIED_STATE_BOUNDARY_POLICY_REQUIRED');
+assert.deepEqual(stamp.boundaryPolicy.acceptedDisplay,acceptedDisplayPin);
+assert.deepEqual(stamp.boundaryPolicy.acceptedPresentation,acceptedPresentationPin);
+const acceptedDisplay=checked(acceptedDisplayPin),acceptedPresentation=checked(acceptedPresentationPin);
+const acceptedProducer=checked(acceptedDisplay.producer),acceptedProof=checked(acceptedDisplay.verification);
+assert.equal(acceptedProducer.pass,true);assert.equal(acceptedProof.pass,true);
+assert.deepEqual(acceptedProof.producer,acceptedDisplay.producer);
+assert.deepEqual(acceptedProducer.inputs,acceptedDisplay.inputs);
+assert.deepEqual(acceptedProducer.catalogRef,acceptedDisplay.catalogRef);
+assert.deepEqual(acceptedProof.baseCatalogRef,acceptedDisplay.catalogRef);
+assert.deepEqual(acceptedPresentation.independentVerification,acceptedDisplay.verification);
+assert.deepEqual(acceptedPresentation.catalogRef,acceptedDisplay.catalogRef);
+for(const p of [...Object.values(acceptedDisplay.inputs),...acceptedProof.sourcePins,acceptedProducer.code,acceptedProof.verifier])assert.deepEqual(pin(p.path),p);
+assert.deepEqual(checked(acceptedPresentation.acceptedPresentation).cells,acceptedPresentation.cells);
+const acceptedPointer=checked(acceptedDisplay.inputs.pointer);
+assert.deepEqual(acceptedPointer,baseline,'ACCEPTED_DISPLAY_BASELINE_CHANGED');
+const acceptedDetail=checked(acceptedDisplay.inputs.detailIndex),acceptedEdges=[];
+for(const shard of acceptedDetail.edgeDetails){
+  const file=`${acceptedPointer.root}/${shard.artifact.path}`;
+  assert.deepEqual(pin(file),{...shard.artifact,path:file});
+  acceptedEdges.push(...JSON.parse(gunzipSync(fs.readFileSync(file))).edges);
+}
+assert.equal(acceptedEdges.length,edges.length);
+for(let n=0;n<edges.length;n++){
+  const current=edges[n],previous=acceptedEdges[n];
+  assert.deepEqual([current.id,current.ordinal,current.left,current.right],[previous.id,previous.ordinal,previous.left,previous.right],'SIMPLIFIED_EDGE_IDENTITY_CHANGED');
+  assert.deepEqual(current.geometry,previous.geometry,'SIMPLIFIED_EDGE_SOURCE_COORDINATES_CHANGED');
+}
+assert.equal(acceptedPresentation.cells.length,membership.provinces.length);
+let retainedDisplayMemberships=0,resolvedPreviouslyNullMemberships=0;
+for(const row of acceptedPresentation.cells){
+  const current=actual.get(row.id);assert.ok(current&&current.country==='CHN');assert.equal(current.ordinal,row.ordinal);
+  if(row.renderProvinceId!==null){
+    assert.equal(current.stateId,`fine-macro:CHN:${row.renderProvinceId}`,'ACCEPTED_SIMPLIFIED_DISPLAY_MEMBERSHIP_CHANGED');retainedDisplayMemberships++;
+  }else resolvedPreviouslyNullMemberships++;
+}
+const displayMetrics={};
+for(const kind of ['province','micro']){
+  const entry=stamp[kind],accepted=acceptedDisplay[kind],acceptedBytes=Buffer.from(accepted.payloadBase64,'base64');
+  assert.equal(sha(acceptedBytes),accepted.artifact.sha256);assert.equal(acceptedBytes.length,accepted.artifact.byteLength);
+  assert.deepEqual(entry.edgeOrdinals,accepted.edgeOrdinals,'SIMPLIFIED_BOUNDARY_CLASSIFICATION_CHANGED');
+  assert.deepEqual(entry.artifact,accepted.artifact,'SIMPLIFIED_BOUNDARY_ARTIFACT_CHANGED');
+  assert.deepEqual(entry.bounds,accepted.bounds.map(Number));assert.equal(entry.minZoom,accepted.minZoom);assert.equal(entry.maxZoom,accepted.maxZoom);
+  assert.deepEqual(bytes(entry.artifact.path),acceptedBytes,'SIMPLIFIED_BOUNDARY_COORDINATES_REPLACED');
+  assert.deepEqual(acceptedProof.artifacts[kind],acceptedProducer[`${kind}Geometry`]);
+  const collection=gzip(entry.artifact.path);assert.deepEqual(collection,checked(acceptedProof.artifacts[kind]));
+  const features=collection.features;assert.deepEqual(features.map(f=>f.id),entry.edgeOrdinals);
+  const rawVertices=features.reduce((n,f)=>n+edges[f.id-1].geometry.coordinates.length,0);
+  const vertices=features.reduce((n,f)=>n+f.geometry.coordinates.length,0);
+  assert.ok(vertices<rawVertices,'UNSIMPLIFIED_BOUNDARY_REGRESSION');
+  displayMetrics[kind]={edges:features.length,vertices,rawVertices,byteLength:acceptedBytes.length};
 }
 // Decode every delivered tile. Fill and edge coordinates must be identical to
 // the former accepted delivery; only CHN internal boundary classifications change.
@@ -80,9 +134,11 @@ for(const p of index.artifacts.filter(p=>p.path.startsWith('tiles/'))){
 }
 const report={schemaVersion:'chn-state-delivery-verification-v1',pass:true,pointer:pin(pointerPath),catalogRef:descriptor.catalogRef,
   membership:stage.membership,stateGeometry:stage.stateGeometry,independentGeometryProof:provenance.incrementalVerification,
+  boundaryPolicy:stamp.boundaryPolicy,displayMetrics,retainedDisplayMemberships,resolvedPreviouslyNullMemberships,
   counts:{assets:assets.size,tiles,decodedEdgeInstances,stateBoundaryEdges:boundary.length,microEdges:micro.length,cells:actual.size},
   checks:{allArtifactPins:true,provinceGeometryBytesUnchanged:true,nonTargetMembershipUnchanged:true,seedHistoryRootUnchanged:true,
-    stateMembershipMatches:true,deliveredStateGeometryMatches:true,exactStateLineGeometry:true,allTileFillUnchanged:true,allTileEdgeCoordinatesUnchanged:true,tileStateClassificationMatches:true},
+    stateMembershipMatches:true,deliveredStateGeometryMatches:true,acceptedSimplifiedStateLineGeometry:true,acceptedDisplayMembershipsPreserved:true,
+    rawEdgeSourcesUnchanged:true,allTileFillUnchanged:true,allTileEdgeCoordinatesUnchanged:true,tileStateClassificationMatches:true},
   code:[pin('scripts/chn-2020/verify-state-delivery.mjs')],executedCodeCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()};
 const output=Buffer.from(JSON.stringify(report,null,2)+'\n'),file=`reports/chn-state-integration-20261104/delivery-${sha(output).slice(0,20)}.json`;
 if(fs.existsSync(file))assert.deepEqual(fs.readFileSync(file),output);else fs.writeFileSync(file,output,{flag:'wx'});

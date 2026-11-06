@@ -8,6 +8,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Fixed China game boundaries
+
+CHN uses the accepted simplified boundary policy documented in
+`docs/geography/chn-state-integration-v1.md`. Preserve both the simplified line
+coordinates and the admitted province-to-state membership. Do not replace the
+display with raw shared edges or infer a second set of parents from ADM1 polygons.
+Run `scripts/chn-2020/verify-state-delivery.mjs` and the simplified-state-delivery
+regression tests after any CHN packaging or integration change. A changed partition
+requires an explicitly reviewed successor policy, not a fallback to raw geometry.
+
 ## 국가별 미세 경계 개발
 
 - 사용자가 특정 국가의 미세 국경/미세 영토 구현을 요청하거나, 해당 작업 맥락에서 국가를 지정하면 [국가 지정형 개발 지침](prompts/COUNTRY_MICRO_BOUNDARY_GUIDE.txt)을 먼저 읽고 따른다.

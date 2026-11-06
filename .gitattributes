@@ -218,4 +218,7 @@ reports/maintenance/prompt22-review-20261104.md text eol=lf
 reports/chn-state-integration-20261104/** -text
 reports/maintenance/chn-state-integration-20261104.md -text
 src/lib/map/integrated-state-delivery.server.ts -text
+reports/chn-boundary-lock-20261106/** -text
+reports/maintenance/chn-boundary-lock-20261106.md -text
+data/derived/prompt19/mixed-world-v2-f880a856188d217c91e5/detail/countries/CHN.geojson.gz filter=lfs diff=lfs merge=lfs -text
 data/derived/prompt19/mixed-world-v2-c2ff4bccd087d9ecf865/detail/countries/CHN.geojson.gz filter=lfs diff=lfs merge=lfs -text
