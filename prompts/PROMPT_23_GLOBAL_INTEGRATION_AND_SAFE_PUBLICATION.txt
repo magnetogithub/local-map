@@ -1,0 +1,273 @@
+# PROMPT 23 — 병렬 국가 후보의 공유 국경·전역 통합과 안전한 발행
+
+작성 기준은 2026-11-06의 현재 저장소다.
+
+이 문서는 전체 계획의 5번인 국가 후보의 최종 전역 통합을 구현하는 실행 프롬프트다. 프롬프트 20의 state·province 계약, 21의 작업 공간·검증·인계, 22의 국가 후보 생성·증분 보존·독립 검증 경로를 재사용한다. 중국의 단순화 경계와 현재 province→state 소속을 확정한 후속 보완도 반드시 보존한다.
+
+프롬프트 작성 요청에는 이 문서만 작성한다. “23 실행”을 요청받으면 5절의 의존관계에 따라 구현·검증한다. “23-XX만 실행”은 해당 태스크와 검증된 선행 산출물을 대상으로 한다. “23번 다음 태스크”는 실제 완료 근거를 읽고 실행 가능한 첫 미완료 태스크 하나를 수행한다. 문서의 존재와 구현 완료를 구별한다. 별도 태스크 순서표를 만들지 않고 이 문서의 의존관계를 사용한다.
+
+## 1. 목표와 실행 범위
+
+목표는 국가별로 병렬 준비한 검증된 후보를 최신 세계에 순서대로 통합하고, 비대상국과 기존 게임을 보존하면서 실제 앱에 발행할 수 있는 공통 경로를 만드는 것이다.
+
+1. 22의 국가 후보와 인계를 최신 활성 기준에서 재검증해 수락한다.
+2. 대상국에 닿는 옛 edge를 교체하고 실제 양측 형상에서 공유 국경·해안·전역 topology를 조립한다.
+3. 최종 TerritoryId·edge identity·ordinal과 state·source·previous·seed 연결을 확정한다.
+4. 중국의 승인된 단순화 표시와 현재 소속을 보존하면서 타일·전체 metadata를 같은 통합 결과에서 생성한다.
+5. 독립 검증을 통과한 불변 배포 후보만 단일 통합 담당자가 활성화하고, 실패·stale·동시 전환·기존 게임을 처리한다.
+6. 여러 나라의 병렬 준비, 순차 통합, 다음 후보의 최신 기준 재연결을 실제 실행으로 검증한다.
+
+“23 실행”만으로 새 국가를 임의 선정하거나 진행 중인 다른 세션의 국가 작업을 채택하지 않는다. 대상국이 지정되지 않았다면 공통 경로 구현, 작은 합성 fixture, 기존 실제 채택 자료의 보존·배포 replay·운영 후보 dry-run을 수행한다. 새 국가 원본의 조사부터 실제 도입까지의 실증은 전체 계획의 6번인 24의 범위다.
+
+사용자가 실제 국가·후보를 함께 지정했다면 해당 입력의 조사·권리·adapter 지원·22 인계를 확인하고 같은 공통 경로로 통합한다. 검증된 로컬 활성 반영이 요청 범위에 있으면 필요한 준비와 검증을 끝낸 뒤 진행하며 통상적인 단계마다 재승인을 요구하지 않는다. 입력 부재·미지원·검증 실패는 구체적으로 기록한다. 공통 경로 완료와 실제 신규 국가 반영 완료를 구분하고, 합성 실험이나 identity replay를 실제 신규 국가 도입으로 보고하지 않는다.
+
+이번 문서 작성 자체는 구현·다운로드·후보 생성·작업트리 생성·서버 실행·활성 전환을 시작하는 지시가 아니다.
+
+## 2. 보존할 계약과 시작 전 확인
+
+다음 자료와 실제 호출 코드를 읽고 현재 상태를 확인한다. 문서의 과거 수치·commit·catalogVersion을 실행 상수로 사용하지 않는다.
+
+- AGENTS.md, prompts/COUNTRY_MICRO_BOUNDARY_GUIDE.txt.
+- prompts/PROMPT_20_STATE_PROVINCE_GEOGRAPHY_DATA_CONTRACT.txt.
+- prompts/PROMPT_21_PARALLEL_WORKSPACES_AND_VERIFICATION_BASELINE.txt.
+- prompts/PROMPT_22_COUNTRY_ADAPTERS_AND_INCREMENTAL_CANDIDATES.txt.
+- reports/maintenance/prompt21-completion.md, prompt22-completion.md, prompt22-review-20261104.md 및 연결된 실행 근거.
+- docs/development/workspace-ownership-v1.md, workspace-layout-v1.md, verification-baseline-v1.md, country-workspace-handoff-v1.md.
+- docs/development/country-candidate-contract-v1.md, country-candidate-baseline-v1.md, country-candidate-incremental-v1.md, country-candidate-cli-v1.md, country-candidate-integration-handoff-v1.md.
+- docs/geography/state-province-contract-v1.md, docs/geography/chn-state-integration-v1.md.
+- reports/maintenance/chn-state-integration-20261104.md, chn-boundary-lock-20261106.md 및 현재 활성 자료에 연결된 독립 proof.
+- scripts/country-candidates/, scripts/geography/, scripts/workspaces/의 실제 구현.
+- scripts/prepare-prompt19-mixed-world.mjs와 그 소비자, scripts/prompt14-*의 검증된 geometry·topology·source gate.
+- scripts/chn-2020/package-state-delivery.mjs, verify-state-delivery.mjs와 관련 regression test, src/lib/map/의 중국 표시·공통 전달 코드.
+- src/lib/world/, src/lib/geography/, src/lib/simulation/의 실제 catalog·metadata·session·checkpoint·undo/redo 경로.
+
+시작할 때 git status·branch·worktree·실행 서버와 파일 소유권을 확인한다. 현재 main의 미커밋 국가 작업을 자기 변경으로 합치거나 덮어쓰지 않는다. 작성 시점에는 일본 관련 원본·전용 스크립트·공통 packager 수정이 진행 중이다. 실행 시 실제 상태를 다시 읽고, 공통 담당자와 합류 순서를 정하거나 별도 작업트리에서 검증된 공통 commit을 사용한다. 타 작업자의 파일·branch·cache·서버를 강제로 정리하지 않는다.
+
+유지할 불변 조건:
+
+- stateId는 기존 행정 부모 identity, provinceId는 TerritoryId다. 동명 객체는 ID로 구별한다. sourceCountryId·공식 부모·현재 owner/controller·previousParentIds·seedParentIds를 혼동하지 않는다.
+- 현재 기준은 data/runtime/operational-catalog/current.json과 data/runtime/geography/current.json의 실제 bytes에서 시작한다. 전체 catalogRef 5필드·metadataRef·manifest와 index·descriptor·provenance·canonical bundle·원본·계층·코드 pin을 대조한다.
+- 실제 활성 fine 국가 집합을 provenance와 채택 입력에서 유도한다. KOR/PRK/CHN 등의 고정 목록이나 과거 셀 수를 범용 성공 조건으로 사용하지 않는다.
+- 비대상국의 기존 ID·물리적 형상·행정 소속·정밀도·source·계층·이름·수동 보정·lineage를 보존한다. 과거 coarse baseline으로 복원하지 않는다.
+- 미확정 null·partial/unsupported·coarse/residual·source-free·game-assigned와 공식 verified의 의미를 유지한다. 전체 세계의 부모를 임의로 채우지 않는다.
+- source·canonical gameplay geometry·표시용 LOD를 구별한다. 단순화선을 원본 행정 사실로 승격하거나 표시를 맞추기 위해 실제 영토를 임의 이동하지 않는다.
+- 역사적 source-lock·proof·기대 hash·완료 자료는 원래 bytes와 의미를 유지한다. 코드 변경은 버전이 구분된 새 admission과 proof에 연결한다.
+- Next 관련 코드를 수정하기 전에 설치된 node_modules/next/dist/docs/의 관련 지침을 읽는다. 실행별 dist·temp·cache·포트를 분리하고 자신의 프로세스만 관리한다.
+- 실제 외부 AI·유료 API·원격 배포·push·다음 프롬프트 자동 실행은 별도 요청에 따른다.
+
+## 3. 병렬 준비와 단일 통합 담당
+
+### 3.1 여러 나라를 동시에 준비할 수 있어야 한다
+
+국가 A·B·C는 각각 별도 작업트리·브랜치에서 원본 조사·채택·정규화·계층·명칭·국가 전용 adapter·후보 생성·독립 검증을 병렬 진행한다. 각 작업은 자기 country/runId의 입력·출력·temp·cache·검증 증거를 소유한다. 국가별로 writable node_modules·출력 디렉터리·cache를 공유하지 않는다. 원본 bytes는 pin 확인 후 재사용할 수 있다.
+
+공통 schema·registry·이름 registry·설정·packager·runtime 연결은 공통 담당자가 순서대로 합류한다. 국가 준비자가 공통 파일을 각자 동시에 편집하거나 최종 세계 산출물과 current를 직접 발행하지 않는다. 조사·원본 준비는 통합 작업의 완료를 기다리지 않아도 된다. 실제 후보 생성은 그 시점에 구현된 adapter/profile 지원 범위에서 진행한다.
+
+통합 코드는 한 명의 공통 담당자가 최신 메인에 반영하며, 활성 두 포인터의 작성자도 하나다. 독립 검증처럼 읽기 전용인 작업은 병렬 가능하지만, 동일한 최신 세계에 적용하는 국가 교체·공유 국경 확정·최종 ID/ordinal 조립·전체 산출물 발행·활성 전환은 순서대로 처리한다. 여러 국가를 한 batch로 동시에 활성화하는 별도 기능은 이번 필수 범위가 아니다.
+
+### 3.2 다음 국가의 오래된 기준선을 처리한다
+
+같은 세계 S0에서 A와 B가 준비됐더라도 A 반영 후 세계가 S1이 되면 B의 S0 후보를 그대로 현재 입력으로 수락하지 않는다.
+
+1. A의 활성 전환·독립 결과·새 catalogRef/metadataRef를 확정한다.
+2. B의 원본·정규화·계층·명칭은 실제 pin과 소비 코드가 같으면 재사용한다.
+3. B를 S1의 실제 canonical bundle·대상 셀·선행 관계·이웃과 다시 연결한다. 새 run에서 snapshot·candidate·incremental·접경 영향·독립 검증·인계를 갱신한다.
+4. 두 나라가 이웃이면 이전 proposal을 적용하지 않고 최신 양측 geometry에서 공유 국경을 다시 검사한다.
+5. 통합 시작과 발행 직전에도 실제 두 포인터와 소비 pin을 재확인한다. 중간 변경은 stale로 거부한다.
+
+base/ref 문자열만 바꾸거나 이전 passed 보고서를 복사해 새 기준의 수락으로 표시하지 않는다. 서로 다른 HEAD는 21의 소비 dependency·impactReview 규칙으로 판단하고, 실제 관련 pin이 바뀌면 재검증한다. 관련 없는 문서 변경만으로 원본 전체를 재다운로드·재생성하지 않는다.
+
+## 4. 통합 결과와 필수 검증 계약
+
+23-02에서 아래 의미를 기존 타입·schema에 맞는 최소 인터페이스와 상태 전이로 확정한다. 이 문서의 새 경로와 명칭은 예약된 구현 산출물이며, 이미 존재하는 CLI로 광고하거나 실행하지 않는다.
+
+### 4.1 22 인계의 실제 수락
+
+expected CountryId와 country/runId를 통합 담당자가 명시한다. completion.json, workspace-handoff.json, snapshot.json, candidate.json, incremental.json, old-target-edges.json, 별도 proposals, verification.json의 실제 artifact 전집합과 code/input pin을 읽는다. trusted registry/binding으로 원본을 재해석하고 22의 13개 독립 필수 검사와 21 인계를 최신 기준에서 다시 수행한다.
+
+interpret-only 결과·source 준비만 완료한 자료·불완전한 marker·합성 adapter를 production geometry 후보로 수락하지 않는다. 현재 22의 기본 KOR/PRK/CHN 등록은 interpret-only이므로 이름이 등록됐다는 이유만으로 전국 generate·통합을 지원한다고 가정하지 않는다. 후보의 callback·모듈 경로·자체 proof 플래그를 신뢰 경계로 사용하지 않는다.
+
+### 4.2 공유 국경·전역 형상·최종 identity
+
+- 최신 canonical bundle에서 대상국 셀과 그에 닿는 기존 edge 전집합을 유도한다. 삭제할 대상국 영토·edge와 유지할 비대상국 자료를 명시한다. 옛 edge와 새 local edge를 모두 남겨 중복 선·phantom adjacency를 만들지 않는다.
+- 실제 양측 polygon의 공통 노딩으로 공유 국경·해안·local/global edge와 incidence를 만든다. fine↔fine·fine↔coarse 이웃, 섬·hole·MultiPolygon·다중 접합점을 처리한다. 요청받지 않은 이웃 국가 전체를 미세화하지 않는다.
+- 양의 길이인 육상 접촉만 대칭 adjacency로 만든다. 선·점 접촉 predecessor, point-only adjacency·self edge·중복 edge·바다 건너 가짜 연결을 거부한다.
+- 실제 polygon 유효성·국가/세계 union·coverage·gap·positive-area overlap·접경 strip/loop·양측 edge 일치와 면적 회계를 검증한다. 임의 buffer·좌표 이동·광범위 epsilon 확대나 누락 섬 삭제로 통과시키지 않는다.
+- 비대상국 exact geometry 보존을 기본으로 한다. 필요한 공선상 node 분할은 표현 차이와 물리적 영역 불변을 독립 증명하고 원래 ID·행정 소속·source·lineage를 유지한다. 좌표 이동이나 물리적 영토 변경을 단순 노딩으로 기록하지 않는다.
+- 기존 비대상국 TerritoryId와 보존 가능한 edge identity는 유지한다. 대상국 localId→최종 TerritoryId, old→new cell/edge, split/merge segment lineage, ordinal mapping을 재현 가능한 표로 남긴다. 이름·배열 순서·전역 ordinal을 identity로 쓰지 않는다.
+- 최종 seed 전이 전집합·previous parent 연결과 state/source membership을 실제 선행 관계에서 유도한다. 사용자 실행 게임 상태에서 owner/controller를 수집해 시나리오 원본으로 쓰지 않는다.
+- 검증한 기존 수치 정책·CRS·단위·변환·정수화와 개별 허용 조건을 명시한다. 면적 합계 하나로 누락·겹침·접경 오류를 숨기지 않는다.
+
+### 4.3 중국의 확정 단순화 경계와 소속
+
+현재 확정 기준은 docs/geography/chn-state-integration-v1.md와 reports/maintenance/chn-boundary-lock-20261106.md다. 작성 시점 기준은 다음과 같으며 실행 때 실제 활성 provenance·정책·원장 pin을 다시 대조한다.
+
+| 역할 | 확정 자료 |
+| --- | --- |
+| 승인 단순화 표시 | data/derived/chn-2020/internal-line-delivery-56b7e7dee436df260de7/delivery.json |
+| 기존 표시 소속 근거 | data/derived/chn-2020/province-render-8b7fa995667410d4d2be/index.json |
+| 현재 게임의 단일 소속 원장 | data/derived/chn-2020/state-integration-membership-4b59313ed03d26aa28f9/membership.json |
+
+중국의 3,319개 프로빈스·31개 state, 수동 병합·source-free·섬의 확정 배정은 이 작업의 보존 기준이다. 이 관측 수치를 다른 국가나 전역 개수의 고정 목표로 확장하지 않는다. raw 계층에 남은 공식 부모 미확정 1,201개를 현재 게임 state에 null로 덮어쓰지 않고, game-assigned를 공식 verified로 승격하지 않는다. 이전 표시에서 null이던 29개도 현재 확정 원장의 소속을 보존한다.
+
+화면·선택·검색·조회·metadata·경계 분류는 같은 현재 소속을 소비한다. state의 정확한 게임 geometry는 해당 실제 프로빈스의 union이다. 승인된 표시선은 그 공유 edge 구획의 단순화 projection이며, 독립 ADM1 경계를 다시 겹쳐 그리지 않는다.
+
+현재 중국 guard는 이전 전체 세계 edge 수·ordinal까지 확인하므로 타국 추가만으로 거부될 수 있다. 이를 해제하거나 원본 shared edge 표시로 우회하지 않는다. 23에서 명시적인 versioned successor/rebase를 구현해 다음을 증명한다.
+
+1. 안정된 중국 cell/edge ID와 필요할 때 검증된 segment lineage를 따라 새 ordinal에 연결한다. 전역 ordinal 증가가 중국 부모 변경이나 geometry 변경의 근거가 되지 않는다.
+2. 중국의 실제 프로빈스 형상·모든 state 배정·기존 수동 보정과 승인 단순화선 좌표를 보존한다. 무관한 세계 edge 수가 변해도 중국 자체의 보존을 검증할 수 있어야 한다.
+3. ordinal·프로퍼티 직렬화만 달라졌다면 gzip hash가 바뀌는 이유를 기록하고, stable edge 기준 좌표·분류의 동일성을 별도로 검사한다. 그대로 재사용 가능한 payload는 byte 동일성을 유지한다.
+4. 실제 공유 edge 분할이 필요하면 원래 단순화 경로와 접합점에 대한 명시적 대응·연결·변위 증거를 검증한다. 보존을 증명할 수 없는 변경은 거부하고 임의 재단순화·선 이동으로 숨기지 않는다.
+5. 기존 승인 artifact·proof·기대 hash는 보존하고 새 정책·새 delivery·새 독립 proof와 runtime consumer를 함께 연결한다. 새 정책이 있다는 선언만으로 통과하지 않는다.
+6. 원본의 복잡한 선으로 교체, 잘못된 ordinal 연결, 부모 재추정, 누락된 섬·병합 복원을 음성 사례로 만들어 생성·독립 검증·runtime에서 거부한다. 사용자가 확인한 단순화 화면을 같은 위치·배율로 비교한다.
+
+이번 23은 확정한 중국 구획을 바꾸는 승인이 아니다. 중국 자체의 영토·구획 변경이 별도로 요청되면 근거와 successor 정책을 해당 변경 범위에서 검토한다.
+
+### 4.4 검증 단계와 8개 후속 검사
+
+생성·packaging·활성화의 순환 의존을 만들지 않는다. 22의 REQUIRED_GLOBAL_CHECKS 8개 이름을 유지하되, 실제 산출물이 존재하는 단계에서 실행한다.
+
+| 단계 | 필수 검증 | 수락의 의미 |
+| --- | --- | --- |
+| 완성 발행 입력 전 | shared-borders, global-topology, final-ids-and-ordinals | 실제 전역 조립 결과를 독립 검사한 후 완성 prompt19-joined-world-input-v1을 만들 수 있음 |
+| 불변 배포 후보 후 | tiles, chn-display, whole-metadata, game-compatibility | 실제 전달 타일·표시·전체 metadata·runtime이 같은 후보 ref를 소비하며 활성화 준비 가능 |
+| 실제 활성 전환 후 | active-switch | 두 포인터의 일관된 전환·기존 게임 보존·새 ref 앱 부팅·사후 검사가 완료됨 |
+
+packager 입력에 topology.pass:true를 먼저 써서 검증을 대신하지 않는다. 모든 검사는 정확한 대상 artifact·실행 코드·source/base pin·실제 명령·종료 코드·결과를 가진다. failed/not-run·skip/todo·자료 부재를 PASS로 승격하지 않는다. 사전 전환 검사는 ready-for-activation으로 기록하고 실제 active-switch PASS와 구별한다. dry-run만 수행한 production 후보는 activated로 표시하지 않는다.
+
+### 4.5 발행·동시 전환·실패 복구
+
+통합 후보·joined 입력·proof·delivery·전체 metadata·manifest를 content key/run별 불변 출력으로 만든다. 예정된 공통 코드 경로는 scripts/country-integration/, 계약 문서는 docs/development/country-integration-contract-v1.md다. 최종 packager 산출물의 기존 위치와 consumer 호환은 실제 호출 조사 후 정한다. 새 CLI의 인자·읽기 전용 검증·prepare/dry-run/activate/rollback 의미는 23-02에서 확정하고 23-06에서 구현한다.
+
+- prepare·verify·dry-run은 current와 사용자 게임을 쓰지 않는다. 22의 부분 후보와 검증된 완성 세계를 버전이 구분된 admission으로 연결한다. 국가별 if 분기를 packager에 계속 추가하는 방식으로 일반화를 대신하지 않는다.
+- 활성화 전 API·브라우저·게임 검증은 후보 catalog와 그 전체 metadata를 명시적으로 선택하는 격리 실행 경로를 사용한다. 별도 포트·dist만으로 후보 데이터가 선택됐다고 가정하지 않는다. 실제 current 포인터를 임시 교체해 검증하지 않으며, 테스트용 선택을 일반 앱의 무검증 임의 입력으로 노출하지 않는다.
+- 발행자는 예상 이전 두 포인터의 정확한 bytes와 candidate catalogRef/metadataRef를 고정한다. 단일 작성자 lock과 compare-and-swap 성격의 직전 재검사를 적용하고, lock만으로 기준선 검증을 대신하지 않는다.
+- 두 파일의 rename을 전체 트랜잭션이라고 가정하지 않는다. 최소 journal·검증 가능한 세대 선택·실패 복구 등 실제 일관성 방식을 정하고, 중간 불일치를 consumer가 수락하지 않게 한다. 전환 중 busy·실패는 성공한 부팅으로 집계하지 않는다.
+- 기존 서버·진행 게임이 있으면 현재 지원되는 preservation/checkpoint 경로와 busy 조건을 먼저 확인한다. production에서도 같은 보존 API를 쓸 수 있다고 가정하지 않는다. 보존 방법이 없으면 해당 프로세스를 유지하고 별도 검증 서버를 사용하며 세션을 지워 진행하지 않는다.
+- 사용자 게임·checkpoint·비밀 설정을 Git이나 공개 보고서에 넣지 않는다. 자동 저장 이관은 별도 근거 없이 수행하지 않는다. 기존 catalog 세션의 명시적 거부와 보존, 새 게임의 새 ref 부팅을 검사한다.
+- 전환 실패 시 자신이 쓴 값과 journal이 일치하는 경우에만 복구한다. 다른 작성자가 이후 바꾼 포인터를 이전 값으로 덮어쓰지 않는다. rollback도 두 ref·manifest·게임 잠금과 사후 앱 상태를 확인한다.
+- 충돌·부분 출력·실행 중 기준 변경·검증 실패에서는 activated/completion을 만들지 않는다. 진단을 보존하고 새 run 또는 검증된 동일 artifact 재사용으로 복구한다. 타 작업의 출력·lock을 임의 삭제하지 않는다.
+
+## 5. 작업 소유권과 태스크 의존관계
+
+23-01·23-02를 공통 선행으로 수행한다. 계약·대표 fixture·파일 소유권을 고정한 뒤 A·B·C 구현을 병렬 진행한다. 함수의 입력 fixture로 독립 개발하되 실제 합류 검증은 선행 결과와 연결한다.
+
+| 역할 | 소유 범위 |
+| --- | --- |
+| 공통·통합 담당 | 공통 schema·CLI·설정·registry·packager 합류, 전체 산출물 발행과 활성 두 포인터. 한 작성자가 순서대로 반영 |
+| A 전역 조립 | 수락된 입력의 target 교체, 공유 국경·전역 topology·최종 ID/ordinal·lineage 구현 및 전용 검사 |
+| B 독립 검증 | 22 재수락·최신 기준 검증, 독립 전역 verifier·음성 fixture·실제 전달 검증. 생성기와 분리 |
+| C 전달·호환 | 승인 중국 표시 rebase, 전체 metadata·tile/runtime 소비와 게임 보존 연결. 공통 consumer 파일은 통합 담당과 합류 순서를 고정 |
+| 국가 준비자들 | 국가별 원본·근거·adapter 전용 코드·후보·인계. A/B/C와 별도 작업 공간에서 병렬 진행하며 공통 발행 파일은 쓰지 않음 |
+
+```text
+                       23-01 현재 입력·22 인계·소유권 조사
+                                        ↓
+                       23-02 통합 계약·단계 상태·fixture 고정
+                     ┌──────────────────┼──────────────────┐
+                     ↓                  ↓                  ↓
+               A / 23-03          B / 23-04          C / 23-05
+               공유 국경·          독립 수락·          중국 표시 rebase·
+               전역 조립·ID        전역 verifier       전달·metadata·호환
+                     └──────────────────┼──────────────────┘
+                                        ↓
+                         23-06 공통 CLI·불변 후보·발행 연결
+                                        ↓
+                         23-07 병렬 준비·순차 통합·실패 실증
+                                        ↓
+                         23-08 최종 앱 검증·완료·24 인계
+
+ 국가 A 준비 ─┐
+ 국가 B 준비 ─┼─ 국가별 독립 병렬 → 인계 검증 → 단일 통합 대기열
+ 국가 C 준비 ─┘                      A 반영 → B 최신 기준 갱신 → B 반영
+```
+
+## 6. 태스크별 실행 요구사항
+
+### 23-01 — 현재 기준과 실제 통합 경로를 조사한다
+
+현재 두 포인터에서 실제 index·provenance·canonical 입력·metadata·source-lock·hierarchy·중국 원장/표시 정책·proof를 추적한다. 22 완료·후속 검토와 실제 제출 후보의 존재·지원 모드를 구분한다. 공통 packager의 국가 분기·자동 활성화·역사적 코드 pin 소비자를 확인한다. 기존 게임과 진행 중인 국가 작업의 소유권·합류 경계를 정한다.
+
+산출물은 reports/maintenance/prompt23-baseline.json이다. 실제 base·코드/입력 pin·수정할 공통 경로·검증 재사용 범위·실제 후보 유무를 기록한다. 이 단계에서 국가를 생성하거나 활성 포인터를 바꾸지 않는다.
+
+### 23-02 — 통합 계약·상태·대표 fixture를 고정한다
+
+4절을 기존 schema·함수 인터페이스에 맞춰 구현하고 candidate→joined 입력→불변 delivery→ready-for-activation→activated의 조건을 정한다. trusted binding·dependency closure·단일 작성자·stale·journal/rollback·출력 소유권을 구체화한다. 8개 필수 검사와 artifact pin을 단계별로 연결한다.
+
+작은 fixture에 실제 target 교체, coarse→fine·fine→fine·다중 predecessor, null/game-assigned·source-free 정책, 섬·hole·다중 이웃·점 접촉, 중국 ordinal 변경과 단순화 보존을 포함한다. 두 국가가 같은 base에서 준비된 경우의 비인접·인접 통합 fixture도 만든다. 합성 국가·adapter는 테스트 registry에만 둔다. 기존 20/21/22 공개 계약과 역사적 proof를 무단 변경하지 않는다.
+
+산출물은 docs/development/country-integration-contract-v1.md와 공통 타입·대표 fixture, A/B/C 파일 소유권이다. 구현할 명령과 이미 존재하는 명령을 구별한다.
+
+### 23-03 — 공유 국경·전역 topology·최종 identity를 조립한다
+
+A는 수락된 snapshot/replacement와 별도 proposal을 받아 4.2의 실제 target 교체·옛 접촉 edge 제거·공통 노딩·새 incidence·대칭 adjacency를 구현한다. 비대상국 및 기존 fine 국가를 ID 기반으로 보존하고, 필요한 표현 변경의 근거를 남긴다. local→final ID와 old→new lineage·ordinal을 확정하며 이름이나 ordinal로 부모를 연결하지 않는다.
+
+섬·hole·국가 외곽과 잔여 면적·접경 strip/loop를 다룬다. 전역 중복·누락을 숨기는 buffer·전체 재분할·coarse 복원을 사용하지 않는다. 생성기 내부 점검은 기록하되 독립 전역 검증의 PASS를 대신 만들지 않는다.
+
+### 23-04 — 최신 재수락과 독립 전역 verifier를 만든다
+
+B는 실제 파일에서 22의 13개 검사와 21 인계를 다시 실행하고, A의 전역 산출물을 직접 읽어 shared-borders/global-topology/final-ids-and-ordinals를 검사한다. 생성기 pass·제출자가 고른 dependency 목록·제출 geometry에서 역으로 만든 근거를 신뢰하지 않는다.
+
+비대상국·fine 국가·state/source/seed·수동 보정, target 옛 edge 제거·양측 접합·coverage·중복·미등록 ID·ordinal 대응을 독립 재계산한다. 배포 후 tiles/chn-display/whole-metadata/game-compatibility를 실제 artifact에서 검사하는 인터페이스도 구현한다. 정책 위반 source-free·잘못된 부모·stale·누락/위조 proof·원본 표시 회귀·partial output을 각각 음성 사례로 검사한다.
+
+검증한 전역 결과만 완성 joined 입력으로 승격할 수 있게 admission을 연결한다. 미실행·실패·skip/todo가 있으면 해당 단계의 성공과 후속 발행을 거부한다.
+
+### 23-05 — 중국 표시·전체 전달·게임 호환을 연결한다
+
+C는 4.3의 명시적 중국 successor/rebase와 독립 보존 proof를 구현한다. 안정된 edge ID/segment lineage로 승인 단순화 좌표와 모든 확정 부모를 새 전역 ordinal에 연결한다. 원본 line fallback·raw null 부모 덮어쓰기·기대 hash 수정으로 guard를 피하지 않는다.
+
+타일·exact detail·표시 projection·전체 metadata의 참조와 incidence를 같은 최종 세계에 연결한다. state union·label·검색·inspect·선택이 같은 소속을 소비하는지 검사한다. 모든 국가의 metadata는 공통 producer/validator로 생성하며 국가별 전체 schema 사본을 만들지 않는다. 최종 원본 attribution·라이선스·공식/게임 배정·source-free 품질도 유지한다.
+
+기존 session·checkpoint·새 catalog 거부·원자적 점령·부분 전선·undo/redo 소비 경로를 조사하고 필요한 최소 연결을 구현한다. runtime과 표시 변경은 통합 담당의 단일 합류 순서를 따른다.
+
+### 23-06 — 공통 CLI·불변 배포·안전한 전환을 합류한다
+
+A/B/C를 검증된 공통 commit에 합류하고 실제 CLI를 구현한다. 최신 재수락→전역 조립→선행 3개 독립 검사→완성 joined 입력→packaging→중국 표시/타일/전체 metadata→후속 4개 검사→활성화 준비를 연결한다. 후보 전용 자료를 기존 packager의 완성 입력으로 위장하지 않는다.
+
+prepare/verify/dry-run과 명시적 로컬 activation을 분리하고, staging·불변 artifact·완료 manifest·충돌·재시도·단일 작성자·직전 기준 검사·일관된 두 참조 선택·실패 복구를 구현한다. 실행 코드·입력·검증 보고서·새 ref의 pin이 정확히 연결돼야 한다. CLI 문서는 실제 구현한 인자와 종료 코드만 설명한다.
+
+### 23-07 — 병렬 준비와 순차 통합·실패 복구를 실제 실증한다
+
+작은 두 합성 국가에서 실제 공통 경로로 후보 준비를 동시에 실행한다. 시각 구간이 겹친 실행·OS temp/cache·출력·상대 artifact 보존을 21의 방법으로 확인한다. 동시에 실제 current를 쓰는 실험은 하지 않는다.
+
+같은 테스트 base의 A/B 후보를 준비한 뒤 A를 연습 registry에 통합·전환하고, B의 이전 제출이 stale로 거부되는지 확인한다. B의 같은 원본 bytes를 최신 snapshot과 새 run에 연결해 후보·독립 인계·전역 통합·전환을 완료한다. 인접 국가 fixture에서는 바뀐 양측 접경을 다시 조립한다. identity replay 하나로 교체·stale 처리의 성공을 대신하지 않는다.
+
+동일 run 충돌, 부분 파일·완료 marker 위조, 검사 실패/미실행, 처리 중 base 변경, 두 발행자 경합, 첫 포인터 갱신 직후 실패·재시작·rollback, 다른 작성자의 후속 변경을 각각 검사한다. 실패 시 잘못된 current 조합·성공 marker·세션 삭제가 남지 않아야 한다. 실제 활성 reader/validator/전환 로직을 주입 가능한 연습 경로로 재사용한다.
+
+현재 실제 KOR/PRK/CHN과 활성 fine 입력으로 보존·중국 rebase·최종 배포·전체 metadata 검증을 수행한다. 실제 신규 국가가 지정되지 않았다면 production은 dry-run으로 유지하고, 연습 registry의 active-switch PASS와 실제 current 미전환을 따로 기록한다.
+
+### 23-08 — 최종 앱·회귀 검증과 완료 근거를 남긴다
+
+최종 코드와 동일한 artifact에서 필요한 타입·lint·관련 테스트·build·API·브라우저·플레이 검증을 수행한다. 아래 항목은 실제 전달 결과로 확인한다.
+
+| 묶음 | 필수 확인 |
+| --- | --- |
+| 전역 지리 | 대상국 교체·비대상/fine 보존, 국가 외곽·섬·hole·접경, 정확한 ID/seed/부모·중복·coverage·positive-length adjacency |
+| 전달·중국 표시 | 실제 타일 decode·fill coverage·edge 접합·중복선·잘못된 ID, 승인 단순화 모양·확정 소속·수동 병합·섬, raw 표시 대체의 음성 대조 |
+| metadata·조회 | 전체 catalogRef/metadataRef·manifest·모든 pin, state/province/source membership, 동명 ID 구분, null/game-assigned·partial/source-free 의미 |
+| 실제 화면 | 세계·중국·변경 대상·육상 접경·해안·섬, 일반 모드의 미세선 숨김·debug 표시, 흰 state선·검은 국경/해안·점령 후 금색 전선, 선택 진입/해제·detail와 vector 중복·늦은 요청 |
+| 실제 플레이 | 새 후보 catalog 게임에서 유효한 육상 접경의 양방향 첫 점령·후속 진입·부분 점령·owner/controller 분리·undo/redo·독립 ID·stale session/ref 거부. 섬은 기존 적용 가능한 이동 규칙으로 확인 |
+| 발행·복구 | 두 참조 일관성·단일 작성자·stale/CAS·중간 실패·rollback·기존 게임/체크포인트 보존·새 ref 부팅. dry-run과 실제 전환 결과 구분 |
+| 병렬·성능 | 준비 동시 실행과 순차 최신 통합, 같은 viewport/DPR/배율·cold/warm 조건의 전달 bytes·vertex·초기화·턴 지연·long task·메모리, 전체 세계 재파싱/재생성 여부 |
+
+mock/scripted provider로 게임 검증하고 외부 AI 호출은 기본 0회로 유지한다. API에서 ID가 있다는 것과 실제 화면 coverage를 구분한다. 브라우저의 개발 전용 debug 기능을 production에도 존재한다고 가정하지 않는다. 별도 dist·포트·자신의 QA 게임을 사용하고 종료 전에 보존 상태를 확인한다.
+
+관련 검사는 실제 수집·실행된 수와 실패·skip/todo·미실행을 기록한다. Node test runner는 별도 실행한다. 과거 테스트 수·PASS를 고정 목표로 복사하지 않는다. 코드·입력 pin이 같은 근거는 재사용할 수 있지만 이번 전역 geometry/ordinal/전달 변화가 영향을 준 화면·게임·metadata 검증을 이전 PASS로 대신하지 않는다. 새 실패·코드 변경·미해결 우려가 없으면 같은 대규모 검사를 반복하지 않는다.
+
+## 7. 최종 산출물과 완료 판정
+
+reports/maintenance/prompt23-completion.md와 prompt23-completion.json에 다음을 남긴다. 문서에 자기 자신이나 자신을 포함하는 commit hash를 넣기 위해 반복 갱신하지 않는다. 최종 보고 commit은 응답이나 로컬 실행 기록으로 연결한다.
+
+- 태스크별 완료/미완료, 실제 함수·CLI·schema·소유 파일·코드 commit과 지원 범위.
+- 최신 base·두 포인터·canonical/source/hierarchy/코드 pin, 실제 입력 후보의 22 재수락과 원본/공식 부모/게임 배정 한계.
+- 교체·공유 국경·최종 identity/ordinal/lineage, 비대상국과 활성 fine 국가의 보존 근거.
+- 중국 승인 원장·단순화 표시의 successor/rebase와 독립 proof, 실제 같은 위치·배율 화면 비교.
+- 8개 후속 검사 각각의 대상 artifact·실행 시점·명령·종료 코드·결과. 준비 완료와 실제 active-switch PASS 구분.
+- 국가 병렬 준비·A 반영 후 B stale 거부/최신 재검증·인접 접경 갱신·경합·부분 출력·전환 실패/복구 근거.
+- build·API·화면·실제 점령/undo/redo·비대상국·기존 게임 보존·성능 전후와 검증 재사용 범위.
+- 불변 배포 후보·metadata·manifest·증거 pin, 실제 활성화 여부·이전/이후 ref·rollback/게임 호환 정책.
+- 공통 경로의 검증 범위와 실제 신규 국가의 도입 범위를 분리한 결론, 24에 필요한 국가 지정·자료·adapter 지원 조건.
+
+공통 경로 완료에는 실제 target 교체 fixture, 독립 8개 검사, 병렬 준비·순차 재연결·실패 복구, 기존 실제 자료의 보존·배포·앱 검증이 필요하다. 실제 신규 국가가 없는 경우 그 사실과 production 미전환을 명시하고 공통 경로 구현의 완료만 보고한다. 실제 국가의 반영 완료는 그 국가의 검증된 입력과 실제 활성 전환·사후 앱 검사가 모두 통과한 경우에만 보고한다.
+
+미실행·실패·부분 출력·입력 부재를 완료로 올리지 않는다. 검증은 에이전트가 끝내며, 사용자에게 같은 검증을 다시 수행해야 완료된다고 요구하지 않는다. 최종 답변에는 실제 완료 범위, 여러 나라의 병렬 준비와 순차 반영 방법, 활성 앱 여부·주요 한계를 짧게 설명한다. 24나 다음 국가 추가는 자동 시작하지 않는다.
